@@ -1,6 +1,1 @@
-{
-  "versionCode": 44,
-  "versionName": "2.11.19",
-  "apkUrl": "https://henrytmr.github.io/cubapincha/apk/CubaPincha-latest.apk",
-  "notes": "2.11.19: etiqueta de años de experiencia, video a pantalla completa, publicidad tras el inicio, sin doble envío, publicidad sin internet."
-}
+{"versionCode": 46, "versionName": "2.11.21", "apkUrl": "https://henrytmr.github.io/cubapincha/apk/CubaPincha-latest.apk", "notes": "Prueba temporal de la detección de actualización (la APK es la 2.11.20)."}
