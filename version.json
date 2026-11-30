@@ -1,1 +1,1 @@
-{"versionCode": 51, "versionName": "2.11.26", "apkUrl": "https://henrytmr.github.io/cubapincha/apk/CubaPincha-latest.apk", "notes": "2.11.26: corrección del parpadeo en bucle al tocar los botones del inicio."}
+{"versionCode": 52, "versionName": "2.11.27", "apkUrl": "https://henrytmr.github.io/cubapincha/apk/CubaPincha-latest.apk", "notes": "2.11.27: La app ya no vuelve a pedir lo que acaba de cargar: las pantallas muestran lo guardado y solo actualizan pasados 2 minutos, y Buscar sigue cargando más resultados."}
