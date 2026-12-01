@@ -1,0 +1,20 @@
+[
+ {
+  "id": "d205aebc-a723-42e5-85a5-a72fe90ec880",
+  "title": "CONTADOR(A) GENERAL",
+  "company": "OnlyOne",
+  "category": "Administración",
+  "city": "",
+  "province": "HAB",
+  "mode": "presencial",
+  "contract": "tiempo_completo",
+  "salaryMin": 2000.0,
+  "salaryMax": 5000.0,
+  "salaryPeriod": "por_hora",
+  "photo": "https://ogimwehtnhegfoamiwzm.supabase.co/storage/v1/object/public/fotos/ofertas/d205aebc-a723-42e5-85a5-a72fe90ec880/mini.jpg",
+  "isSystem": false,
+  "brandLabel": "",
+  "brandPhotoUrl": "",
+  "publishedAt": "2026-11-30 19:43:10.577+00"
+ }
+]
