@@ -109,13 +109,6 @@ section{padding:120px 6vw;position:relative}
 .split{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
 .card{background:linear-gradient(160deg,rgba(18,40,36,.7),rgba(10,22,20,.55));border:1px solid var(--line);border-radius:26px;padding:30px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 
-/* Pantallas */
-.shots{display:flex;gap:30px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 6vw 40px;margin:0 -6vw;scrollbar-width:none}
-.shots::-webkit-scrollbar{display:none}
-.shot{flex:none;scroll-snap-align:center;text-align:center}
-.shot .phone{width:250px;margin:0 auto 18px}
-.shot h4{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:21px}
-.shot p{font-size:14px;color:var(--muted);margin-top:4px;max-width:24ch;margin-inline:auto}
 
 /* CTA */
 .cta{text-align:center;padding:160px 6vw}
@@ -147,7 +140,7 @@ footer a:hover{text-decoration:underline}
 
 <nav>
   <a class="brand" href="#inicio"><img src="assets/logo.png" alt="Logo de CubaPincha">CubaPincha</a>
-  <div class="links"><a href="#ofertas">Ofertas</a><a href="#como">Cómo funciona</a><a href="#pantallas">La app</a><a href="#empresas">Para empresas</a></div>
+  <div class="links"><a href="#ofertas">Ofertas</a><a href="#como">Cómo funciona</a><a href="webapp/app.html">App web</a><a href="#empresas">Para empresas</a></div>
   <a class="pill" data-apk href="apk/CubaPincha-latest.apk">Descargar app</a>
 </nav>
 
@@ -157,8 +150,8 @@ footer a:hover{text-decoration:underline}
     <h1>El trabajo que buscas, <em>cerca de ti.</em></h1>
     <p class="lead">Encuentra oportunidades. Encuentra talento. Crea tu perfil, descubre ofertas con tu porcentaje de coincidencia y conecta con empresas por la app, WhatsApp o llamada.</p>
     <div class="ctas">
-      <a class="btn p" data-apk href="apk/CubaPincha-latest.apk">Descargar la app <span data-version></span></a>
-      <a class="btn g" href="#ofertas">Ver ofertas</a>
+      <a class="btn p" href="webapp/app.html">Abrir la app web</a>
+      <a class="btn g" data-apk href="apk/CubaPincha-latest.apk">Descargar la app <span data-version></span></a>
     </div>
   </div>
   <div class="hero-art">
@@ -188,34 +181,7 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
-<section>
-  <div class="wrap split">
-    <div class="rv">
-      <div class="phone" style="width:320px"><div class="screen"><video src="assets/recorrido.mp4" autoplay muted loop playsinline></video></div></div>
-    </div>
-    <div class="rv">
-      <p class="eyebrow">Recorrido real</p>
-      <h2 class="h2">Revisa, expresa interés y sigue tu proceso</h2>
-      <p class="lead">Desde la oferta hasta la entrevista, todo ocurre en una sola app. Cada acción tiene su respuesta inmediata y cada aviso llega en el momento justo.</p>
-    </div>
-  </div>
-</section>
 
-<section id="pantallas">
-  <div class="wrap">
-    <p class="eyebrow rv">La app</p>
-    <h2 class="h2 rv">Cada pantalla, pensada para el trabajador</h2>
-  </div>
-  <div class="shots" id="shots">
-    <div class="shot"><div class="phone"><div class="screen"><img src="assets/inicio.jpg" alt="Inicio de la app con ofertas cerca de ti" loading="lazy"></div></div><h4>Ofertas cerca de ti</h4><p>Coincidencia y salario en CUP.</p></div>
-    <div class="shot"><div class="phone"><div class="screen"><img src="assets/intereses.jpg" alt="Intereses recibidos en la app" loading="lazy"></div></div><h4>Tus intereses</h4><p>Contactar, ver la empresa o descartar.</p></div>
-    <div class="shot"><div class="phone"><div class="screen"><img src="assets/contactar.jpg" alt="Hoja de contacto con WhatsApp y llamada" loading="lazy"></div></div><h4>Contacto directo</h4><p>WhatsApp o llamada en un toque.</p></div>
-    <div class="shot"><div class="phone"><div class="screen"><img src="assets/notif.jpg" alt="Avisos de la app al instante" loading="lazy"></div></div><h4>Avisos al instante</h4><p>Entrevistas, valoraciones y mensajes.</p></div>
-    <div class="shot"><div class="phone"><div class="screen"><img src="assets/timeline.jpg" alt="Seguimiento de tu candidatura paso a paso" loading="lazy"></div></div><h4>Tu candidatura</h4><p>Cada etapa, de principio a fin.</p></div>
-    <div class="shot"><div class="phone"><div class="screen"><img src="assets/perfil.jpg" alt="Perfil del trabajador con valoraciones" loading="lazy"></div></div><h4>Tu reputación</h4><p>Perfil al 100% y valoraciones.</p></div>
-    <div class="shot"><div class="phone"><div class="screen"><img src="assets/inicio2.jpg" alt="Más ofertas en el inicio de la app" loading="lazy"></div></div><h4>Tu próximo trabajo</h4><p>Cocina, electricidad, carpintería y más.</p></div>
-  </div>
-</section>
 
 <section id="empresas">
   <div class="wrap split">
@@ -259,13 +225,6 @@ setTimeout(()=>{ document.getElementById('loader').style.display='none'; }, 2900
 // Reveal al hacer scroll
 const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.15});
 document.querySelectorAll('.rv').forEach(el => io.observe(el));
-
-// Escena del video: reproduce al verse
-const vid = document.querySelector('video');
-if (vid) {
-  const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? vid.play().catch(()=>{}) : vid.pause()), {threshold:.4});
-  vio.observe(vid);
-}
 
 // Versión real de la app (desde version.json, mismo sitio)
 fetch('version.json').then(r => r.json()).then(v => {
