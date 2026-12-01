@@ -6,6 +6,7 @@
 <title>CubaPincha · App web</title>
 <meta name="description" content="CubaPincha en la web: busca trabajo, expresa interés, recibe invitaciones y publica ofertas. Sin instalar nada.">
 <meta name="theme-color" content="#0a1311">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ogimwehtnhegfoamiwzm.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://ogimwehtnhegfoamiwzm.supabase.co">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +14,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <style>
-:root{--bg:#0a1311;--panel:#122622;--line:rgba(120,220,205,.2);--teal:#52e3d2;--terra:#c8775a;--mustard:#d9a85c;--ink:#eef5f2;--muted:#a6bbb6;--card:linear-gradient(160deg,rgba(18,40,36,.7),rgba(10,22,20,.55))}
+/* Tema oscuro por defecto; el claro sigue al sistema (sin selector). */
+:root{--bg:#0a1311;--panel:#122622;--line:rgba(120,220,205,.2);--teal:#52e3d2;--tealtxt:#52e3d2;--fill:#52e3d2;--terra:#c8775a;--mustard:#d9a85c;--ink:#eef5f2;--muted:#a6bbb6;--card:linear-gradient(160deg,rgba(18,40,36,.7),rgba(10,22,20,.55));--bar:rgba(10,19,17,.9);--sheet:#122622;--field:rgba(255,255,255,.06);--toastbg:#eef5f2;--toastfg:#06201c;--err-ink:#f0c9b8;--aur:.3;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#F7F5F0;--panel:#FFFFFF;--line:#DCE5EA;--teal:#52e3d2;--tealtxt:#1f7a70;--fill:#52e3d2;--terra:#c8775a;--mustard:#8c6a2e;--ink:#17212B;--muted:#657381;--card:#FFFFFF;--bar:rgba(247,245,240,.94);--sheet:#FFFFFF;--field:#FFFFFF;--toastbg:#17212B;--toastfg:#F7F5F0;--err-ink:#8a3b25;--aur:.12;color-scheme:light}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh}
@@ -21,57 +24,166 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.01e
 a{color:inherit;text-decoration:none}
 img{display:block}
 button{font-family:inherit;cursor:pointer}
-input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
 label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 6px}
 label:first-child{margin-top:0}
-select option{background:#122622;color:var(--ink)}
+select option{background:var(--panel);color:var(--ink)}
 
 /* Fondo */
 .aurora{position:fixed;inset:-10%;z-index:-1;pointer-events:none;overflow:hidden}
-.aurora i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.3;animation:drift 22s ease-in-out infinite alternate}
+.aurora i{position:absolute;border-radius:50%;filter:blur(110px);opacity:var(--aur);animation:drift 22s ease-in-out infinite alternate}
 .aurora i:nth-child(1){width:55vw;height:55vw;left:-10vw;top:-15vw;background:#1f7a70}
 .aurora i:nth-child(2){width:50vw;height:50vw;right:-12vw;top:30vh;background:#8a4a33;animation-duration:28s}
 .aurora i:nth-child(3){width:45vw;height:45vw;left:25vw;bottom:-18vw;background:#8c6a2e;animation-duration:19s}
 @keyframes drift{to{transform:translate(6vw,-5vh) scale(1.12)}}
 
-/* Ceremonia */
+/* Ceremonia: revelado aurora — el logo emerge con la luz y el nombre entra letra a letra */
 .loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.loader::before{content:"";position:absolute;left:50%;top:50%;width:340px;height:340px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(82,227,210,.22),rgba(200,119,90,.08) 55%,transparent 70%);filter:blur(10px);pointer-events:none;animation:glowIn 1.4s ease-out both}
+@keyframes glowIn{from{opacity:0}to{opacity:1}}
 .loader.done{transform:translateY(-100%)}
-.loader img{width:96px;height:96px;border-radius:28px;box-shadow:0 0 0 1px var(--line),0 0 60px rgba(82,227,210,.25);animation:lgIn 1s cubic-bezier(.2,.8,.2,1) .1s both}
-@keyframes lgIn{from{opacity:0;transform:scale(.6) rotate(-6deg)}to{opacity:1;transform:none}}
-.loader .lname{font-family:Fraunces,Georgia,serif;font-size:36px;font-weight:300}
+.loader img{width:104px;height:104px;border-radius:0;border:none;box-shadow:none;background:none;animation:logoIn 1.1s cubic-bezier(.2,.8,.2,1) .05s both}
+@keyframes logoIn{from{opacity:0;transform:translateY(16px) scale(.96);filter:drop-shadow(0 0 0 rgba(82,227,210,0))}to{opacity:1;transform:none;filter:drop-shadow(0 0 28px rgba(82,227,210,.35))}}
+.loader .lname{font-family:Fraunces,Georgia,serif;font-size:36px;font-weight:300;letter-spacing:.01em}
+.loader .lname span{display:inline-block;opacity:0;animation:letterIn .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes letterIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .lbar{width:160px;height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
 .lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--mustard),var(--terra));animation:lb 1.2s cubic-bezier(.5,0,.2,1) .2s forwards}
 @keyframes lb{to{width:100%}}
 
 /* Estructura */
 .app{max-width:720px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
-.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:linear-gradient(rgba(10,19,17,.85),rgba(10,19,17,.65))}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:var(--bar)}
 .brand{display:flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-size:20px}
-.brand img{width:34px;height:34px;border-radius:9px}
+.brand img{width:34px;height:34px;border-radius:0;border:none;box-shadow:none;background:none}
 .topacts{display:flex;gap:8px;align-items:center}
 main{flex:1;padding:18px 18px 110px}
 .view h1{font-size:clamp(30px,6vw,44px);line-height:1.08;margin-bottom:10px}
 .view h1 em{font-style:italic;color:var(--mustard)}
-.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:10px}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--tealtxt);font-weight:700;margin-bottom:10px}
 .lead{color:var(--muted);font-size:15px;max-width:52ch;margin-bottom:18px}
 .muted{color:var(--muted);font-size:14px}
 
 /* Botones */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .2s,background .2s,color .2s;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .2s,background .2s,color .2s;text-align:center;min-height:48px}
 .btn:active{transform:scale(.97)}
-.btn.p{background:var(--teal);color:#06201c}
-.btn.g{border-color:var(--line);color:var(--ink);background:transparent}
-.btn.g:hover{border-color:var(--teal);color:var(--teal)}
-.btn.w{background:#25d366;color:#06201c}
+.btn.p{background:var(--fill);color:#06201c}
+.btn.g{border-color:var(--teal);color:var(--tealtxt);background:transparent}
+.btn.g:hover{background:rgba(82,227,210,.08)}
+.card[data-href]{cursor:pointer}
+.card[data-href]:hover{border-color:var(--teal)}
+html,body{overflow-x:hidden;overflow-x:clip}
+/* La web usa toda la pantalla: en pantallas anchas las listas son rejilla */
+@media (min-width:760px){
+ .app{max-width:1120px}
+ .bottomnav .in{max-width:1120px}
+ #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ #list>.card{margin-bottom:0}
+ #list>:not(.card){grid-column:1/-1}
+}
+@media (min-width:1120px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* En PC los formularios no se estiran a todo lo ancho: centrados y con medida cómoda */
+@media (min-width:760px){.view>form{max-width:640px;margin-left:auto;margin-right:auto}}
+/* Píldora de rol en la barra superior: la empresa se ve como empresa */
+.rolepill{display:inline-flex;align-items:center;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tealtxt);border:1px solid rgba(82,227,210,.45);background:rgba(82,227,210,.10);border-radius:999px;padding:6px 11px;white-space:nowrap}
+/* Panel de empresa: tarjetas de cifras, gráficas y actividad */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+@media (min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center}
+.stat .ic{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(82,227,210,.10);color:var(--tealtxt);display:flex;align-items:center;justify-content:center}
+.stat .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{font-size:12px;color:var(--muted)}
+.charts{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px}
+@media (min-width:760px){.charts{grid-template-columns:1fr 1fr}}
+.chart-card{margin-bottom:0}
+.donut-wrap{display:flex;gap:18px;align-items:center;margin-top:12px}
+.donut{flex:none}
+.donut-legend{font-size:13px;line-height:1.9}
+.donut-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.bar-row{display:flex;align-items:center;gap:10px;margin:12px 0}
+.bar-row .bl{flex:none;width:44%;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar-track{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--teal),#8ff0e2);border-radius:99px}
+.bar-row b{flex:none;font-size:13px}
+.feed{margin-top:6px}
+.feed li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;list-style:none}
+.feed li:last-child{border-bottom:none}
+.feed .fdot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-top:6px}
+.feed .fdate{margin-left:auto;flex:none;color:var(--muted);font-size:12px}
+/* Anillo de coincidencia: el % dentro de un círculo elegante */
+.ring{position:relative;display:inline-flex;flex:none}
+.ring svg{transform:rotate(-90deg);display:block}
+.ring .rv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.ring-hot{animation:ringPulse 2.4s ease-in-out infinite}
+@keyframes ringPulse{0%,100%{filter:drop-shadow(0 0 0 rgba(217,168,92,0))}50%{filter:drop-shadow(0 0 10px rgba(217,168,92,.45))}}
+/* Chats y comentarios como burbujas */
+.cmt.own{flex-direction:row-reverse}
+.cmt.own .cmt-body{background:rgba(82,227,210,.12);border:1px solid rgba(82,227,210,.35);border-radius:18px 18px 6px 18px;padding:12px 14px}
+.cmt:not(.own) .cmt-body{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:12px 14px}
+.cmt .cmt-body .cmt-text{margin:4px 0 6px}
+.cmt-form{display:flex;gap:10px;align-items:flex-end}
+.cmt-form textarea{flex:1;width:auto}
+.cmt-form .actions{margin:0;flex:none}
+.cmt-reply-form{display:flex;gap:10px;align-items:flex-end}
+.cmt-reply-form textarea{flex:1;width:auto}
+/* Dos caminos: trabajador o empresa (login y registro) */
+.role-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media (max-width:560px){.role-cards{grid-template-columns:1fr}}
+.role-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);display:flex;flex-direction:column;gap:8px;transition:border-color .3s,background .3s,transform .3s}
+.role-card .ic{width:52px;height:52px;border-radius:16px;background:rgba(82,227,210,.10);border:1px solid rgba(82,227,210,.30);display:flex;align-items:center;justify-content:center;color:var(--teal)}
+.role-card .ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.role-card h3{font-size:20px}
+.role-card p{font-size:13px;color:var(--muted)}
+.role-card.on{border-color:var(--teal);background:rgba(82,227,210,.08);box-shadow:0 0 0 1px var(--teal)}
+.role-card .tick{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#06201c;display:none;align-items:center;justify-content:center}
+.role-card .tick svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.role-card.on .tick{display:flex}
+@media (hover:hover){.role-card:hover{border-color:rgba(82,227,210,.45)}}
+/* Pasos del registro */
+.steps-ind{display:flex;gap:8px;align-items:center;margin:18px 0 4px}
+.steps-ind .si{flex:1;height:4px;border-radius:99px;background:var(--line)}
+.steps-ind .si.on{background:var(--teal)}
+.steps-ind .sl{font-size:12px;color:var(--muted);white-space:nowrap}
+.form-sec{margin-top:20px}
+.form-sec h3{font-size:17px;margin-bottom:2px}
+.form-sec p{font-size:13px;color:var(--muted);margin-bottom:12px}
+.checkrow{display:flex;flex-wrap:wrap;gap:8px}
+.checkrow label{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;color:var(--ink)}
+.checkrow input{width:auto;margin:0;accent-color:var(--teal)}
 .btn.danger{border-color:rgba(200,119,90,.6);color:var(--terra);background:transparent}
-.btn.sm{padding:9px 16px;font-size:14px}
+.btn.sm{padding:9px 16px;font-size:14px;min-height:40px}
+/* Sistema único de acciones: una fila organizada, la acción principal manda */
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.actions .btn{flex:1 1 0;min-width:104px;overflow:hidden;text-overflow:ellipsis}
+.actions .btn.p{flex:2 1 0}
+/* Seguimiento de candidatura: línea de pasos, no texto con flechas */
+.steps{display:flex;align-items:flex-start;gap:0;margin-top:14px}
+.steps .st{flex:1;text-align:center;position:relative;font-size:12px;color:var(--muted);padding-top:22px}
+.steps .st::before{content:"";position:absolute;top:7px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:var(--field);border:2px solid var(--line);z-index:1}
+.steps .st::after{content:"";position:absolute;top:13px;left:calc(-50% + 10px);width:calc(100% - 20px);height:2px;background:var(--line)}
+.steps .st:first-child::after{display:none}
+.steps .st.done{color:var(--tealtxt);font-weight:700}
+.steps .st.done::before{background:var(--teal);border-color:var(--teal)}
+.steps .st.done::after{background:var(--teal)}
+.steps .st.now{color:var(--tealtxt);font-weight:700}
+.steps .st.now::before{border-color:var(--teal);box-shadow:0 0 0 4px rgba(82,227,210,.25)}
+/* Progreso de perfil y estrellas de valoración */
+.progress{height:8px;border-radius:99px;background:var(--field);overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--mustard))}
+.stars{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.stars button{font-size:30px;background:none;border:0;color:var(--line);cursor:pointer;padding:0 2px}
+.stars button.on{color:var(--mustard)}
+.checkrow{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+.checkrow label{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:400;margin:0}
+.checkrow input{width:auto;margin:0;accent-color:var(--teal)}
 .btn.block{width:100%}
+img{max-width:100%;height:auto}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
-.pillbtn{padding:8px 14px;border-radius:999px;border:1px solid var(--teal);color:var(--teal);font-size:13px;font-weight:700;background:transparent}
-.pillbtn:hover{background:var(--teal);color:#06201c}
-.linkbtn{background:none;border:none;color:var(--teal);font-size:14px;font-weight:700;padding:6px 0;text-align:left}
+.pillbtn{padding:8px 14px;border-radius:999px;border:1px solid var(--teal);color:var(--tealtxt);font-size:13px;font-weight:700;background:transparent}
+.pillbtn:hover,.pillbtn.on{background:var(--fill);color:#06201c}
+.linkbtn{background:none;border:none;color:var(--tealtxt);font-size:14px;font-weight:700;padding:6px 0;text-align:left}
 
 /* Tarjetas */
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -81,20 +193,20 @@ main{flex:1;padding:18px 18px 110px}
 .chip{font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 .sal{font-family:Fraunces,Georgia,serif;font-size:24px;color:var(--mustard)}
 .sal small{font-family:Manrope,system-ui,sans-serif;font-size:13px;color:var(--muted)}
-.badge-gold{display:inline-block;background:var(--mustard);color:#2b1d05;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-bottom:10px}
-.badge-teal{display:inline-block;background:rgba(82,227,210,.15);color:var(--teal);border:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+.badge-gold{display:inline-block;align-self:flex-start;width:auto;background:var(--mustard);color:#2b1d05;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-bottom:10px}
+.badge-teal{display:inline-block;background:rgba(82,227,210,.15);color:var(--tealtxt);border:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
 .brandrow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .brandrow img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
-.match{font-family:Fraunces,Georgia,serif;font-size:26px;color:var(--teal)}
+.match{font-family:Fraunces,Georgia,serif;font-size:26px;color:var(--tealtxt)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .row.between{justify-content:space-between}
 .mt{margin-top:14px}.mb{margin-bottom:14px}
 .divider{height:1px;background:var(--line);margin:18px 0}
 .empty{text-align:center;padding:44px 20px;color:var(--muted)}
-.empty .big{font-family:Fraunces,Georgia,serif;font-size:44px;color:var(--teal);margin-bottom:8px}
-.err{background:rgba(200,119,90,.14);border:1px solid rgba(200,119,90,.5);color:#f0c9b8;border-radius:14px;padding:14px 16px;font-size:14px;margin-bottom:16px}
-.okmsg{background:rgba(82,227,210,.12);border:1px solid var(--line);color:var(--teal);border-radius:14px;padding:14px 16px;font-size:14px;margin-bottom:16px}
-.thumb{height:170px;border-radius:16px;overflow:hidden;margin-bottom:14px;background:#0c1614}
+.empty .big{font-family:Fraunces,Georgia,serif;font-size:44px;color:var(--tealtxt);margin-bottom:8px}
+.err{background:rgba(200,119,90,.14);border:1px solid rgba(200,119,90,.5);color:var(--err-ink);border-radius:14px;padding:14px 16px;font-size:14px;margin-bottom:16px}
+.okmsg{background:rgba(82,227,210,.12);border:1px solid var(--line);color:var(--tealtxt);border-radius:14px;padding:14px 16px;font-size:14px;margin-bottom:16px}
+.thumb{height:170px;border-radius:16px;overflow:hidden;margin-bottom:14px;background:var(--field)}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 .kv div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
@@ -110,31 +222,82 @@ ul.clean li:last-child{border-bottom:none}
 @keyframes sh{to{background-position:-200% 0}}
 
 /* Barra inferior */
-.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(10,19,17,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bar);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .bottomnav .in{max-width:720px;margin:0 auto;display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
 .bottomnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);padding:6px 8px;border-radius:12px;min-width:56px}
-.bottomnav a.on{color:var(--teal)}
-.bottomnav a .ic{font-size:19px;line-height:1}
+.bottomnav a.on{color:var(--tealtxt)}
+.bottomnav a .ic{display:flex;width:24px;height:24px}.bottomnav a .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .bottomnav a .dot{width:7px;height:7px;border-radius:50%;background:#e5484d;margin-top:-4px}
 .dotred{position:relative}
-.dotred::after{content:"";position:absolute;top:2px;right:8px;width:8px;height:8px;border-radius:50%;background:#e5484d;border:2px solid #0a1311}
+.dotred::after{content:"";position:absolute;top:2px;right:8px;width:8px;height:8px;border-radius:50%;background:#e5484d;border:2px solid var(--bg)}
 
 /* Hoja de contacto (espejo de la app) */
 .sheet-back{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
 .sheet-back.open{display:flex}
-.sheet{width:100%;max-width:560px;background:#122622;border:1px solid var(--line);border-bottom:none;border-radius:26px 26px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.8,.2,1)}
+.sheet{width:100%;max-width:560px;background:var(--sheet);border:1px solid var(--line);border-bottom:none;border-radius:26px 26px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.sheet h3{font-size:24px;margin-bottom:2px}
-.sheet .sub{color:var(--muted);font-size:14px;margin-bottom:4px}
-.sheet .hours{color:var(--mustard);font-size:13px;font-weight:700;margin-bottom:16px}
+.sheet h3{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:28px;margin-bottom:6px}
+.sheet .sub{color:var(--ink);font-size:16px;font-weight:700;margin-bottom:2px}
+.sheet .sub2{color:var(--muted);font-size:14px;margin-bottom:4px}
+.sheet .hours{color:var(--mustard);font-size:13px;font-weight:700;margin-bottom:4px}
 .sheet .btn{width:100%;margin-top:10px}
+.sheet .btn svg{width:19px;height:19px;flex:none}
 .sheet .close{width:100%;background:none;border:none;color:var(--muted);font-size:14px;font-weight:700;padding:12px 0 0}
+/* Caja del mensaje (espejo de la app): etiqueta flotante sobre el borde */
+.msg-box{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:18px}
+.msg-box label{position:absolute;top:-10px;left:14px;background:var(--sheet);padding:0 8px;font-size:13px;color:var(--muted);margin:0}
+.msg-box p{font-size:15px;line-height:1.55;white-space:pre-line;margin:0}
+/* Fila WhatsApp + Llamar (espejo de la app): una al lado de la otra */
+.contact-row{display:flex;gap:10px;margin-top:18px}
+.contact-row .btn{flex:1;margin-top:0;min-width:0}
+.copy-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:none;border:none;color:var(--tealtxt);font-size:15px;font-weight:700;padding:16px 0 4px;cursor:pointer;font-family:inherit}
+.copy-link svg{width:18px;height:18px;flex:none}
+.dl-err{background:rgba(200,119,90,.15);border:1px solid rgba(200,119,90,.5);color:#f0c9b8;border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0 0}
+.dl-ok{background:rgba(82,227,210,.12);border:1px solid rgba(82,227,210,.45);color:var(--tealtxt);border-radius:12px;padding:14px;font-size:15px;text-align:center;margin-top:16px}
+/* Reacciones y comentarios (espejo de la app) */
+.react-row{display:flex;align-items:center;gap:6px;margin-top:14px;flex-wrap:wrap}
+.react-btn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--muted);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.react-btn svg{width:17px;height:17px;flex:none}
+.react-btn:hover{border-color:var(--teal);color:var(--tealtxt)}
+.react-btn.on{border-color:var(--teal);color:var(--tealtxt);background:rgba(82,227,210,.12)}
+.react-btn:disabled{opacity:.55;cursor:default}
+.cmt{display:flex;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+.cmt:first-child{border-top:none}
+.cmt .avatar{width:36px;height:36px;border-radius:50%;flex:none;object-fit:cover;background:var(--fill);color:#06201c;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.cmt .cmt-body{flex:1;min-width:0}
+.cmt .cmt-head{font-size:13px;color:var(--muted)}
+.cmt .cmt-head b{color:var(--ink);font-size:14px}
+.cmt .cmt-text{margin:4px 0 6px;white-space:pre-line;overflow-wrap:break-word}
+.cmt .cmt-actions{display:flex;gap:14px}
+.cmt .cmt-actions button{background:none;border:none;color:var(--tealtxt);font-size:13px;font-weight:700;cursor:pointer;padding:0;font-family:inherit;display:inline-flex;align-items:center;gap:5px}
+.cmt .cmt-actions button svg{width:14px;height:14px}
+.cmt .cmt-actions button.danger{color:var(--danger)}
+.cmt-replies{border-left:2px solid var(--line);padding-left:14px;margin-top:10px}
+.cmt-reply-form{margin-top:10px}
+.cmt-form textarea,.cmt-reply-form textarea{width:100%;box-sizing:border-box}
+.thread{cursor:pointer}
+.thread.open{border-color:var(--teal)}
+.thread-body{margin-top:12px}
 
 /* Toast */
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);z-index:80;background:#eef5f2;color:#06201c;font-weight:700;font-size:14px;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);z-index:80;background:var(--toastbg);color:var(--toastfg);font-weight:700;font-size:14px;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-@media (max-width:560px){.kv{grid-template-columns:1fr}main{padding:14px 14px 110px}}
+
+/* Refinado: entrada escalonada, foco visible, acento de sección */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.view>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.view>*:nth-child(2){animation-delay:.05s}.view>*:nth-child(3){animation-delay:.1s}.view>*:nth-child(4){animation-delay:.15s}
+#list>.card,#list>article{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+#list>:nth-child(2){animation-delay:.06s}#list>:nth-child(3){animation-delay:.12s}#list>:nth-child(4){animation-delay:.18s}#list>:nth-child(5){animation-delay:.24s}#list>:nth-child(n+6){animation-delay:.3s}
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+@media (hover:hover){.card:hover{border-color:rgba(82,227,210,.38);transform:translateY(-2px);box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}}
+.eyebrow::before{content:"";display:inline-block;width:22px;height:1px;background:currentColor;margin-right:10px;vertical-align:middle;opacity:.7}
+.pct{box-shadow:0 0 0 4px rgba(217,168,92,.12),0 0 22px rgba(217,168,92,.18)}
+:focus-visible{outline:2px solid var(--tealtxt);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.view>*,#list>.card,#list>article{animation:none!important}.card:hover{transform:none}}
+@media (max-width:560px){.kv{grid-template-columns:1fr}main{padding:14px 14px 110px}.brand{font-size:0}.rolepill{padding:5px 9px;font-size:10px}.topbar{padding:12px 14px}}
+@media (max-width:420px){.btn{padding:12px 16px;font-size:14px}.actions{gap:8px}.contact-row{gap:8px}.bottomnav a{min-width:0;flex:1;padding:6px 2px;font-size:10px}.donut-wrap{flex-wrap:wrap;justify-content:center}.stat{padding:12px;gap:10px}.stat .ic{width:36px;height:36px}.stat b{font-size:22px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -142,14 +305,14 @@ ul.clean li:last-child{border-bottom:none}
 <div class="aurora"><i></i><i></i><i></i></div>
 
 <div class="loader" id="loader" aria-hidden="true">
-  <img src="assets/logo.png" alt="">
-  <div class="lname">CubaPincha</div>
+  <img src="assets/logo-hands.png" alt="">
+  <div class="lname" aria-label="CubaPincha"><span style="--d:.05s">C</span><span style="--d:.10s">u</span><span style="--d:.15s">b</span><span style="--d:.20s">a</span><span style="--d:.25s">P</span><span style="--d:.30s">i</span><span style="--d:.35s">n</span><span style="--d:.40s">c</span><span style="--d:.45s">h</span><span style="--d:.50s">a</span></div>
   <div class="lbar"><i></i></div>
 </div>
 
 <div class="app">
   <header class="topbar">
-    <a class="brand" href="#/"><img src="assets/logo.png" alt="Logo de CubaPincha">CubaPincha</a>
+    <a class="brand" href="#/"><img src="assets/logo-hands.png" alt="Logo de CubaPincha">CubaPincha</a>
     <div class="topacts" id="topacts"></div>
   </header>
 
@@ -162,6 +325,7 @@ ul.clean li:last-child{border-bottom:none}
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
     <h3 id="sheet-title">Contactar</h3>
     <p class="sub" id="sheet-sub"></p>
+    <p class="sub2" id="sheet-sub2"></p>
     <p class="hours" id="sheet-hours"></p>
     <div id="sheet-body"></div>
     <button class="close" id="sheet-close">Cerrar</button>
@@ -207,14 +371,14 @@ function emptyBox(big, text){ return `<div class="empty"><div class="big">${esc(
 const SKEY = 'cubapincha_session_v1';
 let session = null;
 try { session = JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch(e){ session = null; }
-function saveSession(s){ session = s; if (s) localStorage.setItem(SKEY, JSON.stringify(s)); else localStorage.removeItem(SKEY); }
+function saveSession(s){ session = s; if (s) { localStorage.setItem(SKEY, JSON.stringify(s)); window.__authRedirected = false; try { sessionStorage.removeItem('oauth_started'); } catch(e){} } else localStorage.removeItem(SKEY); }
 function sessionExpired(){ return !session || !session.access_token || (session.expires_at && Date.now() > session.expires_at - 30000); }
 async function gotrue(path, body, token){
   const headers = {'Content-Type':'application/json', 'apikey': ANON};
   if (token) headers['Authorization'] = 'Bearer ' + token;
   const r = await fetch(SB + path, {method:'POST', headers, body: body ? JSON.stringify(body) : undefined});
   const d = await r.json().catch(()=>({}));
-  if (!r.ok) throw new Error((d && (d.msg || d.message || d.error_description)) || 'No se pudo completar la acción. Inténtalo de nuevo.');
+  if (!r.ok) { const raw = (d && (d.msg || d.message || d.error_description)) || ''; throw new Error(/invalid login/i.test(raw) ? 'Correo o contraseña incorrectos.' : /already/i.test(raw) ? 'Ya existe una cuenta con ese correo.' : 'No se pudo completar la acción. Inténtalo de nuevo.'); }
   return d;
 }
 function storeTokens(d){
@@ -236,13 +400,82 @@ async function refreshSession(){
 }
 async function logout(){
   try { if (session) await gotrue('/auth/v1/logout', {}, session.access_token); } catch(e){}
+  try { sessionStorage.removeItem('auth_role'); } catch(e){}
   saveSession(null); me = null; location.hash = '#/'; render();
 }
-function googleLogin(){
-  const redirect = location.href.split('#')[0].split('?')[0];
-  location.href = SB + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirect);
+/* Login con Google: flujo PKCE con código + state (nunca tokens en la URL) */
+function b64url(buf){
+  const bytes = new Uint8Array(buf);
+  let s = '';
+  bytes.forEach(b => { s += String.fromCharCode(b); });
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
-function parseOAuthHash(){
+function randStr(n){
+  const a = new Uint8Array(n);
+  crypto.getRandomValues(a);
+  return b64url(a.buffer);
+}
+async function googleLogin(){
+  // En modo local (file://) el inicio con Google no puede completarse:
+  // tras autenticar, el navegador bloquea el regreso desde la web al
+  // archivo local y el login se queda cargando. Solo funciona en la web
+  // publicada (la URL ya está permitida en el servidor).
+  if (location.protocol === 'file:') {
+    const msg = 'El inicio con Google no funciona en modo local. Abre la app web desde henrytmr.github.io/cubapincha/webapp/app.html para entrar con Google.';
+    try { sessionStorage.setItem('oauth_error', msg); } catch(e){}
+    const box = $('#login-err'); if (box) box.innerHTML = errBox(msg);
+    toast('El inicio con Google solo funciona en la web publicada');
+    return;
+  }
+  const redirect = location.href.split('#')[0].split('?')[0];
+  try { sessionStorage.setItem('oauth_started', String(Date.now())); } catch(e){}
+  try {
+    const verifier = randStr(48);
+    const challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
+    const state = randStr(24);
+    try { sessionStorage.setItem('pkce_verifier', verifier); sessionStorage.setItem('pkce_state', state); } catch(e){}
+    location.href = SB + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirect)
+      + '&code_challenge=' + encodeURIComponent(challenge) + '&code_challenge_method=S256&state=' + encodeURIComponent(state);
+  } catch(e) {
+    // Sin WebCrypto (navegador viejo): flujo implícito como antes.
+    location.href = SB + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(redirect);
+  }
+}
+async function parseOAuthHash(){
+  const h = location.hash || '', q = location.search || '';
+  if (h.indexOf('error=') !== -1 || q.indexOf('error=') !== -1) {
+    const p = new URLSearchParams(h.slice(1) + '&' + q.slice(1));
+    const msg = (p.get('error_description') || p.get('error') || 'El inicio con Google no se completó.').replace(/\+/g, ' ');
+    try { sessionStorage.setItem('oauth_error', msg); } catch(e){}
+    history.replaceState(null, '', location.pathname + '#/login');
+    return false;
+  }
+  // PKCE: el código llega en la consulta (?code=...&state=...)
+  const qs = new URLSearchParams(q.slice(1));
+  const code = qs.get('code');
+  if (code) {
+    let verifier = '', savedState = '';
+    try { verifier = sessionStorage.getItem('pkce_verifier') || ''; savedState = sessionStorage.getItem('pkce_state') || ''; } catch(e){}
+    const state = qs.get('state') || '';
+    if ((savedState && state && state !== savedState) || !verifier) {
+      try { sessionStorage.setItem('oauth_error', 'El inicio con Google no se completó (respuesta no válida). Inténtalo de nuevo.'); } catch(e){}
+      history.replaceState(null, '', location.pathname + '#/login');
+      return false;
+    }
+    try {
+      const d = await gotrue('/auth/v1/token?grant_type=pkce', {auth_code: code, code_verifier: verifier});
+      if (d && d.access_token) {
+        storeTokens(d);
+        try { sessionStorage.removeItem('pkce_verifier'); sessionStorage.removeItem('pkce_state'); } catch(e){}
+        history.replaceState(null, '', location.pathname + '#/');
+        return true;
+      }
+    } catch(e){}
+    try { sessionStorage.setItem('oauth_error', 'El inicio con Google no se completó. Inténtalo de nuevo.'); } catch(e){}
+    history.replaceState(null, '', location.pathname + '#/login');
+    return false;
+  }
+  // Implícito (respaldo): tokens en el fragmento.
   if (!location.hash || location.hash.indexOf('access_token=') === -1) return false;
   const p = new URLSearchParams(location.hash.slice(1));
   const at = p.get('access_token'), rt = p.get('refresh_token');
@@ -272,6 +505,12 @@ async function api(action, body, opts){
     if (opts.auth && e.code === 'AUTH_REQUIRED' && session && session.refresh_token) {
       if (await refreshSession()) return await call();
     }
+    if (opts.auth && e.code === 'AUTH_REQUIRED' && session && !window.__authRedirected) {
+      window.__authRedirected = true;
+      saveSession(null); me = null;
+      location.hash = '#/login';
+      toast('Tu sesión caducó. Entra de nuevo.');
+    }
     throw e;
   }
 }
@@ -289,87 +528,369 @@ function openSheet(){ $('#sheet-back').classList.add('open'); }
 function closeSheet(){ $('#sheet-back').classList.remove('open'); }
 $('#sheet-close').addEventListener('click', closeSheet);
 $('#sheet-back').addEventListener('click', e => { if (e.target.id === 'sheet-back') closeSheet(); });
-function sheetContact(title, sub, hours, phone, whatsappUrl){
-  $('#sheet-title').textContent = title;
-  $('#sheet-sub').textContent = sub || '';
-  $('#sheet-hours').textContent = hours ? 'Horario recomendado: ' + hours : '';
+// Iconos de línea fina (identidad de la web): chat, teléfono, copiar.
+const ICO = {
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  thumbUp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>',
+  thumbDown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H6.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3z"/><path d="M17 2h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"/></svg>',
+  reply: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+};
+function sheetContact(o){
+  $('#sheet-title').textContent = o.title;
+  $('#sheet-sub').textContent = o.company || '';
+  $('#sheet-sub2').textContent = o.detail || '';
+  $('#sheet-hours').textContent = o.hours ? 'Horario recomendado: ' + o.hours : '';
   const body = $('#sheet-body');
-  if (!phone) {
-    body.innerHTML = `<div class="err">Esta empresa no tiene un medio de contacto público disponible.</div>
+  if (!o.phone) {
+    body.innerHTML = `<div class="err">${esc(o.note || 'Esta empresa no tiene un medio de contacto público disponible.')}</div>
       <a class="btn g block" href="#/login">Entrar para contactar</a>`;
   } else {
-    const wa = whatsappUrl || ('https://wa.me/' + phone.replace(/[^0-9]/g, ''));
+    const msg = o.message || '';
+    const base = (o.whatsappUrl && String(o.whatsappUrl).indexOf('https://wa.me/') === 0) ? o.whatsappUrl : ('https://wa.me/' + o.phone.replace(/[^0-9]/g, ''));
+    const wa = msg ? base + (base.indexOf('?') === -1 ? '?text=' : '&text=') + encodeURIComponent(msg) : base;
     body.innerHTML = `
-      <a class="btn w" href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp · ${esc(phone)}</a>
-      <a class="btn p" href="tel:${esc(phone.replace(/[^0-9+]/g, ''))}">Llamar · ${esc(phone)}</a>
-      <button class="btn g" id="sheet-copy">Copiar número</button>`;
+      ${msg ? `<div class="msg-box"><label>Mensaje</label><p>${esc(msg)}</p></div>` : ''}
+      <div class="contact-row">
+        <a class="btn p" href="${esc(wa)}" target="_blank" rel="noopener">${ICO.chat} WhatsApp</a>
+        <a class="btn g" href="tel:${esc(o.phone.replace(/[^0-9+]/g, ''))}">${ICO.phone} Llamar</a>
+      </div>
+      <button class="copy-link" id="sheet-copy" type="button">${ICO.copy} Copiar número</button>`;
     $('#sheet-copy').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(phone); toast('Número copiado'); }
-      catch(e){ toast(phone); }
+      try { await navigator.clipboard.writeText(o.phone); toast('Número copiado'); }
+      catch(e){ toast(o.phone); }
     });
   }
   openSheet();
 }
 async function contactForJob(job){
+  const place = job.city || job.provinceName || '';
+  const company = job.isSystem ? (job.brandLabel || 'CubaPincha') : (job.companyName || '');
+  const detail = job.title + (place ? ' · ' + place : '');
   const title = job.isSystem ? ('Contactar a ' + (job.brandLabel || 'CubaPincha')) : 'Contactar a la empresa';
-  const sub = job.title || 'Interés general';
+  const message = 'Hola, vi en CubaPincha la oferta de ' + job.title + (place ? ' en ' + place : '') + '.';
   if (!session) {
     if (job.isSystem && job.contactPhone) {
-      sheetContact(title, sub, job.contactHours, job.contactPhone, null);
+      sheetContact({title, company, detail, hours: job.contactHours, phone: job.contactPhone, whatsappUrl: null, message});
     } else {
-      sheetContact(title, sub, job.contactHours, '', null);
+      sheetContact({title, company, detail, hours: job.contactHours, phone: '', whatsappUrl: null, note: ''});
     }
     return;
   }
   try {
     const o = await api('contactOptions', {entityType:'job', entityId: job.jobId}, {auth:true});
-    sheetContact(title, sub, o.contactHours, o.authorized ? o.publicPhone : '', o.whatsappUrl);
+    const note = o.authorized ? '' : 'El contacto directo se abre cuando expresas interés y la empresa lo acepta, o cuando te invita. Expresa interés primero.';
+    sheetContact({title, company, detail, hours: o.contactHours, phone: o.authorized ? o.publicPhone : '', whatsappUrl: o.whatsappUrl, note, message});
   } catch(e){ toast(e.message); }
 }
 async function contactForCompany(companyId, companyName, offerTitle){
   const title = 'Contactar a la empresa';
-  if (!session) { sheetContact(title, offerTitle || 'Interés general', '', '', null); return; }
+  const message = 'Hola, vi en CubaPincha la empresa ' + companyName + '.';
+  if (!session) { sheetContact({title, company: companyName, detail: offerTitle || 'Interés general', hours: '', phone: '', whatsappUrl: null, message}); return; }
   try {
     const o = await api('contactOptions', {entityType:'company', entityId: companyId}, {auth:true});
-    sheetContact(title, offerTitle || 'Interés general', o.contactHours, o.authorized ? o.publicPhone : '', o.whatsappUrl);
+    const note = o.authorized ? '' : 'El contacto directo se abre cuando expresas interés y la empresa lo acepta, o cuando te invita.';
+    sheetContact({title, company: companyName, detail: offerTitle || 'Interés general', hours: o.contactHours, phone: o.authorized ? o.publicPhone : '', whatsappUrl: o.whatsappUrl, note, message});
   } catch(e){ toast(e.message); }
 }
 
+/* ============ Descarga de la app: solo por el registro de leads ============ */
+// Regla: ningún enlace descarga la APK de forma directa. Todos abren esta
+// hoja, que pide el correo y el teléfono; solo al guardarlos empieza la
+// descarga. Así cada descarga queda registrada en el servidor.
+function openDownloadSheet(){
+  $('#sheet-title').textContent = 'Descarga CubaPincha';
+  $('#sheet-sub').textContent = 'Déjanos tu correo y tu teléfono y la descarga empieza enseguida.';
+  $('#sheet-sub2').textContent = '';
+  $('#sheet-hours').textContent = '';
+  $('#sheet-body').innerHTML = `
+    <form id="dl-form">
+      <label for="dl-email">Gmail o correo</label>
+      <input id="dl-email" type="email" required autocomplete="email" placeholder="tu@correo.com">
+      <label for="dl-tel">Número de teléfono</label>
+      <input id="dl-tel" type="tel" required autocomplete="tel" placeholder="Ej. 535551234">
+      <p class="dl-err" id="dl-err" hidden></p>
+      <button class="btn p block" type="submit" id="dl-submit">Descargar la app</button>
+    </form>
+    <p class="dl-ok" id="dl-ok" hidden>¡Listo! Tu descarga empezó. Te avisaremos por correo cuando haya novedades.</p>
+    <p class="muted mt" style="text-align:center;font-size:12px">Solo usamos tus datos para avisarte de novedades. No los compartimos con nadie.</p>`;
+  openSheet();
+  $('#dl-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('#dl-email').value.trim();
+    const phone = $('#dl-tel').value.trim();
+    const err = $('#dl-err'); err.hidden = true;
+    const btn = $('#dl-submit'); btn.disabled = true; btn.textContent = 'Guardando…';
+    try {
+      const d = await api('registerDownloadLead', {email, phone, source:'webapp'});
+      if (!d || !d.saved) throw new Error('No se pudo guardar tus datos. Inténtalo de nuevo.');
+      $('#dl-form').hidden = true;
+      $('#dl-ok').hidden = false;
+      const a = document.createElement('a');
+      a.href = CFG.apkUrl; a.download = 'CubaPincha.apk';
+      document.body.appendChild(a); a.click(); a.remove();
+    } catch(e2) {
+      err.textContent = e2.message || 'No se pudo guardar tus datos. Inténtalo de nuevo.';
+      err.hidden = false;
+    } finally {
+      btn.disabled = false; btn.textContent = 'Descargar la app';
+    }
+  });
+}
+
+/* ============ Reacciones y comentarios (espejo de la app) ============ */
+// Reacciones: me gusta / no me gusta con interruptor (el mismo voto lo
+// quita, el contrario cambia el voto) y contador de comentarios.
+// Comentarios públicos con hilos (respuestas), mención @ al responder y
+// borrado por el autor o por el dueño de la publicación o perfil.
+function reactRowHtml(entityType, entityId, o){
+  const mine = o.myReaction || null;
+  return `<div class="react-row" data-entity-type="${esc(entityType)}" data-entity-id="${esc(entityId)}">
+    <button class="react-btn${mine === 'like' ? ' on' : ''}" data-react="like" type="button" aria-label="Me gusta">${ICO.thumbUp}<span>${esc(o.likeCount || 0)}</span></button>
+    <button class="react-btn${mine === 'dislike' ? ' on' : ''}" data-react="dislike" type="button" aria-label="No me gusta">${ICO.thumbDown}<span>${esc(o.dislikeCount || 0)}</span></button>
+    <button class="react-btn" data-react="comments" type="button" aria-label="Comentarios">${ICO.chat}<span>${esc(o.commentCount || 0)}</span></button>
+  </div>`;
+}
+function cmtAvatar(c){
+  const ini = (c.authorName || '?').trim().slice(0, 2).toUpperCase();
+  return c.authorPhotoThumbUrl
+    ? `<img class="avatar" src="${esc(c.authorPhotoThumbUrl)}" alt="">`
+    : `<span class="avatar">${esc(ini)}</span>`;
+}
+function cmtItemHtml(c, canModerate, repliesHtml){
+  const mine = me && me.userId && c.authorId === me.userId;
+  const role = c.authorRole === 'company' ? 'Empresa' : (c.authorRole === 'worker' ? 'Trabajador' : '');
+  return `<article class="cmt${mine ? ' own' : ''}" data-cid="${esc(c.commentId)}">
+    <div>${cmtAvatar(c)}</div>
+    <div class="cmt-body">
+      <p class="cmt-head"><b>${esc(c.authorName || 'Usuario')}</b>${role ? ' · ' + role : ''} · ${esc((c.createdAt || '').slice(0, 10))}</p>
+      <p class="cmt-text">${esc(c.text || '')}</p>
+      <div class="cmt-actions">
+        ${session ? `<button type="button" data-cmt-reply="${esc(c.commentId)}" data-cmt-author="${esc(c.authorId || '')}" data-cmt-name="${esc(c.authorName || '')}">${ICO.reply} Responder</button>` : ''}
+        ${(mine || canModerate) ? `<button type="button" class="danger" data-cmt-del="${esc(c.commentId)}">${ICO.trash} Borrar</button>` : ''}
+      </div>
+      <div class="cmt-replies">${repliesHtml || ''}</div>
+    </div>
+  </article>`;
+}
+async function mountComments(el, entityType, entityId, canModerate){
+  if (!el) return;
+  el.dataset.cmtMount = '1';
+  el._cmt = {entityType, entityId, canModerate: !!canModerate, cursor: null, items: [], total: 0};
+  el.innerHTML = `<p class="eyebrow">Comentarios</p><div class="cmt-list">${skeleton(2)}</div>`;
+  await loadCmtPage(el, false);
+}
+async function loadCmtPage(el, more){
+  const s = el._cmt; if (!s) return;
+  try {
+    const d = await api('listComments', {entityType: s.entityType, entityId: s.entityId, limit: 20, cursor: more ? s.cursor : undefined});
+    const items = d.comments || [];
+    s.items = more ? s.items.concat(items) : items;
+    s.cursor = d.nextCursor || null;
+    s.total = d.total != null ? d.total : s.items.length;
+    renderCmtSection(el);
+  } catch(e){
+    // Las ofertas del sistema (sin empresa dueña) no admiten comentarios
+    // en el servidor: se muestra una nota discreta, no un error.
+    el.innerHTML = `<p class="eyebrow">Comentarios</p>` + (e.code === 'NOT_FOUND'
+      ? `<p class="muted">Los comentarios no están disponibles en esta publicación.</p>`
+      : errBox(e.message || 'No se pudieron cargar los comentarios.'));
+  }
+}
+function renderCmtSection(el){
+  const s = el._cmt; if (!s) return;
+  const tops = s.items.filter(c => !c.parentId);
+  const byParent = {};
+  s.items.filter(c => c.parentId).forEach(c => { (byParent[c.parentId] = byParent[c.parentId] || []).push(c); });
+  const listHtml = tops.map(t => {
+    const replies = (byParent[t.commentId] || []).slice().sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+    return cmtItemHtml(t, s.canModerate, replies.map(r => cmtItemHtml(r, s.canModerate, '')).join(''));
+  }).join('');
+  const formHtml = session
+    ? `<form class="cmt-form" data-entity-type="${esc(s.entityType)}" data-entity-id="${esc(s.entityId)}">
+        <textarea rows="2" maxlength="1000" required placeholder="Escribe un comentario…"></textarea>
+        <div class="actions"><button class="btn p sm" type="submit">Comentar</button></div>
+      </form>`
+    : `<p class="muted">Entra a tu cuenta para comentar.</p><div class="actions"><a class="btn p sm" href="#/login">Entrar</a></div>`;
+  el.innerHTML = `<p class="eyebrow">Comentarios (${esc(s.total)})</p>` + formHtml
+    + `<div class="cmt-list">${listHtml || '<p class="muted">Aún no hay comentarios. Sé el primero.</p>'}</div>`
+    + (s.cursor ? `<div class="actions"><button class="btn g sm" data-cmt-more="1" type="button">Cargar más</button></div>` : '');
+}
+document.addEventListener('click', async e => {
+  const rb = e.target.closest('[data-react]');
+  if (rb) {
+    const row = rb.closest('.react-row'); if (!row) return;
+    const kind = rb.getAttribute('data-react');
+    const entityType = row.getAttribute('data-entity-type'), entityId = row.getAttribute('data-entity-id');
+    if (kind === 'comments') {
+      const c = document.querySelector('#comments textarea, [data-cmt-mount] textarea');
+      if (c) { c.scrollIntoView({behavior:'smooth', block:'center'}); c.focus(); }
+      return;
+    }
+    if (!session) { toast('Entra a tu cuenta para reaccionar.'); location.hash = '#/login'; return; }
+    rb.disabled = true;
+    try {
+      const d = await api('react', {entityType, entityId, reaction: kind}, {auth:true});
+      row.outerHTML = reactRowHtml(entityType, entityId, d);
+    } catch(err){ toast(err.message); rb.disabled = false; }
+    return;
+  }
+  const replyBtn = e.target.closest('[data-cmt-reply]');
+  if (replyBtn) {
+    const mount = replyBtn.closest('[data-cmt-mount]'); if (!mount || !mount._cmt) return;
+    mount.querySelectorAll('.cmt-reply-form').forEach(f => f.remove());
+    const s = mount._cmt;
+    const name = replyBtn.getAttribute('data-cmt-name') || '';
+    const html = `<form class="cmt-reply-form" data-parent="${esc(replyBtn.getAttribute('data-cmt-reply'))}" data-mention="${esc(replyBtn.getAttribute('data-cmt-author') || '')}" data-entity-type="${esc(s.entityType)}" data-entity-id="${esc(s.entityId)}">
+      <textarea rows="2" maxlength="1000" required placeholder="Responder a ${esc(name)}…">@${esc(name)} </textarea>
+      <div class="actions"><button class="btn p sm" type="submit">Responder</button><button class="btn g sm" type="button" data-cmt-cancel="1">Cancelar</button></div></form>`;
+    replyBtn.closest('.cmt-actions').insertAdjacentHTML('afterend', html);
+    replyBtn.closest('.cmt').querySelector('.cmt-reply-form textarea').focus();
+    return;
+  }
+  if (e.target.closest('[data-cmt-cancel]')) { const f = e.target.closest('.cmt-reply-form'); if (f) f.remove(); return; }
+  const delBtn = e.target.closest('[data-cmt-del]');
+  if (delBtn) {
+    if (!confirm('¿Borrar este comentario?')) return;
+    const mount = delBtn.closest('[data-cmt-mount]'); if (!mount || !mount._cmt) return;
+    try { await api('deleteComment', {commentId: delBtn.getAttribute('data-cmt-del')}, {auth:true}); await loadCmtPage(mount, false); toast('Comentario borrado.'); }
+    catch(err){ toast(err.message); }
+    return;
+  }
+  const moreBtn = e.target.closest('[data-cmt-more]');
+  if (moreBtn) { const mount = moreBtn.closest('[data-cmt-mount]'); if (mount) loadCmtPage(mount, true); return; }
+  const thread = e.target.closest('.thread');
+  if (thread && !e.target.closest('.thread-body')) {
+    const body = thread.querySelector('.thread-body'); if (!body) return;
+    const open = thread.classList.toggle('open');
+    body.hidden = !open;
+    if (open && !body.dataset.loaded) {
+      body.dataset.loaded = '1';
+      const m = document.createElement('div'); body.appendChild(m);
+      await mountComments(m, body.getAttribute('data-entity-type'), body.getAttribute('data-entity-id'), body.getAttribute('data-can-mod') === '1');
+    }
+    return;
+  }
+});
+// Toda tarjeta de oferta o perfil es clickeable: tocarla abre su detalle.
+// Los botones y enlaces de dentro siguen funcionando (no se interceptan).
+document.addEventListener('click', e => {
+  if (e.target.closest('a,button,input,textarea,select,label,[data-react]')) return;
+  const card = e.target.closest('[data-href]');
+  if (card) location.hash = card.dataset.href;
+});
+document.addEventListener('submit', async e => {
+  const f = e.target;
+  if (!f.matches('.cmt-form') && !f.matches('.cmt-reply-form')) return;
+  e.preventDefault();
+  if (!session) { location.hash = '#/login'; return; }
+  const ta = f.querySelector('textarea'); const text = (ta.value || '').trim();
+  if (!text) return;
+  const body = {entityType: f.getAttribute('data-entity-type'), entityId: f.getAttribute('data-entity-id'), text};
+  const parent = f.getAttribute('data-parent');
+  if (parent) { body.parentId = parent; const m = f.getAttribute('data-mention'); if (m) body.mentions = [m]; }
+  const btn = f.querySelector('button[type="submit"]'); btn.disabled = true;
+  try {
+    await api('addComment', body, {auth:true});
+    const mount = f.closest('[data-cmt-mount]'); if (mount) await loadCmtPage(mount, false);
+    toast('Comentario publicado.');
+  } catch(err){ toast(err.message); btn.disabled = false; }
+});
+
+/* ============ Mensajes: hilos de comentarios en lo propio ============ */
+// Como en la app: NO es pestaña de la barra inferior; se abre desde el
+// Inicio (trabajador) o el Panel (empresa). Trabajador: comentarios en su
+// perfil y en las ofertas en las que participó. Empresa: comentarios en
+// sus ofertas. Tocar un hilo lo abre con sus respuestas para responder.
+async function viewMessages(){
+  const v = $('#view');
+  v.innerHTML = `<p class="eyebrow">Mensajes</p><h1>Tus <em>mensajes.</em></h1>
+    <p class="lead">Comentarios en tus ofertas y en tu perfil. Toca un hilo para leerlo y responder.</p>
+    <div id="list">${skeleton(3)}</div>`;
+  const entities = [];
+  try {
+    if (isCompany()) {
+      const d = await api('jobs', {limit: 50}, {auth:true});
+      (d.items || []).forEach(o => entities.push({type:'job', id:o.jobId, label:o.title, sub:'Tu oferta', mod:true}));
+    } else {
+      const pid = me && me.profile && (me.profile.workerId || me.profile.id);
+      if (pid) entities.push({type:'worker', id: pid, label:'Tu perfil', sub:'Comentarios en tu perfil', mod:true});
+      const a = await api('applications', {limit: 50}, {auth:true});
+      const seen = new Set();
+      (a.items || []).forEach(x => { if (x.jobId && !seen.has(x.jobId)) { seen.add(x.jobId); entities.push({type:'job', id:x.jobId, label:x.jobTitle, sub:'Oferta en la que participaste', mod:false}); } });
+    }
+  } catch(e){ $('#list').innerHTML = errBox(e.message); return; }
+  const threads = [];
+  for (const ent of entities.slice(0, 20)) {
+    try {
+      const c = await api('listComments', {entityType: ent.type, entityId: ent.id, limit: 1});
+      if ((c.total || 0) > 0 && (c.comments || []).length) threads.push({...ent, total: c.total, last: c.comments[0]});
+    } catch(e){}
+  }
+  threads.sort((a, b) => String(b.last.createdAt || '').localeCompare(String(a.last.createdAt || '')));
+  if (!threads.length) { $('#list').innerHTML = emptyBox('—', 'Aún no tienes mensajes. Cuando alguien comente en tus ofertas o en tu perfil, aparecerá aquí.'); return; }
+  $('#list').innerHTML = threads.map(t => `<article class="card thread">
+    <div class="row between"><div style="display:flex;gap:10px;align-items:center">${cmtAvatar(t.last)}<div><h3>${esc(t.label)}</h3><p class="co">${esc(t.sub)} · ${esc(t.total)} comentario${t.total === 1 ? '' : 's'}</p></div></div><span class="muted">${esc((t.last.createdAt || '').slice(0,10))}</span></div>
+    <p class="muted"><b>${esc(t.last.authorName || 'Usuario')}:</b> ${esc((t.last.text || '').slice(0, 120))}</p>
+    <div class="thread-body" hidden data-entity-type="${esc(t.type)}" data-entity-id="${esc(t.id)}" data-can-mod="${t.mod ? '1' : '0'}"></div>
+  </article>`).join('');
+}
+
+/* Seguimiento de candidatura como línea de pasos */
+function stepsHtml(status){
+  const steps = ['sent','reviewing','interview','hired'];
+  if (!status || status === 'withdrawn' || status === 'rejected') return '';
+  const at = steps.indexOf(status); if (at < 0) return '';
+  return `<div class="steps">${steps.map((s,i)=>`<div class="st ${i < at ? 'done' : (i === at ? 'now' : '')}">${esc(APP_STATUS[s])}</div>`).join('')}</div>`;
+}
+
 /* ============ Vistas sin sesión ============ */
+/* Anillo de coincidencia: el % dentro de un círculo elegante. A partir
+   de 80% el anillo respira (avisa que es una coincidencia fuerte). */
+function ringSvg(pct, size){
+  const p = Math.max(0, Math.min(100, Math.round(pct || 0)));
+  const s = size || 56, r = (s / 2) - 5, c = 2 * Math.PI * r;
+  const hot = p >= 80;
+  const col = hot ? 'var(--mustard)' : 'var(--teal)';
+  return `<span class="ring${hot ? ' ring-hot' : ''}" title="${p}% de coincidencia" style="width:${s}px;height:${s}px"><svg viewBox="0 0 ${s} ${s}" width="${s}" height="${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="5"/><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(p / 100 * c).toFixed(1)} ${c.toFixed(1)}"/></svg><span class="rv">${p}%</span></span>`;
+}
 function jobCard(o, withMatch){
   const brand = o.isSystem ? (o.brandLabel || 'CubaPincha') : (o.companyName || o.company || '');
   const avatar = o.isSystem ? (o.brandPhotoUrl || 'assets/logo.png') : (o.companyPhotoThumbUrl || 'assets/logo.png');
   const id = o.jobId || o.id;
-  const match = withMatch && o.matchScore != null ? `<span class="pct">${Math.round(o.matchScore)}%</span>` : '';
-  return `<article class="card">
+  const match = withMatch && o.matchScore != null ? ringSvg(o.matchScore) : '';
+  return `<article class="card" data-href="#/oferta/${esc(id)}">
     ${o.isSystem ? `<span class="badge-gold">${esc(brand)}</span>` : ''}
     <div class="brandrow"><img src="${esc(avatar)}" alt="" loading="lazy">${match}<div><h3>${esc(o.title)}</h3><p class="co">${esc(brand)}</p></div></div>
     ${o.photoThumbUrl || o.photo ? `<div class="thumb"><img src="${esc(o.photoThumbUrl || o.photo)}" alt="Foto de la oferta ${esc(o.title)}" loading="lazy"></div>` : ''}
     <div class="chips">${chipsOf(o)}</div>
     ${salaryText(o) ? `<p class="sal">${salaryText(o)}</p>` : ''}
+    ${reactRowHtml('job', id, o)}
     <div class="row mt"><a class="btn g sm" href="#/oferta/${esc(id)}">Ver oferta</a></div>
   </article>`;
 }
 async function viewGuestOffers(){
   const v = $('#view');
-  v.innerHTML = `<p class="eyebrow">Ofertas destacadas</p><h1>Trabajo real, <em>publicado ahora.</em></h1>
+  v.innerHTML = `<p class="eyebrow">Ofertas destacadas</p><h1>Trabajo publicado, <em>ahora mismo.</em></h1>
     <p class="lead">Estas ofertas están publicadas en CubaPincha en este momento. Toca una para verla completa.</p>
     <div id="list">${skeleton(2)}</div>
-    <p class="muted mt">¿Buscas más? <a href="#/login" style="color:var(--teal);font-weight:700">Entra a tu cuenta</a> para ver todas las ofertas con tu porcentaje de coincidencia.</p>`;
+    <p class="muted mt">¿Buscas más? <a href="#/login" style="color:var(--tealtxt);font-weight:700">Entra a tu cuenta</a> para ver todas las ofertas con tu porcentaje de coincidencia.</p>`;
   try {
-    const r = await fetch(CFG.siteUrl + 'ofertas.json');
-    const list = await r.json();
+    const d = await api('publicJobs', {limit: 20});
+    const list = d.items || [];
     const box = $('#list');
-    if (!Array.isArray(list) || !list.length) { box.innerHTML = emptyBox('—', 'Aún no hay ofertas destacadas aquí. Descarga la app para verlas todas.'); return; }
+    if (!Array.isArray(list) || !list.length) { box.innerHTML = emptyBox('—', 'Aún no hay ofertas destacadas. Entra a tu cuenta para verlas todas.'); return; }
     box.innerHTML = list.map(o => jobCard(o, false)).join('');
   } catch(e){ $('#list').innerHTML = errBox('No se pudieron cargar las ofertas. Revisa tu conexión e inténtalo de nuevo.'); }
 }
 async function viewJobDetail(id){
   const v = $('#view');
-  v.innerHTML = `<p class="muted"><a href="#/" style="color:var(--teal)">← Volver a las ofertas</a></p><div class="mt">${skeleton(1)}</div>`;
+  v.innerHTML = `<p class="muted"><a href="#/" style="color:var(--tealtxt)">← Volver a las ofertas</a></p><div class="mt">${skeleton(1)}</div>`;
   let job;
   try { job = session ? await api('job', {id}, {auth:true}) : await api('publicJob', {id}); }
-  catch(e){ v.innerHTML = `<p class="muted"><a href="#/" style="color:var(--teal)">← Volver</a></p>` + errBox(e.message || 'No se encontró esta oferta.'); return; }
+  catch(e){ v.innerHTML = `<p class="muted"><a href="#/" style="color:var(--tealtxt)">← Volver</a></p>` + errBox(e.message || 'No se encontró esta oferta.'); return; }
   const brand = job.isSystem ? (job.brandLabel || 'CubaPincha') : job.companyName;
   const avatar = job.isSystem ? (job.brandPhotoUrl || 'assets/logo.png') : (job.companyPhotoThumbUrl || 'assets/logo.png');
   const appStatus = job.applicationStatus;
@@ -379,6 +900,7 @@ async function viewJobDetail(id){
     <div class="chips">${chipsOf(job)}</div>
     ${job.matchScore != null ? `<p class="muted">Coincidencia contigo: <span class="match">${Math.round(job.matchScore)}%</span></p>` : ''}
     ${salaryText(job) ? `<p class="sal">${salaryText(job)}</p>` : ''}
+    ${reactRowHtml('job', job.jobId, job)}
     ${job.photoUrl ? `<div class="thumb mt"><img src="${esc(job.photoUrl)}" alt="Foto de la oferta ${esc(job.title)}"></div>` : ''}
     <div class="card"><h3>Descripción</h3><p class="muted" style="white-space:pre-line">${esc(job.description || 'Sin descripción.')}</p>
       ${job.responsibilities && job.responsibilities.length ? `<div class="divider"></div><h3>Responsabilidades</h3><ul class="clean">${job.responsibilities.map(r=>`<li>· ${esc(r)}</li>`).join('')}</ul>` : ''}
@@ -394,23 +916,42 @@ async function viewJobDetail(id){
       <div><dt>Publicada</dt><dd>${esc((job.publishedAt || '').slice(0,10))}</dd></div>
     </dl></div>
     <div id="detail-actions"></div>
-    ${job.similarJobs && job.similarJobs.length ? `<p class="eyebrow mt">Ofertas similares</p>${job.similarJobs.map(j=>jobCard(j,false)).join('')}` : ''}`;
+    ${job.similarJobs && job.similarJobs.length ? `<p class="eyebrow mt">Ofertas similares</p>${job.similarJobs.map(j=>jobCard(j,false)).join('')}` : ''}
+    <div id="comments" class="mt"></div>`;
   const box = $('#detail-actions');
+  const isOwner = isCompany() && job.companyId && me && me.profile && job.companyId === me.profile.id;
   if (job.isSystem) {
-    box.innerHTML = `<button class="btn p block" id="btn-contact">Contactar</button>
+    box.innerHTML = `<div class="actions"><button class="btn p" id="btn-contact">Contactar</button></div>
       <p class="muted mt" style="text-align:center">Esta oferta es de CubaPincha. El contacto es directo por WhatsApp o llamada, sin postulación.</p>`;
     $('#btn-contact').addEventListener('click', () => contactForJob(job));
   } else if (!session) {
-    box.innerHTML = `<a class="btn p block" href="#/login">Entra para postularte o contactar</a>
-      <a class="btn g block mt" href="${esc(CFG.apkUrl)}">Descargar la app</a>`;
+    box.innerHTML = `<div class="actions"><a class="btn p" href="#/login">Entra para postularte o contactar</a><button class="btn g" id="btn-dl">Descargar la app</button></div>`;
+    $('#btn-dl').addEventListener('click', openDownloadSheet);
+  } else if (isOwner) {
+    box.innerHTML = `<div class="okmsg">Esta oferta es tuya.</div>
+      <div class="actions">
+        <a class="btn p" href="#/candidatos/${esc(job.jobId)}">Ver candidatos</a>
+        <a class="btn g" href="#/editar/${esc(job.jobId)}">Editar</a>
+        ${job.status === 'published' ? `<button class="btn g" id="btn-pause">Pausar</button>` : ''}
+        ${job.status === 'draft' || job.status === 'paused' ? `<button class="btn p" id="btn-publish">Publicar</button>` : ''}
+        ${job.status !== 'closed' ? `<button class="btn danger" id="btn-close">Cerrar</button>` : ''}
+        <button class="btn danger" id="btn-archive">Archivar</button>
+        <button class="btn danger" id="btn-delete">Borrar</button>
+      </div>`;
+    const wire = (id, fn) => { const b = $(id); if (b) b.addEventListener('click', fn); };
+    wire('#btn-pause', async () => { try { await api('changeJobStatus', {jobId: job.jobId, status:'paused'}, {auth:true}); toast('Oferta pausada.'); viewJobDetail(id); } catch(e){ toast(e.message); } });
+    wire('#btn-publish', async () => { try { await api('publishJob', {jobId: job.jobId}, {auth:true}); toast('Oferta publicada. Se avisó a los trabajadores.'); viewJobDetail(id); } catch(e){ toast(e.message); } });
+    wire('#btn-close', async () => { if (!confirm('¿Cerrar esta oferta? Ya no recibirá más intereses.')) return; try { await api('changeJobStatus', {jobId: job.jobId, status:'closed'}, {auth:true}); toast('Oferta cerrada.'); viewJobDetail(id); } catch(e){ toast(e.message); } });
+    wire('#btn-archive', async () => { if (!confirm('¿Archivar esta oferta?')) return; try { await api('archiveJob', {jobId: job.jobId}, {auth:true}); toast('Oferta archivada.'); location.hash = '#/ofertas'; render(); } catch(e){ toast(e.message); } });
+    wire('#btn-delete', async () => { if (!confirm('¿Borrar esta oferta para siempre?')) return; try { await api('deleteJob', {jobId: job.jobId}, {auth:true}); toast('Oferta borrada.'); location.hash = '#/ofertas'; render(); } catch(e){ toast(e.message); } });
   } else if (isWorker()) {
     if (appStatus && appStatus !== 'withdrawn') {
       box.innerHTML = `<div class="okmsg">Ya expresaste interés en esta oferta. Estado: <b>${esc(APP_STATUS[appStatus] || appStatus)}</b></div>
-        <button class="btn g block" id="btn-contact">Contactar a la empresa</button>`;
+        ${stepsHtml(appStatus)}
+        <div class="actions"><button class="btn p" id="btn-contact">Contactar a la empresa</button></div>`;
       $('#btn-contact').addEventListener('click', () => contactForJob(job));
     } else {
-      box.innerHTML = `<button class="btn p block" id="btn-interest">Expresar interés</button>
-        <button class="btn g block mt" id="btn-contact">Contactar a la empresa</button>`;
+      box.innerHTML = `<div class="actions"><button class="btn p" id="btn-interest">Expresar interés</button><button class="btn g" id="btn-contact">Contactar a la empresa</button></div>`;
       $('#btn-interest').addEventListener('click', async () => {
         try { await api('expressInterest', {jobId: job.jobId}, {auth:true}); toast('Interés enviado a la empresa'); viewJobDetail(id); }
         catch(e){ toast(e.message); }
@@ -420,20 +961,129 @@ async function viewJobDetail(id){
   } else {
     box.innerHTML = `<p class="muted" style="text-align:center">Estás en el rol empresa. Esta oferta no es tuya.</p>`;
   }
+  detailExtras(job, id);
+  mountComments($('#comments'), 'job', job.jobId, isOwner);
+}
+function detailExtras(job, id){
+  const box = $('#detail-actions'); if (!box) return;
+  const saveHtml = isWorker() && !job.isSystem ? `<button class="btn g" id="btn-save">${job.saved ? 'Quitar de guardados' : 'Guardar oferta'}</button>` : '';
+  box.insertAdjacentHTML('beforeend', `<div class="actions">${saveHtml}<button class="btn g" id="btn-share">Compartir oferta</button></div>`);
+  $('#btn-share').addEventListener('click', async () => {
+    const url = CFG.siteUrl + 'oferta.html?id=' + encodeURIComponent(id);
+    try { await navigator.clipboard.writeText(url); toast('Enlace copiado'); } catch(e){ toast(url); }
+  });
+  const sb = $('#btn-save');
+  if (sb) sb.addEventListener('click', async () => {
+    try { await api('saveJob', {jobId: job.jobId, active: !job.saved}, {auth:true}); toast(job.saved ? 'Oferta quitada de guardados' : 'Oferta guardada'); viewJobDetail(id); }
+    catch(e){ toast(e.message); }
+  });
+}
+/* ============ Perfiles públicos ============ */
+function starsLine(n){ const r = Math.round(n || 0); return '★'.repeat(r) + '☆'.repeat(5 - r); }
+async function viewCompanyProfile(id){
+  const v = $('#view');
+  v.innerHTML = `<p class="muted"><a href="#/" style="color:var(--tealtxt)">← Volver</a></p><div class="mt">${skeleton(1)}</div>`;
+  let p;
+  try { p = await api('publicCompany', {id}); }
+  catch(e){ v.innerHTML = `<p class="muted"><a href="#/" style="color:var(--tealtxt)">← Volver</a></p>` + errBox(e.message || 'Empresa no encontrada.'); return; }
+  let ratings = [];
+  try { const r = await api('getRatings', {userId: p.userId, limit: 5}); ratings = r.ratings || []; } catch(e){}
+  const site = p.website ? (String(p.website).indexOf('://') === -1 ? 'https://' + p.website : p.website) : '';
+  v.innerHTML = `
+    <div class="brandrow"><img src="${esc(p.photoThumbUrl || p.photoUrl || 'assets/logo.png')}" alt=""><div><h1 style="margin:0">${esc(p.displayName || p.legalName || 'Empresa')}</h1><p class="co">${esc(p.industry || '')}${p.verified ? ' · ✓ Verificada' : ''}</p></div></div>
+    ${p.ratingTotal ? `<p class="muted">Valoración: <b style="color:var(--mustard)">${starsLine(p.ratingAverage)}</b> ${esc(p.ratingAverage || '')} (${esc(p.ratingTotal)} valoraciones)</p>` : '<p class="muted">Aún sin valoraciones.</p>'}
+    ${p.description ? `<div class="card"><p class="muted" style="white-space:pre-line">${esc(p.description)}</p></div>` : ''}
+    <div class="card"><h3>Datos</h3><dl class="kv">
+      <div><dt>Ciudad</dt><dd>${esc(p.city || p.provinceName || '—')}</dd></div>
+      <div><dt>Provincia</dt><dd>${esc(p.provinceName || '—')}</dd></div>
+      <div><dt>Municipio</dt><dd>${esc(p.municipalityName || '—')}</dd></div>
+      <div><dt>Sitio web</dt><dd>${site ? `<a href="${esc(site)}" target="_blank" rel="noopener">${esc(p.website)}</a>` : '—'}</dd></div>
+      <div><dt>Horario de contacto</dt><dd>${esc(p.contactHours || '—')}</dd></div>
+    </dl></div>
+    ${ratings.length ? `<p class="eyebrow mt">Valoraciones</p>${ratings.map(r=>`<article class="card"><p><b style="color:var(--mustard)">${starsLine(r.stars)}</b> · ${esc(r.authorName || '')}</p>${r.comment ? `<p class="muted">«${esc(r.comment)}»</p>` : ''}<p class="muted">${esc((r.createdAt || '').slice(0,10))}</p></article>`).join('')}` : ''}
+    ${isWorker() ? `<div class="actions"><button class="btn p" id="btn-contact-c">Contactar a la empresa</button></div>` : ''}`;
+  const bc = $('#btn-contact-c');
+  if (bc) bc.addEventListener('click', () => contactForCompany(p.companyId || id, p.displayName, ''));
+}
+async function viewWorkerProfile(id){
+  const v = $('#view');
+  v.innerHTML = `<p class="muted"><a href="#/" style="color:var(--tealtxt)">← Volver</a></p><div class="mt">${skeleton(1)}</div>`;
+  let p;
+  try { p = await api('publicWorker', {id}); }
+  catch(e){ v.innerHTML = `<p class="muted"><a href="#/" style="color:var(--tealtxt)">← Volver</a></p>` + errBox(e.message || 'Trabajador no encontrado.'); return; }
+  let ratings = [];
+  try { const r = await api('getRatings', {userId: p.userId, limit: 5}); ratings = r.ratings || []; } catch(e){}
+  v.innerHTML = `
+    <div class="brandrow"><img src="${esc(p.photoThumbUrl || p.photoUrl || 'assets/logo.png')}" alt=""><div><h1 style="margin:0">${esc(p.workerName || p.displayName || 'Trabajador')}</h1><p class="co">${esc(p.headline || '')}</p></div></div>
+    ${p.ratingTotal ? `<p class="muted">Valoración: <b style="color:var(--mustard)">${starsLine(p.ratingAverage)}</b> ${esc(p.ratingAverage || '')} (${esc(p.ratingTotal)} valoraciones)</p>` : '<p class="muted">Aún sin valoraciones.</p>'}
+    ${reactRowHtml('worker', p.workerId || id, p)}
+    <div class="card"><h3>Datos</h3><dl class="kv">
+      <div><dt>Ciudad</dt><dd>${esc(p.city || p.provinceName || '—')}</dd></div>
+      <div><dt>Provincia</dt><dd>${esc(p.provinceName || '—')}</dd></div>
+      <div><dt>Municipio</dt><dd>${esc(p.municipalityName || '—')}</dd></div>
+      <div><dt>Experiencia</dt><dd>${p.experienceYears != null ? esc(p.experienceYears) + ' años' : '—'}</dd></div>
+      <div><dt>Habilidades</dt><dd>${esc((p.skills || []).join(', ') || '—')}</dd></div>
+      <div><dt>Disponibilidad</dt><dd>${esc(p.availability || '—')}</dd></div>
+    </dl></div>
+    ${ratings.length ? `<p class="eyebrow mt">Valoraciones</p>${ratings.map(r=>`<article class="card"><p><b style="color:var(--mustard)">${starsLine(r.stars)}</b> · ${esc(r.authorName || '')}</p>${r.comment ? `<p class="muted">«${esc(r.comment)}»</p>` : ''}<p class="muted">${esc((r.createdAt || '').slice(0,10))}</p></article>`).join('')}` : ''}
+    ${isCompany() ? `<div class="actions"><button class="btn p" id="btn-invite-w">Invitar a trabajar</button></div>` : ''}
+    <div id="comments" class="mt"></div>`;
+  const bi = $('#btn-invite-w');
+  if (bi) bi.addEventListener('click', async () => {
+    const msg = prompt('Mensaje para el trabajador (opcional):', 'Hola, nos interesa tu perfil. ¿Te gustaría trabajar con nosotros?');
+    if (msg === null) return;
+    try { await api('inviteWorker', {workerId: p.workerId || id, message: msg || undefined}, {auth:true}); toast('Invitación enviada.'); }
+    catch(e){ toast(e.message); }
+  });
+  mountComments($('#comments'), 'worker', p.workerId || id, !!(me && me.profile && (me.profile.workerId || me.profile.id) === (p.workerId || id)));
+}
+/* El camino elegido (trabajador o empresa) sobrevive al viaje a Google */
+const ROLE_TICK = '<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>';
+function getAuthRole(){ try { return sessionStorage.getItem('auth_role') || ''; } catch(e){ return ''; } }
+function setAuthRole(r){ try { if (r) sessionStorage.setItem('auth_role', r); else sessionStorage.removeItem('auth_role'); } catch(e){} }
+function roleCardsHtml(selected){
+  const w = selected === 'worker', c = selected === 'company';
+  return `<div class="role-cards">
+    <button type="button" class="role-card${w ? ' on' : ''}" data-role="worker"><span class="tick">${ROLE_TICK}</span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><h3>Busco trabajo</h3><p>Crea tu perfil de trabajador, recibe ofertas con tu porcentaje de coincidencia y postúlate.</p></button>
+    <button type="button" class="role-card${c ? ' on' : ''}" data-role="company"><span class="tick">${ROLE_TICK}</span><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/><path d="M3 12h18"/></svg></span><h3>Busco trabajadores</h3><p>Publica tus ofertas, recibe candidaturas con su porcentaje y contacta directo.</p></button>
+  </div>`;
+}
+function bindRoleCards(container, onPick){
+  container.querySelectorAll('[data-role]').forEach(b => b.addEventListener('click', () => {
+    container.querySelectorAll('[data-role]').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    setAuthRole(b.dataset.role);
+    if (onPick) onPick(b.dataset.role);
+  }));
 }
 function viewLogin(){
+  let oauthNote = '';
+  try { if (sessionStorage.getItem('oauth_started')) oauthNote = `<p class="muted mt" style="text-align:center;font-size:13px">Elegiste tu cuenta en Google y volviste aquí sin entrar: el regreso fue a la app instalada. Prueba sin la app instalada, o espera la actualización de la app que lo corrige.</p>`; } catch(e){}
   $('#view').innerHTML = `<p class="eyebrow">Entrar</p><h1>Bienvenido de <em>vuelta.</em></h1>
-    <p class="lead">Entra con tu correo y contraseña, o con Google.</p>
+    <p class="lead">Elige cómo quieres entrar.</p>
+    ${roleCardsHtml(getAuthRole())}
     <div id="login-err"></div>
     <form id="login-form">
       <label for="le">Correo</label><input id="le" type="email" required autocomplete="email" placeholder="tu@correo.com">
       <label for="lp">Contraseña</label><input id="lp" type="password" required autocomplete="current-password" placeholder="Tu contraseña">
       <button class="btn p block mt" type="submit">Entrar</button>
     </form>
-    <button class="btn g block mt" id="btn-google">Entrar con Google</button>
-    <p class="muted mt" style="text-align:center">¿No tienes cuenta? <a href="#/registro" style="color:var(--teal);font-weight:700">Crear cuenta</a></p>
-    <p class="muted mt" style="text-align:center"><a href="${esc(CFG.apkUrl)}" style="color:var(--teal)">O descarga la app para Android</a></p>`;
+    <button class="btn g block mt" id="btn-google" type="button">Entrar con Google</button>
+    ${oauthNote}
+    <p class="mt" style="text-align:center"><button class="linkbtn" id="btn-forgot" type="button">Olvidé mi contraseña</button></p>
+    <p class="muted mt" style="text-align:center">¿No tienes cuenta? <a href="#/registro" style="color:var(--tealtxt);font-weight:700">Crear cuenta</a></p>
+    <p class="muted mt" style="text-align:center"><button class="linkbtn" id="btn-dl-login" type="button" style="color:var(--tealtxt)">O descarga la app para Android</button></p>
+    ${location.protocol === 'file:' ? '<p class="muted mt" style="text-align:center;font-size:13px">El inicio con Google no funciona en modo local: abre la app web desde henrytmr.github.io/cubapincha/webapp/app.html.</p>' : ''}`;
+  let oerr = '';
+  try { oerr = sessionStorage.getItem('oauth_error') || ''; sessionStorage.removeItem('oauth_error'); } catch(e){}
+  if (oerr) $('#login-err').innerHTML = errBox(oerr);
+  let rerr = '';
+  try { rerr = sessionStorage.getItem('auth_role_error') || ''; sessionStorage.removeItem('auth_role_error'); } catch(e){}
+  if (rerr) $('#login-err').innerHTML = errBox(rerr);
+  bindRoleCards($('#view'));
   $('#btn-google').addEventListener('click', googleLogin);
+  $('#btn-dl-login').addEventListener('click', openDownloadSheet);
+  $('#btn-forgot').addEventListener('click', recoverPassword);
   $('#login-form').addEventListener('submit', async e => {
     e.preventDefault();
     const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
@@ -441,20 +1091,40 @@ function viewLogin(){
     catch(err){ $('#login-err').innerHTML = errBox(err.message); btn.disabled = false; }
   });
 }
+async function recoverPassword(){
+  const pre = ($('#le') && $('#le').value || '').trim();
+  $('#sheet-title').textContent = 'Recuperar contraseña';
+  $('#sheet-sub').textContent = 'Te enviamos un correo con el enlace para crear una nueva.';
+  $('#sheet-hours').textContent = '';
+  $('#sheet-body').innerHTML = `<label for="rc-email">Correo</label><input id="rc-email" type="email" required autocomplete="email" placeholder="tu@correo.com" value="${esc(pre)}">
+    <div class="actions"><button class="btn p" id="rc-send">Enviar correo</button></div>
+    <div id="rc-err" class="mt"></div>`;
+  $('#rc-send').addEventListener('click', async () => {
+    const email = $('#rc-email').value.trim();
+    if (!email) { $('#rc-err').innerHTML = errBox('Escribe tu correo.'); return; }
+    try { await gotrue('/auth/v1/recover', {email}); closeSheet(); toast('Te enviamos un correo para recuperar tu contraseña.'); }
+    catch(e){ $('#rc-err').innerHTML = errBox(e.message); }
+  });
+  openSheet();
+}
 function viewRegister(){
   $('#view').innerHTML = `<p class="eyebrow">Crear cuenta</p><h1>Empieza <em>hoy.</em></h1>
-    <p class="lead">Crea tu cuenta y luego completa tu perfil, de trabajador o de empresa.</p>
+    <p class="lead">Primero elige tu camino. Luego creas tu cuenta y tu perfil, paso a paso.</p>
+    <div class="steps-ind"><span class="si on"></span><span class="si"></span><span class="sl">Paso 1 de 2 · Tu cuenta</span></div>
+    ${roleCardsHtml(getAuthRole())}
     <div id="reg-err"></div>
     <form id="reg-form">
       <label for="re">Correo</label><input id="re" type="email" required autocomplete="email" placeholder="tu@correo.com">
       <label for="rp">Contraseña (mínimo 6 caracteres)</label><input id="rp" type="password" required minlength="6" autocomplete="new-password" placeholder="Crea una contraseña">
       <button class="btn p block mt" type="submit">Crear mi cuenta</button>
     </form>
-    <button class="btn g block mt" id="btn-google2">Crear cuenta con Google</button>
-    <p class="muted mt" style="text-align:center">¿Ya tienes cuenta? <a href="#/login" style="color:var(--teal);font-weight:700">Entrar</a></p>`;
+    <button class="btn g block mt" id="btn-google2" type="button">Crear cuenta con Google</button>
+    <p class="muted mt" style="text-align:center">¿Ya tienes cuenta? <a href="#/login" style="color:var(--tealtxt);font-weight:700">Entrar</a></p>`;
+  bindRoleCards($('#view'));
   $('#btn-google2').addEventListener('click', googleLogin);
   $('#reg-form').addEventListener('submit', async e => {
     e.preventDefault();
+    if (!getAuthRole()) { $('#reg-err').innerHTML = errBox('Primero elige si eres trabajador o empresa, arriba.'); return; }
     const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
     try { await signupEmail($('#re').value.trim(), $('#rp').value); toast('Cuenta creada'); routeAfterAuth(); }
     catch(err){ $('#reg-err').innerHTML = errBox(err.message); btn.disabled = false; }
@@ -463,54 +1133,113 @@ function viewRegister(){
 async function routeAfterAuth(){
   try { await loadMe(); } catch(e){ location.hash = '#/login'; render(); return; }
   if (!me || !me.profile) { location.hash = '#/completar-perfil'; render(); return; }
+  const want = getAuthRole();
+  if (want && me.role !== want) {
+    const wantLabel = want === 'company' ? 'empresa' : 'trabajador';
+    const haveLabel = me.role === 'company' ? 'empresa' : 'trabajador';
+    try { sessionStorage.setItem('auth_role_error', `Esta cuenta es de ${haveLabel}. Para entrar como ${wantLabel}, usa su correo y contraseña, o crea una cuenta de ${wantLabel}.`); } catch(e){}
+    try { if (session) await gotrue('/auth/v1/logout', {}, session.access_token); } catch(e){}
+    saveSession(null); me = null;
+    location.hash = '#/login'; render(); return;
+  }
+  setAuthRole('');
   location.hash = me.role === 'company' ? '#/panel' : '#/inicio';
   render();
 }
 function viewCompleteProfile(){
   const email = (session && session.email) || (me && me.emailMasked) || '';
-  $('#view').innerHTML = `<p class="eyebrow">Completa tu perfil</p><h1>¿Eres trabajador <em>o empresa?</em></h1>
-    <p class="lead">Elige tu rol y completa los datos básicos. Tu correo es <b>${esc(email)}</b>.</p>
+  const role0 = getAuthRole() || 'worker';
+  $('#view').innerHTML = `<p class="eyebrow">Completa tu perfil</p><h1>Tu perfil, <em>paso a paso.</em></h1>
+    <p class="lead">Tu correo es <b>${esc(email)}</b>.</p>
+    <div class="steps-ind"><span class="si on"></span><span class="si on"></span><span class="sl">Paso 2 de 2 · Tu perfil</span></div>
+    ${roleCardsHtml(role0)}
     <div id="cp-err"></div>
     <form id="cp-form">
-      <label for="cp-role">Rol</label>
-      <select id="cp-role"><option value="worker">Trabajador — busco trabajo</option><option value="company">Empresa — busco trabajadores</option></select>
       <div id="cp-worker">
-        <label for="cp-name">Tu nombre (se muestra en la app)</label>
-        <input id="cp-name" maxlength="120" placeholder="Ej. Henry Tamayo">
-        <label for="cp-headline">¿Qué haces? (titular)</label>
-        <input id="cp-headline" maxlength="200" placeholder="Ej. Cocinero con 5 años de experiencia">
-        <label for="cp-phone">Teléfono</label>
-        <input id="cp-phone" type="tel" placeholder="Ej. 55555555">
+        <div class="form-sec"><h3>Tus datos</h3><p>Así te verán las empresas.</p>
+          <label for="cp-name">Tu nombre (se muestra en la app)</label>
+          <input id="cp-name" maxlength="120" placeholder="Ej. Henry Tamayo">
+          <label for="cp-headline">¿Qué haces? (titular)</label>
+          <input id="cp-headline" maxlength="200" placeholder="Ej. Cocinero con 5 años de experiencia">
+          <label for="cp-phone">Teléfono</label>
+          <input id="cp-phone" type="tel" placeholder="Ej. 55555555">
+        </div>
+        <div class="form-sec"><h3>Tu experiencia</h3><p>Cuéntales a las empresas qué sabes hacer.</p>
+          <label for="cp-exp">Años de experiencia</label>
+          <input id="cp-exp" type="number" min="0" max="60" inputmode="numeric" placeholder="Ej. 5">
+          <label for="cp-skills">Habilidades (separadas por comas)</label>
+          <input id="cp-skills" maxlength="400" placeholder="Ej. Cocina criolla, Repostería, Atención al cliente">
+          <label for="cp-avail">Disponibilidad</label>
+          <select id="cp-avail"><option value="">Selecciona…</option><option>Inmediata</option><option>En 1 semana</option><option>En 1 mes</option><option>A convenir</option></select>
+          <label>Modalidad preferida (máx. 3)</label>
+          <div class="checkrow">
+            <label><input type="checkbox" value="presencial"> Presencial</label>
+            <label><input type="checkbox" value="hibrido"> Híbrido</label>
+            <label><input type="checkbox" value="remoto"> Remoto</label>
+            <label><input type="checkbox" value="por_zonas"> Por zonas</label>
+          </div>
+        </div>
       </div>
       <div id="cp-company" style="display:none">
-        <label for="cp-legal">Nombre legal de la empresa</label>
-        <input id="cp-legal" maxlength="200" placeholder="Ej. OnlyOne S.R.L.">
-        <label for="cp-display">Nombre público</label>
-        <input id="cp-display" maxlength="200" placeholder="Ej. OnlyOne">
-        <label for="cp-industry">Sector</label>
-        <input id="cp-industry" maxlength="120" placeholder="Ej. Inmobiliaria">
-        <label for="cp-cphone">Teléfono de la empresa</label>
-        <input id="cp-cphone" type="tel" placeholder="Ej. 58964904">
+        <div class="form-sec"><h3>Tu empresa</h3><p>Así te verán los trabajadores.</p>
+          <label for="cp-legal">Nombre legal de la empresa</label>
+          <input id="cp-legal" maxlength="200" placeholder="Ej. OnlyOne S.R.L.">
+          <label for="cp-display">Nombre público</label>
+          <input id="cp-display" maxlength="200" placeholder="Ej. OnlyOne">
+          <label for="cp-industry">Sector</label>
+          <input id="cp-industry" maxlength="120" placeholder="Ej. Inmobiliaria">
+          <label for="cp-size">Tamaño</label>
+          <select id="cp-size"><option value="">Selecciona…</option><option>1-10 personas</option><option>11-50 personas</option><option>51-200 personas</option><option>Más de 200 personas</option></select>
+          <label for="cp-org">Tipo de organización</label>
+          <select id="cp-org"><option value="">Selecciona…</option><option value="privada">Privada</option><option value="mipyme">MIPYME</option><option value="cooperativa">Cooperativa</option><option value="tcp">Trabajador por cuenta propia</option><option value="proyecto">Proyecto</option><option value="institucional">Institucional</option></select>
+        </div>
+        <div class="form-sec"><h3>Contacto</h3><p>Por aquí te contactan los trabajadores.</p>
+          <label for="cp-cphone">Teléfono de la empresa</label>
+          <input id="cp-cphone" type="tel" placeholder="Ej. 58964904">
+          <label for="cp-web">Sitio web</label>
+          <input id="cp-web" maxlength="300" placeholder="Ej. onlyone.cu">
+          <label for="cp-hours">Horario de contacto</label>
+          <input id="cp-hours" maxlength="120" placeholder="Ej. Lun-Vie 9am-5pm">
+          <label for="cp-desc">Descripción</label>
+          <textarea id="cp-desc" rows="3" maxlength="2000" placeholder="Ej. Inmobiliaria en Santos Suárez, especializada en ventas y alquileres."></textarea>
+        </div>
       </div>
-      <label for="cp-city">Ciudad</label><input id="cp-city" maxlength="120" placeholder="Ej. La Habana">
-      <label for="cp-prov">Provincia</label><select id="cp-prov"><option value="">Selecciona…</option>${Object.keys(PROV).map(k=>`<option value="${k}">${esc(PROV[k])}</option>`).join('')}</select>
-      <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--ink)"><input type="checkbox" id="cp-terms" style="width:auto;margin-top:3px"> Acepto los términos y condiciones de CubaPincha.</label>
+      <div class="form-sec"><h3>¿Dónde estás?</h3><p>Para que las ofertas te lleguen cerca.</p>
+        <label for="cp-city">Ciudad</label><input id="cp-city" maxlength="120" placeholder="Ej. La Habana">
+        <label for="cp-prov">Provincia</label><select id="cp-prov"><option value="">Selecciona…</option>${Object.keys(PROV).map(k=>`<option value="${k}">${esc(PROV[k])}</option>`).join('')}</select>
+      </div>
+      <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--ink);margin-top:18px"><input type="checkbox" id="cp-terms" style="width:auto;margin-top:3px"> Acepto los términos y condiciones de CubaPincha.</label>
       <button class="btn p block mt" type="submit">Guardar mi perfil</button>
     </form>`;
-  $('#cp-role').addEventListener('change', e => {
-    const w = e.target.value === 'worker';
-    $('#cp-worker').style.display = w ? '' : 'none';
-    $('#cp-company').style.display = w ? 'none' : '';
-  });
+  const showRole = r => {
+    $('#cp-worker').style.display = r === 'worker' ? '' : 'none';
+    $('#cp-company').style.display = r === 'company' ? '' : 'none';
+  };
+  showRole(role0);
+  bindRoleCards($('#view'), showRole);
   $('#cp-form').addEventListener('submit', async e => {
     e.preventDefault();
     if (!$('#cp-terms').checked) { $('#cp-err').innerHTML = errBox('Debes aceptar los términos y condiciones.'); return; }
-    const role = $('#cp-role').value;
+    const role = getAuthRole() || 'worker';
     const body = {role, email: (session && session.email) || undefined, termsAccepted: true,
       phone: role === 'worker' ? $('#cp-phone').value.trim() : $('#cp-cphone').value.trim(),
       city: $('#cp-city').value.trim(), provinceCode: $('#cp-prov').value || undefined};
-    if (role === 'worker') { body.displayName = $('#cp-name').value.trim(); body.headline = $('#cp-headline').value.trim(); }
-    else { body.legalName = $('#cp-legal').value.trim(); body.displayName = $('#cp-display').value.trim() || body.legalName; body.industry = $('#cp-industry').value.trim(); }
+    if (role === 'worker') {
+      body.displayName = $('#cp-name').value.trim(); body.headline = $('#cp-headline').value.trim();
+      const exp = parseInt($('#cp-exp').value, 10); if (!isNaN(exp)) body.experienceYears = Math.max(0, Math.min(60, exp));
+      const skills = $('#cp-skills').value.split(',').map(s => s.trim()).filter(Boolean).slice(0, 50);
+      if (skills.length) body.skills = skills;
+      if ($('#cp-avail').value) body.availability = $('#cp-avail').value;
+      const modes = [...document.querySelectorAll('#cp-worker .checkrow input:checked')].map(i => i.value).slice(0, 3);
+      if (modes.length) body.workModes = modes;
+    } else {
+      body.legalName = $('#cp-legal').value.trim(); body.displayName = $('#cp-display').value.trim() || body.legalName; body.industry = $('#cp-industry').value.trim();
+      if ($('#cp-size').value) body.size = $('#cp-size').value;
+      if ($('#cp-org').value) body.orgType = $('#cp-org').value;
+      if ($('#cp-web').value.trim()) body.website = $('#cp-web').value.trim();
+      if ($('#cp-hours').value.trim()) body.contactHours = $('#cp-hours').value.trim();
+      if ($('#cp-desc').value.trim()) body.description = $('#cp-desc').value.trim();
+    }
     const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
     try { await api('registerProfile', body, {auth:true}); toast('Perfil creado'); await loadMe(); routeAfterAuth(); }
     catch(err){ $('#cp-err').innerHTML = errBox(err.message); btn.disabled = false; }
@@ -521,8 +1250,11 @@ function viewCompleteProfile(){
 async function viewWorkerHome(){
   const v = $('#view');
   const name = (me && me.displayName) || 'Trabajador';
+  const pct = me && me.profile ? (me.profile.profilePercent || 0) : 0;
   v.innerHTML = `<p class="eyebrow">Inicio</p><h1>Hola, <em>${esc(name)}.</em></h1>
     <p class="lead">Ofertas publicadas ahora mismo, con tu porcentaje de coincidencia.</p>
+    ${pct < 100 ? `<div class="card"><div class="row" style="align-items:center;gap:14px">${ringSvg(pct, 56)}<p class="muted">Tu perfil está al <b>${esc(pct)}%</b>. Complétalo en la app para recibir mejores coincidencias.</p></div></div>` : ''}
+    <p class="mb"><a class="pillbtn" href="#/guardados">Guardados</a> <a class="pillbtn" href="#/intereses">Mis intereses</a> <a class="pillbtn" href="#/mensajes">Mensajes</a></p>
     <form id="f-filters" class="card" style="padding:16px">
       <input id="f-q" type="search" placeholder="Buscar por título, empresa o palabra…">
       <div class="row mt">
@@ -532,96 +1264,277 @@ async function viewWorkerHome(){
       </div>
       <button class="btn p block mt" type="submit">Buscar</button>
     </form>
-    <div id="list">${skeleton(3)}</div>`;
-  const load = async () => {
-    $('#list').innerHTML = skeleton(3);
+    <div id="list">${skeleton(3)}</div>
+    <div id="more" class="mt" style="text-align:center"></div>`;
+  let cursor = null;
+  const load = async (append) => {
+    if (!append) { $('#list').innerHTML = skeleton(3); cursor = null; }
     try {
       const body = {limit: 20};
       const q = $('#f-q').value.trim(); if (q) body.q = q;
       const cat = $('#f-cat').value; if (cat) body.category = cat;
       const mode = $('#f-mode').value; if (mode) body.workMode = mode;
       body.sort = $('#f-sort').value;
+      if (cursor) body.cursor = cursor;
       const d = await api('jobs', body, {auth:true});
-      if (!d.items || !d.items.length) { $('#list').innerHTML = emptyBox('—', 'No hay ofertas con esos filtros. Prueba con otra búsqueda.'); return; }
-      $('#list').innerHTML = `<p class="muted mb">${d.total} oferta${d.total === 1 ? '' : 's'} publicadas</p>` + d.items.map(o => jobCard(o, true)).join('');
+      if (!append && (!d.items || !d.items.length)) { $('#list').innerHTML = emptyBox('—', 'No hay ofertas con esos filtros. Prueba con otra búsqueda.'); $('#more').innerHTML = ''; return; }
+      const html = `<p class="muted mb">${d.total} oferta${d.total === 1 ? '' : 's'} publicadas</p>` + d.items.map(o => jobCard(o, true)).join('');
+      $('#list').innerHTML = append ? $('#list').innerHTML + d.items.map(o => jobCard(o, true)).join('') : html;
+      cursor = d.nextCursor || null;
+      $('#more').innerHTML = cursor ? `<button class="btn g" id="btn-more">Cargar más</button>` : '';
+      const bm = $('#btn-more');
+      if (bm) bm.addEventListener('click', () => load(true));
     } catch(e){ $('#list').innerHTML = errBox(e.message); }
   };
-  $('#f-filters').addEventListener('submit', e => { e.preventDefault(); load(); });
-  load();
+  $('#f-filters').addEventListener('submit', e => { e.preventDefault(); load(false); });
+  load(false);
 }
-async function viewWorkerInterests(){
+
+async function viewSearch(){
   const v = $('#view');
-  v.innerHTML = `<p class="eyebrow">Mis intereses</p><h1>Tus <em>postulaciones.</em></h1>
-    <p class="lead">Cada interés que expresaste y su estado actual.</p><div id="list">${skeleton(3)}</div>`;
+  v.innerHTML = `<p class="eyebrow">Buscar</p><h1>Busca <em>con filtros.</em></h1>
+    <p class="lead">Provincia, municipio, salario, solo verificadas y más.</p>
+    <div id="saved-filters" class="row mb"></div>
+    <form id="s-form" class="card" style="padding:16px">
+      <input id="s-q" type="search" placeholder="Buscar por título, empresa o palabra…">
+      <div class="row mt">
+        <select id="s-cat" style="flex:1;min-width:140px"><option value="">Todas las categorías</option>${CATEGORIES.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+        <select id="s-mode" style="flex:1;min-width:130px"><option value="">Cualquier modalidad</option><option value="presencial">Presencial</option><option value="hibrido">Híbrido</option><option value="remoto">Remoto</option><option value="por_zonas">Por zonas</option></select>
+        <select id="s-contract" style="flex:1;min-width:130px"><option value="">Cualquier contrato</option><option value="tiempo_completo">Tiempo completo</option><option value="medio_tiempo">Medio tiempo</option><option value="temporal">Temporal</option><option value="indefinido">Indefinido</option><option value="por_proyecto">Por proyecto</option><option value="practicas">Prácticas</option></select>
+      </div>
+      <div class="row mt">
+        <select id="s-prov" style="flex:1;min-width:130px"><option value="">Cualquier provincia</option>${Object.keys(PROV).map(k=>`<option value="${k}">${esc(PROV[k])}</option>`).join('')}</select>
+        <select id="s-muni" style="flex:1;min-width:130px"><option value="">Cualquier municipio</option></select>
+        <select id="s-sort" style="flex:1;min-width:130px"><option value="recent">Más recientes</option><option value="match">Mejor coincidencia</option><option value="salary">Mayor salario</option></select>
+      </div>
+      <div class="row mt">
+        <div style="flex:1;min-width:120px"><label for="s-min">Salario mín. (CUP)</label><input id="s-min" type="number" min="0" placeholder="Ej. 8000"></div>
+        <div style="flex:1;min-width:120px"><label for="s-max">Salario máx. (CUP)</label><input id="s-max" type="number" min="0" placeholder="Ej. 20000"></div>
+      </div>
+      <div class="checkrow"><label><input type="checkbox" id="s-salary"> Solo con salario</label><label><input type="checkbox" id="s-ver"> Solo empresas verificadas</label></div>
+      <div class="actions"><button class="btn p" type="submit">Buscar</button><button class="btn g" type="button" id="btn-save-filter">Guardar búsqueda</button></div>
+    </form>
+    <div id="list" class="mt">${skeleton(3)}</div>
+    <div id="more" class="mt" style="text-align:center"></div>`;
+  const provSel = $('#s-prov'), muniSel = $('#s-muni');
+  provSel.addEventListener('change', () => fillMunicipalities(provSel, muniSel, ''));
+  const currentFilters = () => {
+    const f = {};
+    const q = $('#s-q').value.trim(); if (q) f.q = q;
+    const cat = $('#s-cat').value; if (cat) f.category = cat;
+    const mode = $('#s-mode').value; if (mode) f.workMode = mode;
+    const ct = $('#s-contract').value; if (ct) f.contractType = ct;
+    const prov = provSel.value; if (prov) f.provinceCode = prov;
+    const muni = muniSel.value; if (muni) f.municipalityCode = muni;
+    const mn = Number($('#s-min').value); if (mn > 0) f.minSalary = mn;
+    const mx = Number($('#s-max').value); if (mx > 0) f.maxSalary = mx;
+    if ($('#s-salary').checked) f.onlyWithSalary = true;
+    if ($('#s-ver').checked) f.verifiedOnly = true;
+    f.sort = $('#s-sort').value;
+    return f;
+  };
+  let cursor = null;
+  const load = async (append) => {
+    if (!append) { $('#list').innerHTML = skeleton(3); cursor = null; }
+    try {
+      const body = Object.assign({limit: 20}, currentFilters());
+      if (cursor) body.cursor = cursor;
+      const d = await api('jobs', body, {auth:true});
+      if (!append && (!d.items || !d.items.length)) { $('#list').innerHTML = emptyBox('—', 'No hay ofertas con esos filtros. Prueba con otra búsqueda.'); $('#more').innerHTML = ''; return; }
+      const html = `<p class="muted mb">${d.total} oferta${d.total === 1 ? '' : 's'}</p>` + d.items.map(o => jobCard(o, true)).join('');
+      $('#list').innerHTML = append ? $('#list').innerHTML + d.items.map(o => jobCard(o, true)).join('') : html;
+      cursor = d.nextCursor || null;
+      $('#more').innerHTML = cursor ? `<button class="btn g" id="btn-more">Cargar más</button>` : '';
+      const bm = $('#btn-more');
+      if (bm) bm.addEventListener('click', () => load(true));
+    } catch(e){ $('#list').innerHTML = errBox(e.message); }
+  };
+  const loadSaved = async () => {
+    try {
+      const d = await api('listFilters', {}, {auth:true});
+      const items = d.items || [];
+      $('#saved-filters').innerHTML = items.map(f => `<span class="chip" data-apply="${esc(f.filterId)}" style="cursor:pointer">${esc(f.name)} <button type="button" data-del="${esc(f.filterId)}" aria-label="Borrar" style="background:none;border:0;color:inherit;cursor:pointer;padding:0 2px">✕</button></span>`).join('');
+      $('#saved-filters').querySelectorAll('[data-apply]').forEach(chip => chip.addEventListener('click', async e => {
+        if (e.target.closest('[data-del]')) return;
+        const f = items.find(x => x.filterId === chip.dataset.apply); if (!f) return;
+        const fl = f.filters || {};
+        $('#s-q').value = fl.q || '';
+        $('#s-cat').value = fl.category || '';
+        $('#s-mode').value = fl.workMode || '';
+        $('#s-contract').value = fl.contractType || '';
+        provSel.value = fl.provinceCode || '';
+        await fillMunicipalities(provSel, muniSel, fl.municipalityCode || '');
+        $('#s-min').value = fl.minSalary || '';
+        $('#s-max').value = fl.maxSalary || '';
+        $('#s-salary').checked = !!fl.onlyWithSalary;
+        $('#s-ver').checked = !!fl.verifiedOnly;
+        $('#s-sort').value = fl.sort || 'recent';
+        load(false);
+      }));
+      $('#saved-filters').querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async e => {
+        e.stopPropagation();
+        if (!confirm('¿Borrar esta búsqueda guardada?')) return;
+        try { await api('deleteFilter', {filterId: b.dataset.del}, {auth:true}); loadSaved(); } catch(err){ toast(err.message); }
+      }));
+    } catch(e){}
+  };
+  $('#s-form').addEventListener('submit', e => { e.preventDefault(); load(false); });
+  $('#btn-save-filter').addEventListener('click', async () => {
+    const name = prompt('Nombre para esta búsqueda:', currentFilters().q || 'Mi búsqueda');
+    if (!name) return;
+    try { await api('saveFilter', {name: name.trim(), filters: currentFilters()}, {auth:true}); toast('Búsqueda guardada.'); loadSaved(); }
+    catch(e){ toast(e.message); }
+  });
+  loadSaved();
+  load(false);
+}
+
+async function viewWorkerInterests(tab){
+  const v = $('#view'); const inv = tab === 'inv';
+  v.innerHTML = `<p class="eyebrow">Mis intereses</p><h1>Tus <em>intereses.</em></h1>
+    <div class="row mb"><a class="pillbtn ${inv ? '' : 'on'}" href="#/intereses">Todas</a><a class="pillbtn ${inv ? 'on' : ''}" href="#/intereses/inv">Invitaciones</a></div>
+    <div id="list">${skeleton(3)}</div>`;
+  if (inv) return loadInvitations();
   try {
     const d = await api('applications', {limit: 50}, {auth:true});
     if (!d.items || !d.items.length) { $('#list').innerHTML = emptyBox('—', 'Aún no expresaste interés en ninguna oferta. Explora el Inicio y postúlate.'); return; }
-    $('#list').innerHTML = d.items.map(a => `<article class="card">
+    const steps = ['sent','reviewing','interview','hired'];
+    $('#list').innerHTML = d.items.map(a => {
+      const track = stepsHtml(a.status);
+      return `<article class="card" data-href="#/oferta/${esc(a.jobId)}">
       <div class="brandrow"><img src="${esc(a.companyPhotoThumbUrl || 'assets/logo.png')}" alt=""><div><h3>${esc(a.jobTitle)}</h3><p class="co">${esc(a.companyName || '')} · ${esc(a.jobProvinceName || a.jobCity || '')}</p></div></div>
       <div class="chips"><span class="chip">${esc(APP_STATUS[a.status] || a.status)}</span><span class="chip">${esc(MODE[a.jobWorkMode] || a.jobWorkMode || '')}</span></div>
+      ${track}
       ${a.message ? `<p class="muted">Tu mensaje: ${esc(a.message)}</p>` : ''}
       <p class="muted">Enviado el ${(a.createdAt || '').slice(0,10)}</p>
       <div class="row mt">
         <a class="btn g sm" href="#/oferta/${esc(a.jobId)}">Ver oferta</a>
+        ${a.status === 'hired' ? `<button class="btn p sm" data-rate="${esc(a.applicationId)}" data-title="${esc(a.jobTitle)}">Valora este trabajo</button>` : ''}
+        ${(a.status === 'sent' || a.status === 'reviewing') ? `<button class="btn g sm" data-remind="${esc(a.applicationId)}">Recordar</button>` : ''}
         ${a.status !== 'withdrawn' ? `<button class="btn danger sm" data-withdraw="${esc(a.applicationId)}">Retirar interés</button>` : ''}
-      </div></article>`).join('');
+      </div></article>`;
+    }).join('');
+    v.querySelectorAll('[data-rate]').forEach(b => b.addEventListener('click', () => openRateSheet(b.dataset.rate, b.dataset.title)));
+    v.querySelectorAll('[data-remind]').forEach(b => b.addEventListener('click', async () => {
+      if (!confirm('¿Enviar un recordatorio a la empresa sobre tu candidatura?')) return;
+      try { await api('sendReminder', {applicationId: b.dataset.remind}, {auth:true}); toast('Recordatorio enviado.'); }
+      catch(e){ toast(e.message); }
+    }));
     v.querySelectorAll('[data-withdraw]').forEach(b => b.addEventListener('click', async () => {
       if (!confirm('¿Retirar tu interés en esta oferta? La empresa dejará de ver tu candidatura.')) return;
-      try { await api('changeApplicationStatus', {applicationId: b.dataset.withdraw, status:'withdrawn'}, {auth:true}); toast('Interés retirado'); viewWorkerInterests(); }
+      try { await api('changeApplicationStatus', {applicationId: b.dataset.withdraw, status:'withdrawn'}, {auth:true}); toast('Interés retirado'); viewWorkerInterests(''); }
       catch(e){ toast(e.message); }
     }));
   } catch(e){ $('#list').innerHTML = errBox(e.message); }
 }
-async function viewInvitations(){
-  const v = $('#view');
-  v.innerHTML = `<p class="eyebrow">Invitaciones</p><h1>Empresas que te <em>invitaron.</em></h1>
-    <p class="lead">Acepta la invitación para contactar con la empresa, postúlate a su oferta o descártala.</p><div id="list">${skeleton(2)}</div>`;
+async function loadInvitations(){
+  $('#list').innerHTML = skeleton(2);
   try {
     const d = await api('getInvitations', {}, {auth:true});
     const list = d.invitations || [];
     if (!list.length) { $('#list').innerHTML = emptyBox('—', 'No tienes invitaciones por ahora. Cuando una empresa se interese en tu perfil, aparecerá aquí.'); return; }
-    $('#list').innerHTML = list.map(inv => `<article class="card">
+    $('#list').innerHTML = list.map(inv => `<article class="card" data-href="#/empresa/${esc(inv.companyId)}">
       <div class="brandrow"><img src="${esc(inv.companyPhoto || 'assets/logo.png')}" alt=""><div><h3>${esc(inv.companyName || 'Una empresa')}</h3><p class="co">${esc(inv.offerTitle ? 'Oferta: ' + inv.offerTitle : 'Interés general')}</p></div></div>
       ${inv.message ? `<p class="muted">«${esc(inv.message)}»</p>` : ''}
       <p class="muted">Recibida el ${(inv.createdAt || '').slice(0,10)}</p>
       <div class="row mt" data-inv="${esc(inv.invitationId)}">
-        ${inv.accepted
-          ? `<span class="badge-teal">✓ Aceptada</span><button class="btn p sm" data-act="contact">Contactar</button><button class="btn danger sm" data-act="dismiss">Descartar</button>`
-          : `${inv.offerId ? `<button class="btn p sm" data-act="apply">Postularme</button>` : `<button class="btn g sm" data-act="company">Ver empresa</button>`}<button class="btn g sm" data-act="accept">Aceptar</button><button class="btn danger sm" data-act="dismiss">Descartar</button>`}
+        ${inv.accepted ? `<span class="badge-teal">✓ Aceptada</span>` : ''}
+        ${inv.offerId && !inv.accepted ? `<button class="btn p block" data-act="apply">Postularme a la oferta</button>` : ''}
+        <div class="actions">
+          ${inv.accepted
+            ? `<button class="btn p" data-act="contact">Contactar</button>`
+            : `<button class="btn p" data-act="accept">Aceptar</button>`}
+          <a class="btn g" href="#/empresa/${esc(inv.companyId)}">Ver empresa</a>
+          <button class="btn g" data-act="dismiss">Descartar</button>
+        </div>
       </div></article>`).join('');
-    v.querySelectorAll('[data-inv]').forEach(row => row.addEventListener('click', async e => {
+    $('#list').querySelectorAll('[data-inv]').forEach(row => row.addEventListener('click', async e => {
       const btn = e.target.closest('[data-act]'); if (!btn) return;
       const invId = row.dataset.inv, act = btn.dataset.act;
       const inv = list.find(x => x.invitationId === invId); if (!inv) return;
       btn.disabled = true;
       try {
         if (act === 'contact') { await contactForCompany(inv.companyId, inv.companyName, inv.offerTitle); btn.disabled = false; return; }
-        if (act === 'company') { toast('El perfil de la empresa se ve completo en la app'); btn.disabled = false; return; }
         await api('respondInvitation', {invitationId: invId, response: act}, {auth:true});
         toast(act === 'accept' ? 'Invitación aceptada. Ya puedes contactar a la empresa.' : act === 'apply' ? 'Te postulaste a la oferta.' : 'Invitación descartada.');
-        viewInvitations();
+        loadInvitations();
       } catch(err){ toast(err.message); btn.disabled = false; }
     }));
   } catch(e){ $('#list').innerHTML = errBox(e.message); }
 }
+/* Hoja de valoración: 5 estrellas + comentario */
+function openRateSheet(applicationId, jobTitle){
+  $('#sheet-title').textContent = 'Valora este trabajo';
+  $('#sheet-sub').textContent = jobTitle || '';
+  $('#sheet-hours').textContent = '';
+  let stars = 5;
+  $('#sheet-body').innerHTML = `<div class="stars" id="rate-stars">${[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}" class="${n<=5?'on':''}" aria-label="${n} estrellas">★</button>`).join('')}</div>
+    <textarea id="rate-comment" rows="3" placeholder="¿Cómo fue el trabajo? (opcional)"></textarea>
+    <div class="actions"><button class="btn p" id="rate-send">Enviar valoración</button></div>`;
+  $('#rate-stars').addEventListener('click', e => {
+    const b = e.target.closest('[data-n]'); if (!b) return;
+    stars = Number(b.dataset.n);
+    $('#rate-stars').querySelectorAll('button').forEach(x => x.classList.toggle('on', Number(x.dataset.n) <= stars));
+  });
+  $('#rate-send').addEventListener('click', async () => {
+    try { await api('rateApplication', {applicationId, stars, comment: $('#rate-comment').value.trim() || undefined}, {auth:true}); closeSheet(); toast('Valoración enviada. Gracias.'); }
+    catch(e){ toast(e.message); }
+  });
+  openSheet();
+}
+function routeHash(route){
+  if (!route) return null;
+  if (route === 'invitations') return '#/intereses/inv';
+  if (route === 'profile') return '#/perfil';
+  const m = String(route).match(/^(job|candidate|application|company|worker)\/(.+)$/);
+  if (!m) return null;
+  if (m[1] === 'job') return '#/oferta/' + m[2];
+  if (m[1] === 'candidate' || m[1] === 'worker') return '#/trabajador/' + m[2];
+  if (m[1] === 'company') return '#/empresa/' + m[2];
+  return '#/intereses';
+}
+async function viewSaved(){
+  $('#view').innerHTML = `<p class="eyebrow">Guardados</p><h1>Ofertas <em>guardadas.</em></h1>
+    <p class="lead">Las ofertas que guardaste para verlas después.</p><div id="list">${skeleton(2)}</div>`;
+  try {
+    const d = await api('jobs', {limit: 50, sort: 'recent'}, {auth:true});
+    const list = (d.items || []).filter(o => o.saved);
+    if (!list.length) { $('#list').innerHTML = emptyBox('—', 'Aún no guardaste ofertas. Toca Guardar oferta en el detalle para verla aquí.'); return; }
+    $('#list').innerHTML = list.map(o => jobCard(o, true)).join('');
+  } catch(e){ $('#list').innerHTML = errBox(e.message); }
+}
 async function viewNotifications(){
-  const v = $('#view');
-  v.innerHTML = `<p class="eyebrow">Avisos</p><h1>Todo lo que <em>pasó.</em></h1>
-    <div class="row between mb"><p class="lead" style="margin:0">Entrevistas, cambios de estado, mensajes y valoraciones.</p><button class="btn g sm" id="btn-readall">Marcar todo como leído</button></div>
+  $('#view').innerHTML = `<p class="eyebrow">Avisos</p><h1>Todo lo que <em>pasó.</em></h1>
+    <div class="row between mb"><button class="btn g sm" id="btn-readall">Marcar todo como leído</button><button class="btn danger sm" id="btn-clear">Borrar historial</button></div>
     <div id="list">${skeleton(3)}</div>`;
   const load = async () => {
     try {
       const d = await api('notifications', {limit: 50}, {auth:true});
       if (!d.items || !d.items.length) { $('#list').innerHTML = emptyBox('—', 'No tienes avisos por ahora.'); return; }
-      $('#list').innerHTML = d.items.map(n => `<article class="card" style="${n.read ? 'opacity:.75' : ''}">
+      $('#list').innerHTML = d.items.map(n => `<article class="card" data-nid="${esc(n.notificationId)}" data-route="${esc(n.route || '')}" style="${n.read ? 'opacity:.75' : ''}">
         <div class="row between"><h3 style="font-size:19px">${esc(n.title)}</h3>${n.read ? '' : '<span class="badge-teal">Nuevo</span>'}</div>
-        <p class="muted">${esc(n.body || '')}</p><p class="muted mt">${esc((n.createdAt || '').slice(0,16).replace('T',' '))}</p></article>`).join('');
+        <p class="muted">${esc(n.body || '')}</p><p class="muted mt">${esc((n.createdAt || '').slice(0,16).replace('T',' '))}</p>
+        <div class="row mt"><button class="btn danger sm" data-del="1">Borrar</button></div></article>`).join('');
       if (me) me.unreadNotifications = d.unread || 0;
       renderNav();
+      $('#list').querySelectorAll('[data-nid]').forEach(card => card.addEventListener('click', async e => {
+        if (e.target.closest('[data-del]')) {
+          try { await api('deleteNotifications', {notificationId: card.dataset.nid}, {auth:true}); load(); } catch(err){ toast(err.message); }
+          return;
+        }
+        try { await api('markNotificationRead', {notificationId: card.dataset.nid}, {auth:true}); } catch(err){}
+        const dest = routeHash(card.dataset.route);
+        if (dest) location.hash = dest; else load();
+      }));
     } catch(e){ $('#list').innerHTML = errBox(e.message); }
   };
   $('#btn-readall').addEventListener('click', async () => {
     try { await api('markNotificationRead', {all:true}, {auth:true}); toast('Avisos marcados como leídos'); load(); }
+    catch(e){ toast(e.message); }
+  });
+  $('#btn-clear').addEventListener('click', async () => {
+    if (!confirm('¿Borrar todo el historial de avisos?')) return;
+    try { await api('deleteNotifications', {all:true}, {auth:true}); toast('Historial borrado'); load(); }
     catch(e){ toast(e.message); }
   });
   load();
@@ -633,6 +1546,7 @@ function viewProfile(){
   const isW = me.role === 'worker';
   v.innerHTML = `<p class="eyebrow">Mi perfil</p><h1>${esc(me.displayName || 'Mi perfil')}</h1>
     <p class="lead">${esc(isW ? 'Trabajador' : 'Empresa')} · ${esc(me.status || '')} · ${esc(me.emailMasked || '')}</p>
+    ${isW ? `<div class="card" style="display:flex;gap:14px;align-items:center">${ringSvg(p.profilePercent || 0, 64)}<div><h3>Tu perfil</h3><p class="muted">Completado al ${esc(p.profilePercent || 0)}%. Mientras más completo, mejores coincidencias.</p></div></div>` : ''}
     <div class="card"><h3>Datos</h3><dl class="kv">
       ${isW ? `
       <div><dt>Titular</dt><dd>${esc(p.headline || '—')}</dd></div>
@@ -651,30 +1565,73 @@ function viewProfile(){
     <p class="muted mt">Para editar tu foto y el resto de los datos, usa la app para Android.</p></div>
     <div class="card"><h3>Tu cuenta</h3>
       <p class="muted">Avisos sin leer: <b>${esc(me.unreadNotifications || 0)}</b></p>
-      <div class="row mt"><a class="btn g sm" href="${esc(CFG.apkUrl)}">Descargar la app</a>
+      <div class="row mt">
+      ${isW ? `<a class="btn g sm" href="#/guardados">Ofertas guardadas</a>` : ''}
+      ${p.id ? `<a class="btn g sm" href="#/${isW ? 'trabajador' : 'empresa'}/${esc(p.id)}">Ver mi perfil público</a>` : ''}
+      <button class="btn g sm" id="btn-dl">Descargar la app</button>
       <button class="btn danger sm" id="btn-logout">Cerrar sesión</button></div></div>`;
   $('#btn-logout').addEventListener('click', logout);
+  const bdl = $('#btn-dl'); if (bdl) bdl.addEventListener('click', openDownloadSheet);
 }
 
 /* ============ Vistas de la empresa ============ */
 async function viewCompanyPanel(){
   const v = $('#view');
   const name = (me && me.displayName) || 'Empresa';
-  v.innerHTML = `<p class="eyebrow">Panel</p><h1>Mis <em>ofertas.</em></h1>
-    <p class="lead">Hola, ${esc(name)}. Publica, pausa o cierra tus ofertas.</p>
+  v.innerHTML = `<p class="eyebrow">Panel de empresa</p><h1>Panel de <em>empresa.</em></h1>
+    <p class="lead">Hola, ${esc(name)}. Tus cifras, tus candidaturas y tu actividad, en un vistazo.</p>
     <a class="btn p block mb" href="#/publicar">+ Publicar una oferta</a>
+    <p class="mb"><a class="pillbtn" href="#/recomendados">Trabajadores recomendados</a> <a class="pillbtn" href="#/ofertas">Todas mis ofertas</a> <a class="pillbtn" href="#/mensajes">Mensajes</a></p>
+    <div id="dash"></div>
     <div id="list">${skeleton(3)}</div>`;
   const load = async () => {
     try {
       const d = await api('jobs', {limit: 50}, {auth:true});
+      let apps = [];
+      try { const a = await api('applications', {limit: 50}, {auth:true}); apps = a.items || []; } catch(e){}
+      let notes = [];
+      try { const n = await api('notifications', {limit: 5}, {auth:true}); notes = n.items || []; } catch(e){}
+      const act = (d.items || []).filter(o => o.status === 'published').length;
+      const rev = apps.filter(a => a.status === 'reviewing').length;
+      const ent = apps.filter(a => a.status === 'interview').length;
+      const stColor = {sent:'#8a9aa5', reviewing:'#52e3d2', interview:'#d9a85c', hired:'#2e8b57', rejected:'#c74343', withdrawn:'#657381'};
+      const stCount = {};
+      apps.forEach(a => { stCount[a.status] = (stCount[a.status] || 0) + 1; });
+      const total = apps.length;
+      const C = 2 * Math.PI * 44;
+      let off = 0;
+      const donut = total ? Object.keys(stColor).filter(k => stCount[k]).map(k => {
+        const len = stCount[k] / total * C;
+        const seg = `<circle cx="60" cy="60" r="44" fill="none" stroke="${stColor[k]}" stroke-width="16" stroke-dasharray="${len.toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}"/>`;
+        off += len;
+        return seg;
+      }).join('') : '';
+      const legend = total ? Object.keys(stColor).filter(k => stCount[k]).map(k => `<div><i style="background:${stColor[k]}"></i>${esc(APP_STATUS[k] || k)} · <b>${stCount[k]}</b></div>`).join('') : '';
+      const topOffers = (d.items || []).slice().sort((a, b) => (b.applicationCount || 0) - (a.applicationCount || 0)).slice(0, 5);
+      const maxC = Math.max(1, ...(topOffers.map(o => o.applicationCount || 0)));
+      const bars = topOffers.filter(o => (o.applicationCount || 0) > 0).map(o => `<div class="bar-row"><span class="bl">${esc(o.title)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round((o.applicationCount || 0) / maxC * 100)}%"></div></div><b>${esc(o.applicationCount || 0)}</b></div>`).join('');
+      const recent = apps.slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))).slice(0, 5);
+      const feed = recent.map(a => `<li><span class="fdot"></span><span><b>${esc(a.workerName || 'Trabajador')}</b> · ${esc(a.jobTitle || '')} — ${esc(APP_STATUS[a.status] || a.status)}</span><span class="fdate">${esc((a.createdAt || '').slice(0,10))}</span></li>`).join('')
+        + notes.slice(0, 3).map(n => `<li><span class="fdot" style="background:var(--mustard)"></span><span>${esc(n.title || '')}</span><span class="fdate">${esc((n.createdAt || '').slice(0,10))}</span></li>`).join('');
+      $('#dash').innerHTML = `<div class="stats">
+        <div class="stat"><span class="ic">${svgIc('case')}</span><div><b>${act}</b><span>Ofertas activas</span></div></div>
+        <div class="stat"><span class="ic">${svgIc('people')}</span><div><b>${apps.length}</b><span>Candidaturas</span></div></div>
+        <div class="stat"><span class="ic">${svgIc('board')}</span><div><b>${rev}</b><span>En revisión</span></div></div>
+        <div class="stat"><span class="ic">${ICO.chat}</span><div><b>${ent}</b><span>Entrevistas</span></div></div>
+      </div>
+      <div class="charts">
+        <div class="card chart-card"><h3>Candidaturas por estado</h3>${total ? `<div class="donut-wrap"><svg class="donut" width="120" height="120" viewBox="0 0 120 120" transform="rotate(-90 60 60)"><circle cx="60" cy="60" r="44" fill="none" stroke="var(--line)" stroke-width="16"/>${donut}</svg><div class="donut-legend">${legend}<div>Total · <b>${total}</b></div></div></div>` : '<p class="muted mt">Aún no hay candidaturas. Cuando alguien se interese por tus ofertas, verás aquí el reparto por estado.</p>'}</div>
+        <div class="card chart-card"><h3>Candidaturas por oferta</h3>${bars || '<p class="muted mt">Aún no hay candidaturas en tus ofertas.</p>'}</div>
+      </div>
+      ${feed ? `<div class="card"><h3>Actividad reciente</h3><ul class="feed">${feed}</ul></div>` : ''}`;
       if (!d.items || !d.items.length) { $('#list').innerHTML = emptyBox('—', 'Aún no tienes ofertas. Publica la primera.'); return; }
-      $('#list').innerHTML = d.items.map(o => `<article class="card">
+      $('#list').innerHTML = d.items.map(o => `<article class="card" data-href="#/oferta/${esc(o.jobId)}">
         <div class="row between"><h3>${esc(o.title)}</h3><span class="badge-teal">${esc(JOB_STATUS[o.status] || o.status)}</span></div>
         <div class="chips">${chipsOf(o)}</div>
         ${salaryText(o) ? `<p class="sal">${salaryText(o)}</p>` : ''}
         <p class="muted">${esc(o.applicationCount || 0)} candidatura${(o.applicationCount || 0) === 1 ? '' : 's'} · ${esc((o.publishedAt || o.createdAt || '').slice(0,10))}</p>
         <div class="row mt" data-job="${esc(o.jobId)}">
-          <a class="btn g sm" href="#/candidatos">Ver candidatos</a>
+          <a class="btn g sm" href="#/candidatos/${esc(o.jobId)}">Ver candidatos</a>
           ${o.status === 'draft' || o.status === 'paused' ? `<button class="btn p sm" data-act="publish">Publicar</button>` : ''}
           ${o.status === 'published' ? `<button class="btn g sm" data-act="pause">Pausar</button>` : ''}
           ${o.status !== 'closed' ? `<button class="btn danger sm" data-act="close">Cerrar</button>` : ''}
@@ -694,78 +1651,223 @@ async function viewCompanyPanel(){
   };
   load();
 }
-function viewPublish(){
-  $('#view').innerHTML = `<p class="eyebrow">Publicar oferta</p><h1>Crea tu <em>oferta.</em></h1>
-    <p class="lead">Se guarda como borrador. Después la publicas desde el Panel. Para publicar, tu empresa debe estar activa y tener un teléfono en el perfil.</p>
+/* ============ Mis ofertas (gestión completa) ============ */
+async function viewMyJobs(){
+  const v = $('#view');
+  v.innerHTML = `<p class="eyebrow">Mis ofertas</p><h1>Todas mis <em>ofertas.</em></h1>
+    <p class="lead">Publica, pausa, cierra, edita o borra tus ofertas.</p>
+    <a class="btn p block mb" href="#/publicar">+ Publicar una oferta</a>
+    <div id="list">${skeleton(3)}</div>`;
+  const load = async () => {
+    try {
+      const d = await api('jobs', {limit: 50}, {auth:true});
+      if (!d.items || !d.items.length) { $('#list').innerHTML = emptyBox('—', 'Aún no tienes ofertas. Publica la primera.'); return; }
+      $('#list').innerHTML = d.items.map(o => `<article class="card" data-href="#/oferta/${esc(o.jobId)}">
+        <div class="row between"><h3>${esc(o.title)}</h3><span class="badge-teal">${esc(JOB_STATUS[o.status] || o.status)}</span></div>
+        <div class="chips">${chipsOf(o)}</div>
+        ${salaryText(o) ? `<p class="sal">${salaryText(o)}</p>` : ''}
+        <p class="muted">${esc(o.applicationCount || 0)} candidatura${(o.applicationCount || 0) === 1 ? '' : 's'} · ${esc((o.publishedAt || o.createdAt || '').slice(0,10))}</p>
+        <div class="row mt" data-job="${esc(o.jobId)}">
+          <a class="btn g sm" href="#/oferta/${esc(o.jobId)}">Ver</a>
+          <a class="btn g sm" href="#/candidatos/${esc(o.jobId)}">Candidatos</a>
+          <a class="btn g sm" href="#/editar/${esc(o.jobId)}">Editar</a>
+          ${o.status === 'draft' || o.status === 'paused' ? `<button class="btn p sm" data-act="publish">Publicar</button>` : ''}
+          ${o.status === 'published' ? `<button class="btn g sm" data-act="pause">Pausar</button>` : ''}
+          ${o.status !== 'closed' ? `<button class="btn danger sm" data-act="close">Cerrar</button>` : ''}
+          <button class="btn danger sm" data-act="archive">Archivar</button>
+          <button class="btn danger sm" data-act="delete">Borrar</button>
+        </div></article>`).join('');
+      v.querySelectorAll('[data-job]').forEach(row => row.addEventListener('click', async e => {
+        const btn = e.target.closest('[data-act]'); if (!btn) return;
+        const jobId = row.dataset.job, act = btn.dataset.act;
+        btn.disabled = true;
+        try {
+          if (act === 'publish') { await api('publishJob', {jobId}, {auth:true}); toast('Oferta publicada. Se avisó a los trabajadores.'); }
+          else if (act === 'pause') { await api('changeJobStatus', {jobId, status:'paused'}, {auth:true}); toast('Oferta pausada.'); }
+          else if (act === 'close') { if (!confirm('¿Cerrar esta oferta? Ya no recibirá más intereses.')) { btn.disabled = false; return; } await api('changeJobStatus', {jobId, status:'closed'}, {auth:true}); toast('Oferta cerrada.'); }
+          else if (act === 'archive') { if (!confirm('¿Archivar esta oferta?')) { btn.disabled = false; return; } await api('archiveJob', {jobId}, {auth:true}); toast('Oferta archivada.'); }
+          else if (act === 'delete') { if (!confirm('¿Borrar esta oferta para siempre?')) { btn.disabled = false; return; } await api('deleteJob', {jobId}, {auth:true}); toast('Oferta borrada.'); }
+          load();
+        } catch(err){ toast(err.message); btn.disabled = false; }
+      }));
+    } catch(e){ $('#list').innerHTML = errBox(e.message); }
+  };
+  load();
+}
+let CATALOGS = null;
+async function getCatalogs(){ if (!CATALOGS) { try { CATALOGS = await api('listCatalogs', {}); } catch(e){ CATALOGS = {}; } } return CATALOGS; }
+function muniCode(prov, name){ const slug = String(name).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); return prov + '-' + slug; }
+function splitList(v, byLine){ return String(v || '').split(byLine ? /\n/ : ',').map(s=>s.trim()).filter(Boolean); }
+async function fillMunicipalities(provSel, muniSel, selectedCode){
+  const prov = provSel.value;
+  const cats = await getCatalogs();
+  const names = (cats && cats[prov]) || [];
+  muniSel.innerHTML = '<option value="">Selecciona…</option>' + names.map(n=>`<option value="${esc(muniCode(prov, n))}">${esc(n)}</option>`).join('');
+  if (selectedCode) muniSel.value = selectedCode;
+}
+function viewPublish(jobId){
+  const editing = !!jobId;
+  $('#view').innerHTML = `<p class="eyebrow">${editing ? 'Editar oferta' : 'Publicar oferta'}</p><h1>${editing ? 'Edita tu <em>oferta.</em>' : 'Crea tu <em>oferta.</em>'}</h1>
+    <p class="lead">${editing ? 'Cambia lo que necesites. Los cambios se guardan al tocar Guardar.' : 'Se guarda como borrador. Después la publicas desde el Panel. Para publicar, tu empresa debe estar activa y tener un teléfono en el perfil.'}</p>
     <div id="pub-err"></div>
     <form id="pub-form" class="card">
       <label for="pj-title">Título *</label><input id="pj-title" maxlength="200" required placeholder="Ej. Cocinero/a">
       <label for="pj-cat">Categoría *</label><select id="pj-cat" required><option value="">Selecciona…</option>${CATEGORIES.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
       <label for="pj-desc">Descripción *</label><textarea id="pj-desc" rows="4" required placeholder="Qué hace la persona, dónde, en qué horario…"></textarea>
+      <label for="pj-resp">Responsabilidades (una por línea)</label><textarea id="pj-resp" rows="3" placeholder="Ej. Preparar el menú del día"></textarea>
+      <label for="pj-ben">Beneficios (uno por línea)</label><textarea id="pj-ben" rows="3" placeholder="Ej. Almuerzo incluido"></textarea>
       <div class="row"><div style="flex:1;min-width:150px"><label for="pj-mode">Modalidad *</label><select id="pj-mode" required><option value="presencial">Presencial</option><option value="hibrido">Híbrido</option><option value="remoto">Remoto</option><option value="por_zonas">Por zonas</option></select></div>
       <div style="flex:1;min-width:150px"><label for="pj-contract">Contrato *</label><select id="pj-contract" required><option value="tiempo_completo">Tiempo completo</option><option value="medio_tiempo">Medio tiempo</option><option value="temporal">Temporal</option><option value="indefinido">Indefinido</option><option value="por_proyecto">Por proyecto</option><option value="practicas">Prácticas</option></select></div></div>
       <label for="pj-prov">Provincia *</label><select id="pj-prov" required><option value="">Selecciona…</option>${Object.keys(PROV).map(k=>`<option value="${k}">${esc(PROV[k])}</option>`).join('')}</select>
-      <label for="pj-city">Ciudad / localidad</label><input id="pj-city" maxlength="120" placeholder="Ej. La Habana">
+      <label for="pj-muni">Municipio</label><select id="pj-muni"><option value="">Selecciona…</option></select>
+      <div class="row"><div style="flex:1;min-width:150px"><label for="pj-city">Ciudad / localidad</label><input id="pj-city" maxlength="120" placeholder="Ej. La Habana"></div>
+      <div style="flex:1;min-width:150px"><label for="pj-loc">Localidad / reparto</label><input id="pj-loc" maxlength="120" placeholder="Ej. Santos Suárez"></div></div>
       <div class="row"><div style="flex:1;min-width:130px"><label for="pj-smin">Salario mínimo (CUP)</label><input id="pj-smin" type="number" min="0" placeholder="Ej. 8000"></div>
       <div style="flex:1;min-width:130px"><label for="pj-smax">Salario máximo (CUP)</label><input id="pj-smax" type="number" min="0" placeholder="Ej. 12000"></div>
       <div style="flex:1;min-width:130px"><label for="pj-sper">Periodo</label><select id="pj-sper"><option value="mensual">al mes</option><option value="quincenal">quincenal</option><option value="semanal">por semana</option><option value="diario">por día</option><option value="por_hora">por hora</option><option value="por_proyecto">por proyecto</option><option value="comision">comisión</option><option value="a_convenir">a convenir</option></select></div></div>
+      <div class="checkrow"><label><input type="checkbox" id="pj-food"> Comida incluida</label><label><input type="checkbox" id="pj-trans"> Transporte</label><label><input type="checkbox" id="pj-acc"> Alojamiento</label><label><input type="checkbox" id="pj-tips"> Propinas</label></div>
+      <label for="pj-paynotes">Notas de pago</label><input id="pj-paynotes" maxlength="200" placeholder="Ej. Se paga el día 5 de cada mes">
+      <div class="row"><div style="flex:1;min-width:150px"><label for="pj-exp">Experiencia mínima (años)</label><input id="pj-exp" type="number" min="0" placeholder="Ej. 2"></div>
+      <div style="flex:1;min-width:150px"><label for="pj-start">Fecha de inicio</label><input id="pj-start" type="date"></div>
+      <div style="flex:1;min-width:150px"><label for="pj-expires">Fecha límite</label><input id="pj-expires" type="date"></div></div>
+      <label for="pj-lang">Idiomas (separados por coma)</label><input id="pj-lang" placeholder="Ej. español, inglés">
+      <label for="pj-keys">Palabras clave (separadas por coma)</label><input id="pj-keys" placeholder="Ej. cocina, restaurante">
       <label for="pj-skills">Habilidades que pides (separadas por coma)</label><input id="pj-skills" placeholder="Ej. cocina criolla, atención al cliente">
       <label for="pj-hours">Horario de contacto</label><input id="pj-hours" maxlength="120" placeholder="Ej. 9 am – 5 pm">
-      <button class="btn p block mt" type="submit">Guardar borrador</button>
+      <button class="btn p block mt" type="submit">${editing ? 'Guardar cambios' : 'Guardar borrador'}</button>
     </form>`;
+  const provSel = $('#pj-prov'), muniSel = $('#pj-muni');
+  provSel.addEventListener('change', () => fillMunicipalities(provSel, muniSel, ''));
+  if (editing) {
+    (async () => {
+      try {
+        const j = await api('job', {id: jobId}, {auth:true});
+        $('#pj-title').value = j.title || '';
+        $('#pj-cat').value = j.category || '';
+        $('#pj-desc').value = j.description || '';
+        $('#pj-resp').value = (j.responsibilities || []).join('\n');
+        $('#pj-ben').value = (j.benefits || []).join('\n');
+        $('#pj-mode').value = j.workMode || 'presencial';
+        $('#pj-contract').value = j.contractType || 'tiempo_completo';
+        provSel.value = j.provinceCode || '';
+        await fillMunicipalities(provSel, muniSel, j.municipalityCode || '');
+        $('#pj-city').value = j.city || '';
+        $('#pj-loc').value = j.locality || '';
+        $('#pj-smin').value = j.salaryMin || '';
+        $('#pj-smax').value = j.salaryMax || '';
+        $('#pj-sper').value = j.salaryPeriod || 'mensual';
+        $('#pj-food').checked = !!j.includesFood;
+        $('#pj-trans').checked = !!j.includesTransport;
+        $('#pj-acc').checked = !!j.includesAccommodation;
+        $('#pj-tips').checked = !!j.includesTips;
+        $('#pj-paynotes').value = j.paymentNotes || '';
+        $('#pj-exp').value = j.experienceMin != null ? j.experienceMin : '';
+        $('#pj-start').value = (j.startDate || '').slice(0,10);
+        $('#pj-expires').value = (j.expiresAt || '').slice(0,10);
+        $('#pj-lang').value = (j.languages || []).join(', ');
+        $('#pj-keys').value = (j.keywords || []).join(', ');
+        $('#pj-skills').value = (j.requirements || []).join(', ');
+        $('#pj-hours').value = j.contactHours || '';
+      } catch(e){ $('#pub-err').innerHTML = errBox(e.message); }
+    })();
+  } else {
+    fillMunicipalities(provSel, muniSel, '');
+  }
   $('#pub-form').addEventListener('submit', async e => {
     e.preventDefault();
     const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
-    const skills = $('#pj-skills').value.split(',').map(s=>s.trim()).filter(Boolean);
     const body = {title: $('#pj-title').value.trim(), category: $('#pj-cat').value, description: $('#pj-desc').value.trim(),
       workMode: $('#pj-mode').value, contractType: $('#pj-contract').value, provinceCode: $('#pj-prov').value,
       city: $('#pj-city').value.trim(), contactHours: $('#pj-hours').value.trim()};
+    const muni = muniSel.value; if (muni) body.municipalityCode = muni;
+    const loc = $('#pj-loc').value.trim(); if (loc) body.locality = loc;
+    const resp = splitList($('#pj-resp').value, true); if (resp.length) body.responsibilities = resp;
+    const ben = splitList($('#pj-ben').value, true); if (ben.length) body.benefits = ben;
+    const skills = splitList($('#pj-skills').value); if (skills.length) body.requirements = skills;
+    const langs = splitList($('#pj-lang').value); if (langs.length) body.languages = langs;
+    const keys = splitList($('#pj-keys').value); if (keys.length) body.keywords = keys;
     const smin = Number($('#pj-smin').value); if (smin > 0) body.salaryMin = smin;
     const smax = Number($('#pj-smax').value); if (smax > 0) body.salaryMax = smax;
     body.salaryPeriod = $('#pj-sper').value;
-    if (skills.length) body.requirements = {skills};
+    body.includesFood = $('#pj-food').checked; body.includesTransport = $('#pj-trans').checked;
+    body.includesAccommodation = $('#pj-acc').checked; body.includesTips = $('#pj-tips').checked;
+    const pay = $('#pj-paynotes').value.trim(); if (pay) body.paymentNotes = pay;
+    const exp = Number($('#pj-exp').value); if ($('#pj-exp').value !== '' && !isNaN(exp)) body.experienceMin = exp;
+    const st = $('#pj-start').value; if (st) body.startDate = st;
+    const ex = $('#pj-expires').value; if (ex) body.expiresAt = ex;
     try {
-      const d = await api('createJob', body, {auth:true});
-      const job = d.job || {};
-      $('#pub-err').innerHTML = `<div class="okmsg">Borrador guardado: <b>${esc(job.title || body.title)}</b>.</div>`;
-      const again = document.createElement('button');
-      again.className = 'btn p block'; again.textContent = 'Publicar ahora';
-      again.addEventListener('click', async () => {
-        try { await api('publishJob', {jobId: job.jobId}, {auth:true}); toast('Oferta publicada. Se avisó a los trabajadores.'); location.hash = '#/panel'; render(); }
-        catch(err){ $('#pub-err').innerHTML = errBox(err.message); }
-      });
-      $('#pub-err').appendChild(again);
-      const panel = document.createElement('a');
-      panel.className = 'btn g block mt'; panel.href = '#/panel'; panel.textContent = 'Ir al Panel';
-      $('#pub-err').appendChild(panel);
-      btn.disabled = false;
+      if (editing) {
+        await api('updateJob', Object.assign({jobId}, body), {auth:true});
+        toast('Oferta actualizada.'); location.hash = '#/oferta/' + jobId; render();
+      } else {
+        const d = await api('createJob', body, {auth:true});
+        const job = d.job || {};
+        $('#pub-err').innerHTML = `<div class="okmsg">Borrador guardado: <b>${esc(job.title || body.title)}</b>.</div>`;
+        const again = document.createElement('button');
+        again.className = 'btn p block'; again.textContent = 'Publicar ahora';
+        again.addEventListener('click', async () => {
+          try { await api('publishJob', {jobId: job.jobId}, {auth:true}); toast('Oferta publicada. Se avisó a los trabajadores.'); location.hash = '#/panel'; render(); }
+          catch(err){ $('#pub-err').innerHTML = errBox(err.message); }
+        });
+        $('#pub-err').appendChild(again);
+        const panel = document.createElement('a');
+        panel.className = 'btn g block mt'; panel.href = '#/panel'; panel.textContent = 'Ir al Panel';
+        $('#pub-err').appendChild(panel);
+        btn.disabled = false;
+      }
     } catch(err){ $('#pub-err').innerHTML = errBox(err.message); btn.disabled = false; }
   });
 }
-async function viewCandidates(){
+
+async function viewCandidates(jobId){
   const v = $('#view');
   v.innerHTML = `<p class="eyebrow">Candidatos</p><h1>Quienes se <em>interesaron.</em></h1>
-    <p class="lead">Intereses recibidos en tus ofertas. Cambia el estado para avisar al trabajador.</p><div id="list">${skeleton(3)}</div>`;
+    <p class="lead">${jobId ? 'Candidaturas de esta oferta.' : 'Intereses recibidos en tus ofertas. Cambia el estado para avisar al trabajador.'}</p><div id="list">${skeleton(3)}</div>`;
   try {
     const d = await api('applications', {limit: 50}, {auth:true});
-    if (!d.items || !d.items.length) { $('#list').innerHTML = emptyBox('—', 'Aún no hay candidaturas. Cuando un trabajador exprese interés, aparecerá aquí.'); return; }
-    $('#list').innerHTML = d.items.map(a => `<article class="card">
-      <div class="row between"><div><h3>${esc(a.workerName || 'Trabajador')}</h3><p class="co">${esc(a.jobTitle)} · ${esc(a.workerProvinceName || a.workerCity || '')}</p></div>
-      ${a.matchScore != null ? `<span class="pct">${Math.round(a.matchScore)}%</span>` : ''}</div>
+    let list = d.items || [];
+    if (jobId) list = list.filter(a => a.jobId === jobId);
+    if (!list.length) { $('#list').innerHTML = emptyBox('—', jobId ? 'Aún no hay candidaturas en esta oferta.' : 'Aún no hay candidaturas. Cuando un trabajador exprese interés, aparecerá aquí.'); return; }
+    $('#list').innerHTML = list.map(a => `<article class="card" data-href="#/trabajador/${esc(a.workerId)}">
+      <div class="row between"><div><h3><a href="#/trabajador/${esc(a.workerId)}" style="color:var(--ink)">${esc(a.workerName || 'Trabajador')}</a></h3><p class="co">${esc(a.jobTitle)} · ${esc(a.workerProvinceName || a.workerCity || '')}</p></div>
+      ${a.matchScore != null ? ringSvg(a.matchScore) : ''}</div>
       <div class="chips"><span class="chip">${esc(APP_STATUS[a.status] || a.status)}</span>${(a.workerSkills || []).slice(0,4).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>
       <p class="muted">${esc(a.workerHeadline || '')}${a.workerExperienceYears != null ? ' · ' + esc(a.workerExperienceYears) + ' años de experiencia' : ''}</p>
       ${a.message ? `<p class="muted mt">Su mensaje: ${esc(a.message)}</p>` : ''}
+      ${a.internalNote ? `<p class="muted mt">Tu nota: ${esc(a.internalNote)}</p>` : ''}
       <div class="row mt" data-app="${esc(a.applicationId)}" data-status="${esc(a.status)}">
         ${a.status !== 'reviewing' ? `<button class="btn g sm" data-st="reviewing">En revisión</button>` : ''}
         ${a.status !== 'interview' ? `<button class="btn p sm" data-st="interview">Entrevista</button>` : ''}
         ${a.status !== 'hired' ? `<button class="btn p sm" data-st="hired">Contratar</button>` : ''}
         ${a.status !== 'rejected' ? `<button class="btn danger sm" data-st="rejected">Cerrar</button>` : ''}
+      </div>
+      <div class="row mt" data-app2="${esc(a.applicationId)}" data-status="${esc(a.status)}">
+        <button class="btn g sm" data-act="note">Nota interna</button>
+        <button class="btn g sm" data-act="save">Guardar candidato</button>
+        <button class="btn danger sm" data-act="delete">Borrar candidatura</button>
       </div></article>`).join('');
     v.querySelectorAll('[data-app]').forEach(row => row.addEventListener('click', async e => {
       const btn = e.target.closest('[data-st]'); if (!btn) return;
       btn.disabled = true;
-      try { await api('changeApplicationStatus', {applicationId: row.dataset.app, status: btn.dataset.st}, {auth:true}); toast('Estado actualizado. Se avisó al trabajador.'); viewCandidates(); }
+      try { await api('changeApplicationStatus', {applicationId: row.dataset.app, status: btn.dataset.st}, {auth:true}); toast('Estado actualizado. Se avisó al trabajador.'); viewCandidates(jobId); }
       catch(err){ toast(err.message); btn.disabled = false; }
+    }));
+    v.querySelectorAll('[data-app2]').forEach(row => row.addEventListener('click', async e => {
+      const btn = e.target.closest('[data-act]'); if (!btn) return;
+      const appId = row.dataset.app2, act = btn.dataset.act;
+      try {
+        if (act === 'note') {
+          const note = prompt('Nota interna sobre este candidato (solo la ve tu empresa):', '');
+          if (note === null) return;
+          await api('changeApplicationStatus', {applicationId: appId, status: row.dataset.status, internalNote: note}, {auth:true});
+          toast('Nota guardada.'); viewCandidates(jobId);
+        } else if (act === 'save') {
+          await api('saveCandidate', {applicationId: appId}, {auth:true}); toast('Candidato guardado.');
+        } else if (act === 'delete') {
+          if (!confirm('¿Borrar esta candidatura?')) return;
+          await api('deleteApplication', {applicationId: appId}, {auth:true}); toast('Candidatura borrada.'); viewCandidates(jobId);
+        }
+      } catch(err){ toast(err.message); }
     }));
   } catch(e){ $('#list').innerHTML = errBox(e.message); }
 }
@@ -777,9 +1879,9 @@ async function viewRecommended(){
     const d = await api('matchWorkers', {limit: 20, minMatch: 30}, {auth:true});
     const list = d.workers || [];
     if (!list.length) { $('#list').innerHTML = emptyBox('—', 'No hay trabajadores recomendados por ahora. Publica una oferta para que aparezcan coincidencias.'); return; }
-    $('#list').innerHTML = list.map(w => `<article class="card">
+    $('#list').innerHTML = list.map(w => `<article class="card" data-href="#/trabajador/${esc(w.workerId)}">
       <div class="row between"><div><h3>${esc(w.headline || 'Trabajador')}</h3><p class="co">${esc(w.city || w.provinceName || '')} · ${w.experienceYears != null ? esc(w.experienceYears) + ' años de experiencia' : 'Sin experiencia registrada'}</p></div>
-      <span class="pct">${Math.round(w.matchPercent || 0)}%</span></div>
+      ${ringSvg(w.matchPercent || 0)}</div>
       <div class="chips">${(w.skills || []).slice(0,5).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>
       ${(w.matchReasons || []).length ? `<p class="muted">${esc(w.matchReasons.join(' · '))}</p>` : ''}
       <div class="row mt">${w.invited ? `<span class="badge-teal">✓ Ya invitado</span>` : `<button class="btn p sm" data-invite="${esc(w.workerId)}">Invitar</button>`}</div></article>`).join('');
@@ -794,27 +1896,33 @@ async function viewRecommended(){
 }
 
 /* ============ Navegación y router ============ */
-const NAV_WORKER = [
-  ['#/inicio','⌂','Inicio'], ['#/intereses','♥','Intereses'], ['#/invitaciones','◆','Invitaciones'],
-  ['#/avisos','♪','Avisos'], ['#/perfil','●','Perfil']
-];
-const NAV_COMPANY = [
-  ['#/panel','▦','Panel'], ['#/publicar','+','Publicar'], ['#/candidatos','♥','Candidatos'],
-  ['#/recomendados','★','Recomendados'], ['#/perfil','●','Perfil']
-];
+const ICONS = {
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  bell:'<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  board:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 15v-4M12 15V8M16 15v-2"/>',
+  case:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/>',
+  plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  people:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20a7 7 0 0 1 14 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 0 1 6 5"/>'
+};
+const svgIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ''}</svg>`;
+const NAV_WORKER = [['#/inicio','home','Inicio'],['#/buscar','search','Buscar'],['#/intereses','heart','Intereses'],['#/avisos','bell','Avisos'],['#/perfil','user','Perfil']];
+const NAV_COMPANY = [['#/panel','board','Panel'],['#/ofertas','case','Ofertas'],['#/publicar','plus','Publicar'],['#/candidatos','people','Candidatos'],['#/perfil','user','Perfil']];
 function renderNav(){
   const top = $('#topacts');
   const nav = $('#bottomnav'), inner = $('#bottomnav-in');
   const hash = location.hash || '#/';
   if (isLogged()) {
-    top.innerHTML = `<button class="pillbtn" id="btn-install-top" style="display:none">Instalar</button><button class="pillbtn" id="btn-logout-top">Salir</button>`;
+    top.innerHTML = `<span class="rolepill">${isCompany() ? 'Empresa' : 'Trabajador'}</span><button class="pillbtn" id="btn-install-top" style="display:none">Instalar</button><button class="pillbtn" id="btn-logout-top">Salir</button>`;
     $('#btn-logout-top').addEventListener('click', logout);
     const items = isCompany() ? NAV_COMPANY : NAV_WORKER;
     const unread = me && me.unreadNotifications > 0;
     inner.innerHTML = items.map(([h, ic, label]) => {
-      const on = hash === h || (h === '#/inicio' && hash === '#/') || (h === '#/panel' && hash === '#/');
+      const on = hash === h || hash.startsWith(h + '/') || (h === '#/inicio' && hash === '#/') || (h === '#/panel' && hash === '#/');
       const dot = (h === '#/avisos' && unread) ? ' dotred' : '';
-      return `<a href="${h}" class="${on ? 'on' : ''}${dot}"><span class="ic">${ic}</span>${label}</a>`;
+      return `<a href="${h}" class="${on ? 'on' : ''}${dot}"><span class="ic">${svgIc(ic)}</span>${label}</a>`;
     }).join('');
     nav.style.display = '';
   } else {
@@ -833,11 +1941,13 @@ function bindInstallBtn(){
 const ROUTES = {
   '': viewGuestOffers, '/': viewGuestOffers,
   'login': viewLogin, 'registro': viewRegister, 'completar-perfil': viewCompleteProfile,
-  'inicio': viewWorkerHome, 'intereses': viewWorkerInterests, 'invitaciones': viewInvitations,
-  'avisos': viewNotifications, 'perfil': viewProfile,
-  'panel': viewCompanyPanel, 'publicar': viewPublish, 'candidatos': viewCandidates, 'recomendados': viewRecommended
+  'inicio': viewWorkerHome, 'buscar': viewSearch, 'intereses': viewWorkerInterests,
+  'invitaciones': () => { location.hash = '#/intereses/inv'; },
+  'guardados': viewSaved, 'avisos': viewNotifications, 'perfil': viewProfile,
+  'panel': viewCompanyPanel, 'ofertas': viewMyJobs, 'publicar': viewPublish, 'editar': viewPublish,
+  'candidatos': viewCandidates, 'recomendados': viewRecommended, 'mensajes': viewMessages
 };
-const NEEDS_AUTH = new Set(['inicio','intereses','invitaciones','avisos','perfil','panel','publicar','candidatos','recomendados','completar-perfil']);
+const NEEDS_AUTH = new Set(['inicio','buscar','intereses','invitaciones','guardados','avisos','perfil','panel','ofertas','publicar','editar','candidatos','recomendados','completar-perfil','mensajes']);
 async function render(){
   const raw = (location.hash || '#/').replace(/^#\/?/, '');
   const parts = raw.split('/');
@@ -845,6 +1955,9 @@ async function render(){
   const arg = parts[1] || '';
   window.scrollTo(0, 0);
   if (name === 'oferta' && arg) { renderNav(); await viewJobDetail(arg); return; }
+  if (name === 'empresa' && arg) { renderNav(); await viewCompanyProfile(arg); return; }
+  if (name === 'trabajador' && arg) { renderNav(); await viewWorkerProfile(arg); return; }
+  if (name === 'editar' && arg) { if (!session) { location.hash = '#/login'; return; } renderNav(); await viewPublish(arg); return; }
   if (NEEDS_AUTH.has(name) && !session) { location.hash = '#/login'; return; }
   if ((name === 'login' || name === 'registro') && session && me && me.profile) { routeAfterAuth(); return; }
   const fn = ROUTES[name] || viewGuestOffers;
@@ -854,13 +1967,24 @@ async function render(){
 }
 window.addEventListener('hashchange', render);
 
+/* Distintivo de avisos: se refresca al volver a la app (frescura 30 s) */
+let lastUnreadCheck = 0;
+async function refreshUnread(){
+  if (!session || !isLogged()) return;
+  const now = Date.now(); if (now - lastUnreadCheck < 30000) return;
+  lastUnreadCheck = now;
+  try { const d = await api('notifications', {limit: 1}, {auth:true}); if (me) { me.unreadNotifications = d.unread || 0; renderNav(); } } catch(e){}
+}
+
 /* ============ Inicio ============ */
 async function init(){
-  parseOAuthHash();
+  await parseOAuthHash();
   if (session && session.access_token) {
     try { await loadMe(); } catch(e){ /* sesión inválida: se sigue como invitado */ }
   }
   render();
+  refreshUnread();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshUnread(); });
   setTimeout(() => { $('#loader').classList.add('done'); setTimeout(()=>{ $('#loader').style.display = 'none'; }, 1000); }, 1600);
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(()=>{});
