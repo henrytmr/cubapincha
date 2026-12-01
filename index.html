@@ -1,164 +1,319 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CubaPincha — Ofertas de trabajo</title>
-<link rel="icon" type="image/png" href="logo.png">
+<title>CubaPincha · El trabajo que buscas, cerca de ti</title>
+<meta name="description" content="CubaPincha conecta trabajadores y empresas en Cuba. Crea tu perfil, descubre ofertas con tu porcentaje de coincidencia y contacta por WhatsApp o llamada. Descarga la app para Android.">
+<meta property="og:title" content="CubaPincha · El trabajo que buscas, cerca de ti">
+<meta property="og:description" content="Encuentra oportunidades. Encuentra talento. Descarga la app para Android.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/logo.png">
+<meta name="theme-color" content="#0a1311">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --tinta:#17263C; --noche:#1C2C3E; --indigo:#203F5A; --violeta:#2F5872;
-  --cobre:#C8754D; --cobre-oscuro:#A85F3C; --cobre-suave:#F7EBE3;
-  --menta:#63A38B; --sol:#D7A85E; --crema:#F7F5F0; --borde:#DDE3E5;
-  --secundario:#56636D; --verificado:#17624C; --verificado-suave:#E3F0EB;
-  --card:#ffffff;
+:root{--bg:#0a1311;--panel:#122622;--line:rgba(120,220,205,.2);--teal:#52e3d2;--terra:#c8775a;--mustard:#d9a85c;--steel:#b5c2c6;--ink:#eef5f2;--muted:#a6bbb6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;line-height:1.5}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img,video{display:block}
+
+/* Carga ceremonial */
+.loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.loader.done{transform:translateY(-100%)}
+.lg{width:124px;height:124px;border-radius:34px;box-shadow:0 0 0 1px var(--line),0 0 70px rgba(82,227,210,.25);opacity:0;transform:scale(.6) rotate(-6deg);animation:lgIn 1.2s cubic-bezier(.2,.8,.2,1) .2s forwards}
+@keyframes lgIn{to{opacity:1;transform:none}}
+.lname{font-family:Fraunces,Georgia,serif;font-size:42px;font-weight:300;display:flex;letter-spacing:.01em}
+.lname span{opacity:0;transform:translateY(16px);filter:blur(6px);animation:ch .7s ease forwards}
+@keyframes ch{to{opacity:1;transform:none;filter:none}}
+.lbar{width:180px;height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.lbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--mustard),var(--terra));animation:lb 1.4s cubic-bezier(.5,0,.2,1) .3s forwards}
+@keyframes lb{to{width:100%}}
+
+/* Fondo dinámico */
+.aurora{position:fixed;inset:-10%;z-index:-1;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.38;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:55vw;height:55vw;left:-10vw;top:-15vw;background:#1f7a70}
+.aurora i:nth-child(2){width:50vw;height:50vw;right:-12vw;top:30vh;background:#8a4a33;animation-duration:28s}
+.aurora i:nth-child(3){width:45vw;height:45vw;left:25vw;bottom:-18vw;background:#8c6a2e;animation-duration:19s}
+@keyframes drift{to{transform:translate(6vw,-5vh) scale(1.12)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:radial-gradient(#fff .6px,transparent .6px);background-size:3px 3px}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 6vw;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:linear-gradient(rgba(10,19,17,.7),transparent);opacity:0;transition:opacity .8s ease 1.4s}
+.ready nav{opacity:1}
+.brand{display:flex;align-items:center;gap:12px;font-family:Fraunces,Georgia,serif;font-size:21px}
+.brand img{width:36px;height:36px;border-radius:10px}
+.links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--teal)}
+.pill{padding:10px 20px;border-radius:999px;border:1px solid var(--teal);color:var(--teal);font-size:14px;font-weight:600;transition:.3s}
+.pill:hover{background:var(--teal);color:#06201c}
+
+section{padding:120px 6vw;position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:16px}
+.h2{font-size:clamp(34px,4.4vw,56px);line-height:1.08;margin-bottom:18px}
+.lead{font-size:clamp(16px,1.4vw,19px);color:var(--muted);max-width:52ch}
+
+/* Hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:60px;padding-top:140px;max-width:1260px;margin:0 auto}
+.hero h1{font-size:clamp(50px,7vw,96px);line-height:.98;margin-bottom:26px}
+.hero h1 em{font-style:italic;color:var(--mustard)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .3s,box-shadow .3s,background .3s}
+.btn.p{background:var(--teal);color:#06201c;box-shadow:0 14px 40px -12px rgba(82,227,210,.6)}
+.btn.p:hover{transform:translateY(-2px)}
+.btn.g{border:1px solid var(--line);color:var(--ink)}
+.btn.g:hover{border-color:var(--teal);color:var(--teal)}
+.phone{position:relative;width:300px;aspect-ratio:340/752;border-radius:46px;padding:10px;background:linear-gradient(160deg,#2c3d40,#0b1415);box-shadow:0 60px 100px -30px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.07);flex:none}
+.screen{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;background:#0c1614}
+.screen img,.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.float{animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(.4deg)}}
+.hero-art{position:relative;display:flex;justify-content:center}
+.hero-art::after{content:"";position:absolute;width:120%;height:120%;border-radius:50%;background:radial-gradient(circle,rgba(82,227,210,.22),transparent 60%);z-index:-1}
+
+/* Ofertas destacadas */
+.offers{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:56px}
+.offer{background:linear-gradient(160deg,rgba(18,40,36,.7),rgba(10,22,20,.55));border:1px solid var(--line);border-radius:26px;padding:26px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.offer:hover{transform:translateY(-4px);border-color:rgba(82,227,210,.45)}
+.offer .thumb{height:170px;border-radius:18px;overflow:hidden;margin-bottom:18px;background:#0c1614}
+.offer .thumb img{width:100%;height:100%;object-fit:cover}
+.offer h3{font-size:25px;line-height:1.15;margin-bottom:6px}
+.offer .co{color:var(--muted);font-size:14px}
+.offer .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.offer .chip{font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.offer .sal{font-family:Fraunces,Georgia,serif;font-size:26px;color:var(--mustard);margin-top:auto}
+.offer .sal small{font-family:Manrope,system-ui,sans-serif;font-size:13px;color:var(--muted)}
+.offer .go{margin-top:18px}
+.badge-gold{display:inline-block;background:var(--mustard);color:#2b1d05;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.offer .brandrow{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.offer .brandrow img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.note{color:var(--muted);font-size:14px;margin-top:28px}
+
+/* Cómo funciona */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.step{padding:34px}
+.step .n{font-family:Fraunces,Georgia,serif;font-size:58px;line-height:1;background:linear-gradient(135deg,var(--teal),var(--mustard));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:18px}
+.step h3{font-size:26px;margin-bottom:10px}
+.step p{color:var(--muted);font-size:15px}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.card{background:linear-gradient(160deg,rgba(18,40,36,.7),rgba(10,22,20,.55));border:1px solid var(--line);border-radius:26px;padding:30px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* Pantallas */
+.shots{display:flex;gap:30px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 6vw 40px;margin:0 -6vw;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shot{flex:none;scroll-snap-align:center;text-align:center}
+.shot .phone{width:250px;margin:0 auto 18px}
+.shot h4{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:21px}
+.shot p{font-size:14px;color:var(--muted);margin-top:4px;max-width:24ch;margin-inline:auto}
+
+/* CTA */
+.cta{text-align:center;padding:160px 6vw}
+.cta h2{font-size:clamp(40px,6vw,82px);line-height:1.02;margin-bottom:22px}
+.cta h2 em{color:var(--mustard)}
+footer{padding:40px 6vw;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+footer a{color:var(--teal)}
+footer a:hover{text-decoration:underline}
+
+@media (max-width:900px){
+ .hero,.split,.steps{grid-template-columns:1fr}
+ .hero{text-align:center;padding-top:150px}
+ .ctas{justify-content:center}
+ .links{display:none}
+ .hero-art{order:-1}
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  background:var(--crema);color:var(--tinta);line-height:1.6}
-a{color:var(--cobre-oscuro)}
-/* Cabecera */
-header.site{background:var(--tinta)}
-header.site .wrap{max-width:720px;margin:0 auto;padding:.75em 1em;
-  display:flex;align-items:center;justify-content:space-between;gap:1em}
-.brand{display:inline-flex;align-items:center;gap:.55em;font-size:1.3em;font-weight:800;
-  text-decoration:none;letter-spacing:-.01em;color:#fff}
-.brand b{color:var(--sol);font-weight:800}
-/* Placa del apretón, como en la app: marfil con borde fino */
-.placa{display:inline-flex;align-items:center;justify-content:center;flex:none;
-  width:38px;height:38px;border-radius:10px;background:var(--crema);
-  border:1px solid var(--borde);padding:3px}
-.placa img{width:100%;height:100%;display:block}
-header.site nav a{color:#C9D4D9;text-decoration:none;font-size:.95em}
-header.site nav a:hover{color:var(--sol)}
-/* Bienvenida, como en la app: logo arriba, nombre, lema, titular,
-   subtítulo, tarjeta de trabajador, ruta, tarjeta de empresa */
-.bienvenida{max-width:720px;margin:0 auto;padding:2.2em 1em 1.2em;text-align:center}
-.logo-hero{width:140px;height:140px;border-radius:28px;background:var(--crema);
-  border:1px solid var(--borde);padding:10px;margin:0 auto}
-.logo-hero img{width:100%;height:100%;display:block}
-.app-nombre{font-size:1.25em;font-weight:800;margin:.7em 0 0;letter-spacing:-.01em}
-.app-nombre b{color:var(--cobre-oscuro)}
-.lema{font-style:italic;color:var(--secundario);margin:.2em 0 0}
-.bienvenida h1{font-size:1.9em;line-height:1.2;margin:1em 0 .35em;letter-spacing:-.01em}
-.bienvenida .subtitulo{color:var(--secundario);margin:.2em 0 0}
-/* Tarjetas de rol */
-.roles{max-width:720px;margin:0 auto;padding:.6em 1em 0;text-align:left}
-.rol{display:flex;align-items:center;gap:1em;background:var(--card);
-  border:1.5px solid var(--borde);border-radius:14px;padding:1.1em 1.25em;
-  text-decoration:none;color:var(--tinta);box-shadow:0 1px 3px rgba(23,38,60,.08)}
-.rol:hover{border-color:var(--cobre)}
-.rol .icono{flex:none;width:60px;height:60px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center}
-.rol.trabajador .icono{background:#E4EBEF}
-.rol.empresa .icono{background:#DFF0E8}
-.rol .texto{flex:1;min-width:0}
-.rol h3{margin:0 0 .15em;font-size:1.1em}
-.rol p{margin:0;color:var(--secundario)}
-.rol .flecha{flex:none;width:44px;height:44px;border-radius:50%;
-  border:1px solid var(--borde);display:flex;align-items:center;justify-content:center;
-  color:var(--secundario);font-size:1.3em;line-height:1}
-/* La ruta conecta las dos tarjetas, como en la app */
-.ruta{width:2px;height:48px;margin:2px auto;background:var(--borde)}
-.acciones-bienvenida{max-width:720px;margin:0 auto;padding:1.4em 1em 0;
-  display:flex;flex-direction:column;align-items:center;gap:.6em}
-/* Botones */
-.btn{display:inline-block;background:var(--cobre);color:#fff;text-decoration:none;
-  padding:.8em 1.3em;border-radius:9px;font-weight:700;text-align:center}
-.btn:hover{background:var(--cobre-oscuro)}
-.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--borde)}
-.btn.sec:hover{background:var(--crema)}
-.btn.texto{background:none;color:var(--cobre-oscuro);padding:.5em .8em}
-.btn.texto:hover{background:var(--cobre-suave)}
-/* Contenido */
-main{max-width:720px;margin:0 auto;padding:1.8em 1em 2em}
-section{margin-bottom:2.2em}
-section h2{font-size:1.3em;margin:0 0 .2em;letter-spacing:-.01em}
-section .intro{color:var(--secundario);margin:.2em 0 1em}
-.pasos{list-style:none;padding:0;margin:0;counter-reset:paso}
-.pasos li{counter-increment:paso;display:flex;gap:.8em;margin:.9em 0;align-items:flex-start}
-.pasos li::before{content:counter(paso);flex:none;width:1.9em;height:1.9em;
-  border-radius:50%;background:var(--cobre);color:#fff;font-weight:800;
-  text-align:center;line-height:1.9em;font-size:.9em}
-.pasos li p{margin:0}
-.pasos li strong{display:block}
-.contacto{background:var(--indigo);color:#fff;border-radius:14px;padding:1.4em 1.5em}
-.contacto h2{color:#fff}
-.contacto p{color:#C9D4D9;margin:.3em 0 1em}
-.contacto a{color:var(--sol)}
-.contacto .btn{margin-top:.2em}
-/* Pie */
-footer.site{background:var(--tinta);color:#C9D4D9;text-align:center;
-  padding:1.6em 1em;font-size:.9em}
-footer.site .lema{color:#fff;font-weight:700;margin:0 0 .4em}
-footer.site p{margin:.3em 0}
-footer.site a{color:var(--sol);text-decoration:none}
-footer.site a:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="index.html"><span class="placa"><img src="logo.png" alt="CubaPincha"></span>Cuba<b>Pincha</b></a>
-    <nav><a href="privacidad.html">Privacidad</a></nav>
+<div class="aurora"><i></i><i></i><i></i></div>
+<div class="grain"></div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <img class="lg" src="assets/logo.png" alt="">
+  <div class="lname" id="lname">CubaPincha</div>
+  <div class="lbar"><i></i></div>
+</div>
+
+<nav>
+  <a class="brand" href="#inicio"><img src="assets/logo.png" alt="Logo de CubaPincha">CubaPincha</a>
+  <div class="links"><a href="#ofertas">Ofertas</a><a href="#como">Cómo funciona</a><a href="#pantallas">La app</a><a href="#empresas">Para empresas</a></div>
+  <a class="pill" data-apk href="apk/CubaPincha-latest.apk">Descargar app</a>
+</nav>
+
+<header id="inicio" class="hero">
+  <div>
+    <p class="eyebrow">Así funciona para trabajadores</p>
+    <h1>El trabajo que buscas, <em>cerca de ti.</em></h1>
+    <p class="lead">Encuentra oportunidades. Encuentra talento. Crea tu perfil, descubre ofertas con tu porcentaje de coincidencia y conecta con empresas por la app, WhatsApp o llamada.</p>
+    <div class="ctas">
+      <a class="btn p" data-apk href="apk/CubaPincha-latest.apk">Descargar la app <span data-version></span></a>
+      <a class="btn g" href="#ofertas">Ver ofertas</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="phone float"><div class="screen"><img src="assets/splash.jpg" alt="Pantalla de inicio de CubaPincha"></div></div>
   </div>
 </header>
 
-<section class="bienvenida">
-  <div class="logo-hero"><img src="logo.png" alt="CubaPincha"></div>
-  <p class="app-nombre">Cuba<b>Pincha</b></p>
-  <p class="lema">Conecta con tu próximo pincha</p>
-  <h1>El trabajo que buscas, cerca de ti.</h1>
-  <p class="subtitulo">Encuentra oportunidades. Encuentra talento.</p>
+<section id="ofertas">
+  <div class="wrap">
+    <p class="eyebrow rv">Ofertas destacadas</p>
+    <h2 class="h2 rv">Trabajo real, publicado ahora</h2>
+    <p class="lead rv">Estas ofertas están publicadas en CubaPincha en este momento. Toca una para verla completa.</p>
+    <div class="offers" id="offerList"></div>
+    <p class="note rv">Y muchas más dentro de la app. Descarga CubaPincha para verlas todas y crear tu perfil.</p>
+  </div>
 </section>
 
-<div class="roles">
-  <a class="rol trabajador" href="mailto:henryruztamayo@gmail.com?subject=Quiero%20el%20APK%20de%20CubaPincha">
-    <span class="icono"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2F5872" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
-    <span class="texto">
-      <h3>Busco trabajo</h3>
-      <p>Crea tu perfil y encuentra oportunidades que conecten con tu talento.</p>
-    </span>
-    <span class="flecha">›</span>
-  </a>
-  <div class="ruta"></div>
-  <a class="rol empresa" href="mailto:henryruztamayo@gmail.com?subject=Quiero%20publicar%20ofertas%20en%20CubaPincha">
-    <span class="icono"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#17624C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg></span>
-    <span class="texto">
-      <h3>Busco trabajadores</h3>
-      <p>Publica tus ofertas y encuentra personas para hacer crecer tu negocio.</p>
-    </span>
-    <span class="flecha">›</span>
-  </a>
-</div>
+<section id="como">
+  <div class="wrap">
+    <p class="eyebrow rv">Cómo funciona</p>
+    <h2 class="h2 rv">Tres pasos hacia tu próximo trabajo</h2>
+    <div class="steps">
+      <article class="card step rv"><div class="n">01</div><h3>Crea tu perfil</h3><p>Cuéntanos quién eres y qué sabes hacer. Tu perfil al 100% te da más visibilidad.</p></article>
+      <article class="card step rv"><div class="n">02</div><h3>Encuentra tu coincidencia</h3><p>Te mostramos las ofertas que mejor combinan contigo, con su porcentaje de coincidencia.</p></article>
+      <article class="card step rv"><div class="n">03</div><h3>Conecta y avanza</h3><p>Expresa tu interés con un toque, contacta por WhatsApp o llamada y sigue cada etapa hasta la contratación.</p></article>
+    </div>
+  </div>
+</section>
 
-<div class="acciones-bienvenida">
-  <a class="btn" href="mailto:henryruztamayo@gmail.com?subject=Quiero%20el%20APK%20de%20CubaPincha">Pedir el APK</a>
-  <a class="btn texto" href="#como-funciona">Ver cómo funciona</a>
-</div>
+<section>
+  <div class="wrap split">
+    <div class="rv">
+      <div class="phone" style="width:320px"><div class="screen"><video src="assets/recorrido.mp4" autoplay muted loop playsinline></video></div></div>
+    </div>
+    <div class="rv">
+      <p class="eyebrow">Recorrido real</p>
+      <h2 class="h2">Revisa, expresa interés y sigue tu proceso</h2>
+      <p class="lead">Desde la oferta hasta la entrevista, todo ocurre en una sola app. Cada acción tiene su respuesta inmediata y cada aviso llega en el momento justo.</p>
+    </div>
+  </div>
+</section>
 
-<main>
-  <section id="como-funciona">
-    <h2>Cómo conseguir la app</h2>
-    <p class="intro">La aplicación para Android se distribuye directamente, no está en tiendas.</p>
-    <ol class="pasos">
-      <li><p><strong>Pide el APK al equipo</strong>Escribe a henryruztamayo@gmail.com y te enviamos el instalador.</p></li>
-      <li><p><strong>Instálalo en tu teléfono Android</strong>Permite la instalación desde el archivo cuando el teléfono te lo pregunte.</p></li>
-      <li><p><strong>Crea tu cuenta o entra con Google</strong>Y empieza a buscar trabajo o a publicar ofertas.</p></li>
-    </ol>
-  </section>
+<section id="pantallas">
+  <div class="wrap">
+    <p class="eyebrow rv">La app</p>
+    <h2 class="h2 rv">Cada pantalla, pensada para el trabajador</h2>
+  </div>
+  <div class="shots" id="shots">
+    <div class="shot"><div class="phone"><div class="screen"><img src="assets/inicio.jpg" alt="Inicio de la app con ofertas cerca de ti" loading="lazy"></div></div><h4>Ofertas cerca de ti</h4><p>Coincidencia y salario en CUP.</p></div>
+    <div class="shot"><div class="phone"><div class="screen"><img src="assets/intereses.jpg" alt="Intereses recibidos en la app" loading="lazy"></div></div><h4>Tus intereses</h4><p>Contactar, ver la empresa o descartar.</p></div>
+    <div class="shot"><div class="phone"><div class="screen"><img src="assets/contactar.jpg" alt="Hoja de contacto con WhatsApp y llamada" loading="lazy"></div></div><h4>Contacto directo</h4><p>WhatsApp o llamada en un toque.</p></div>
+    <div class="shot"><div class="phone"><div class="screen"><img src="assets/notif.jpg" alt="Avisos de la app al instante" loading="lazy"></div></div><h4>Avisos al instante</h4><p>Entrevistas, valoraciones y mensajes.</p></div>
+    <div class="shot"><div class="phone"><div class="screen"><img src="assets/timeline.jpg" alt="Seguimiento de tu candidatura paso a paso" loading="lazy"></div></div><h4>Tu candidatura</h4><p>Cada etapa, de principio a fin.</p></div>
+    <div class="shot"><div class="phone"><div class="screen"><img src="assets/perfil.jpg" alt="Perfil del trabajador con valoraciones" loading="lazy"></div></div><h4>Tu reputación</h4><p>Perfil al 100% y valoraciones.</p></div>
+    <div class="shot"><div class="phone"><div class="screen"><img src="assets/inicio2.jpg" alt="Más ofertas en el inicio de la app" loading="lazy"></div></div><h4>Tu próximo trabajo</h4><p>Cocina, electricidad, carpintería y más.</p></div>
+  </div>
+</section>
 
-  <section class="contacto">
-    <h2>Contacto</h2>
-    <p>¿Dudas, sugerencias o quieres publicar una oferta? Escríbenos.</p>
-    <a class="btn" href="mailto:henryruztamayo@gmail.com">henryruztamayo@gmail.com</a>
-  </section>
-</main>
+<section id="empresas">
+  <div class="wrap split">
+    <div class="rv">
+      <p class="eyebrow">Para empresas</p>
+      <h2 class="h2">Publica tu oferta y encuentra personas</h2>
+      <p class="lead">Crea el perfil de tu empresa, publica la vacante y recibe intereses de trabajadores con su porcentaje de coincidencia. Todo desde tu teléfono.</p>
+      <div class="ctas">
+        <a class="btn p" href="mailto:henryruztamayo@gmail.com?subject=Quiero%20publicar%20ofertas%20en%20CubaPincha">Quiero publicar</a>
+        <a class="btn g" data-apk href="apk/CubaPincha-latest.apk">Descargar la app</a>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="phone" style="width:320px;margin:0 auto"><div class="screen"><img src="assets/onboard.jpg" alt="Primeros pasos en CubaPincha" loading="lazy"></div></div>
+    </div>
+  </div>
+</section>
 
-<footer class="site">
-  <p class="lema">CubaPincha — Conecta con tu próximo pincha</p>
-  <p><a href="privacidad.html">Política de privacidad</a> · Contacto:
-  <a href="mailto:henryruztamayo@gmail.com">henryruztamayo@gmail.com</a></p>
-</footer>
+<section class="cta" id="cta">
+  <div class="rv">
+    <p class="eyebrow">Empieza hoy</p>
+    <h2>Encuentra oportunidades.<br><em>Encuentra talento.</em></h2>
+    <p class="lead" style="margin:0 auto 34px">Tu próximo trabajo está más cerca de lo que crees.</p>
+    <a class="btn p" data-apk href="apk/CubaPincha-latest.apk">Descargar CubaPincha <span data-version></span></a>
+  </div>
+</section>
+
+<footer>© CubaPincha · El trabajo que buscas, cerca de ti.<br><a href="privacidad.html">Política de privacidad</a> · Contacto: <a href="mailto:henryruztamayo@gmail.com">henryruztamayo@gmail.com</a> · <span data-version>App para Android</span></footer>
+<script>
+// Ceremonia de carga (corta: la web no debe hacer esperar)
+const name = document.getElementById('lname');
+name.innerHTML = [...'CubaPincha'].map((c,i)=>`<span style="animation-delay:${.15+i*.05}s">${c}</span>`).join('');
+const finish = () => {
+  document.getElementById('loader').classList.add('done');
+  document.body.classList.add('ready');
+  document.querySelectorAll('.rv').forEach((el,i)=> setTimeout(()=>el.classList.add('in'), i*40));
+};
+setTimeout(finish, 1800);
+setTimeout(()=>{ document.getElementById('loader').style.display='none'; }, 2900);
+
+// Reveal al hacer scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.15});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// Escena del video: reproduce al verse
+const vid = document.querySelector('video');
+if (vid) {
+  const vio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? vid.play().catch(()=>{}) : vid.pause()), {threshold:.4});
+  vio.observe(vid);
+}
+
+// Versión real de la app (desde version.json, mismo sitio)
+fetch('version.json').then(r => r.json()).then(v => {
+  if (v.apkUrl) document.querySelectorAll('[data-apk]').forEach(a => a.href = v.apkUrl);
+  if (v.versionName) document.querySelectorAll('[data-version]').forEach(el => el.textContent = '· v' + v.versionName);
+}).catch(()=>{});
+
+// Ofertas reales (ofertas.json, generado desde la base de datos)
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MODE = {presencial:'Presencial', hibrido:'Híbrido', remoto:'Remoto', por_zonas:'Por zonas'};
+const CONTRACT = {indefinido:'Indefinido', temporal:'Temporal', por_proyecto:'Por proyecto', practicas:'Prácticas', medio_tiempo:'Medio tiempo', tiempo_completo:'Tiempo completo'};
+const PERIOD = {mensual:'al mes', quincenal:'quincenal', semanal:'por semana', diario:'por día', por_hora:'por hora', por_proyecto:'por proyecto', comision:'comisión', a_convenir:'a convenir'};
+const PROV = {HAB:'La Habana'};
+const fmt = n => Number(n).toLocaleString('es-ES');
+const salary = o => {
+  if (o.salaryMin == null && o.salaryMax == null) return '';
+  const a = o.salaryMin != null ? '$' + fmt(o.salaryMin) : '';
+  const b = o.salaryMax != null ? '$' + fmt(o.salaryMax) : '';
+  const per = PERIOD[o.salaryPeriod] || esc(o.salaryPeriod || '');
+  return `<p class="sal">${a}${a && b ? ' – ' : ''}${b}${per ? ` <small>${per}</small>` : ''}</p>`;
+};
+fetch('ofertas.json').then(r => r.json()).then(list => {
+  const box = document.getElementById('offerList');
+  if (!Array.isArray(list) || !list.length) {
+    box.innerHTML = '<p class="note">Aún no hay ofertas destacadas aquí. Descarga la app para verlas todas.</p>';
+    return;
+  }
+  box.innerHTML = list.map(o => {
+    const brand = o.isSystem ? (o.brandLabel || 'CubaPincha') : (o.company || '');
+    const avatar = o.isSystem
+      ? (o.brandPhotoUrl || 'assets/logo.png')
+      : 'assets/logo.png';
+    const place = esc(o.city || PROV[o.province] || '');
+    const chips = [o.category, MODE[o.mode], CONTRACT[o.contract], place].filter(Boolean)
+      .map(c => `<span class="chip">${esc(c)}</span>`).join('');
+    const thumb = o.photo ? `<div class="thumb"><img src="${esc(o.photo)}" alt="Foto de la oferta ${esc(o.title)}" loading="lazy"></div>` : '';
+    return `<article class="offer rv in">
+      ${o.isSystem ? `<span class="badge-gold">${esc(brand)}</span>` : ''}
+      <div class="brandrow"><img src="${esc(avatar)}" alt=""><div><h3>${esc(o.title)}</h3><p class="co">${esc(brand)}</p></div></div>
+      ${thumb}
+      <div class="chips">${chips}</div>
+      ${salary(o)}
+      <div class="go"><a class="btn g" href="oferta.html?id=${esc(o.id)}">Ver oferta</a></div>
+    </article>`;
+  }).join('');
+}).catch(()=>{
+  document.getElementById('offerList').innerHTML = '<p class="note">No se pudieron cargar las ofertas ahora mismo. Descarga la app para verlas todas.</p>';
+});
+</script>
 </body>
 </html>
