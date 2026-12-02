@@ -1,1 +1,1 @@
-{"versionCode": 62, "versionName": "2.11.37", "apkUrl": "https://henrytmr.github.io/cubapincha/apk/CubaPincha-latest.apk", "notes": "2.11.37: Menú de empresa Panel, Buscar, Ofertas, Candidatos y Perfil; sin re-petición al servidor al cambiar de pantalla; fondo degradado y cristal; etiqueta CubaPincha completa."}
+{"versionCode": 63, "versionName": "2.11.38", "apkUrl": "https://henrytmr.github.io/cubapincha/apk/CubaPincha-latest.apk", "notes": "2.11.38: Pastilla CubaPincha en su propia fila a todo el ancho en la tarjeta; vuelve a 11sp y padding 8dp."}
