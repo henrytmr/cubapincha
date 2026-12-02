@@ -15,18 +15,18 @@
 <script src="config.js"></script>
 <style>
 /* Tema oscuro por defecto; el claro sigue al sistema (sin selector). */
-:root{--bg:#0a1311;--panel:#122622;--line:rgba(120,220,205,.2);--teal:#52e3d2;--tealtxt:#52e3d2;--fill:#52e3d2;--terra:#c8775a;--mustard:#d9a85c;--ink:#eef5f2;--muted:#a6bbb6;--card:linear-gradient(160deg,rgba(18,40,36,.7),rgba(10,22,20,.55));--bar:rgba(10,19,17,.9);--sheet:#122622;--field:rgba(255,255,255,.06);--toastbg:#eef5f2;--toastfg:#06201c;--err-ink:#f0c9b8;--aur:.3;color-scheme:dark}
-@media (prefers-color-scheme:light){:root{--bg:#F7F5F0;--panel:#FFFFFF;--line:#DCE5EA;--teal:#52e3d2;--tealtxt:#1f7a70;--fill:#52e3d2;--terra:#c8775a;--mustard:#8c6a2e;--ink:#17212B;--muted:#657381;--card:#FFFFFF;--bar:rgba(247,245,240,.94);--sheet:#FFFFFF;--field:#FFFFFF;--toastbg:#17212B;--toastfg:#F7F5F0;--err-ink:#8a3b25;--aur:.12;color-scheme:light}}
+:root{--bg:#0a1311;--panel:#122622;--line:rgba(120,220,205,.2);--teal:#52e3d2;--tealtxt:#52e3d2;--fill:#52e3d2;--terra:#c8775a;--mustard:#d9a85c;--ink:#eef5f2;--muted:#a6bbb6;--card:linear-gradient(160deg,rgba(18,40,36,.7),rgba(10,22,20,.55));--bar:rgba(10,19,17,.9);--sheet:#122622;--field:rgba(255,255,255,.06);--toastbg:#eef5f2;--toastfg:var(--on-teal);--err-ink:#f0c9b8;--aur:.3;--danger:#e5484d;--on-teal:#06201c;--gold-ink:#2b1d05;--teal-08:rgba(82,227,210,.08);--teal-12:rgba(82,227,210,.12);--teal-35:rgba(82,227,210,.35);--terra-soft:rgba(200,119,90,.14);--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;--s-10:40px;--s-14:56px;--s-20:80px;--s-30:120px;--r-sm:12px;--r-md:16px;--r-lg:22px;--r-xl:26px;--r-pill:999px;--r-round:50%;--sh-1:0 18px 40px -22px rgba(0,0,0,.6);--sh-2:0 40px 90px -20px rgba(0,0,0,.8);--sh-3:0 12px 30px rgba(0,0,0,.5);--sh-glow:0 14px 40px -12px rgba(82,227,210,.6);--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--ease-morph:cubic-bezier(.77,0,.175,1);color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#F7F5F0;--panel:#FFFFFF;--line:#DCE5EA;--teal:#52e3d2;--tealtxt:#1f7a70;--fill:#52e3d2;--terra:#c8775a;--mustard:#8c6a2e;--ink:#17212B;--muted:#657381;--card:#FFFFFF;--bar:rgba(247,245,240,.94);--sheet:#FFFFFF;--field:#FFFFFF;--toastbg:#17212B;--toastfg:#F7F5F0;--err-ink:#8a3b25;--aur:.12;--danger:#e5484d;--on-teal:#06201c;--gold-ink:#2b1d05;--teal-08:rgba(82,227,210,.08);--teal-12:rgba(82,227,210,.12);--teal-35:rgba(82,227,210,.35);--terra-soft:rgba(200,119,90,.14);--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;--s-10:40px;--s-14:56px;--s-20:80px;--s-30:120px;--r-sm:12px;--r-md:16px;--r-lg:22px;--r-xl:26px;--r-pill:999px;--r-round:50%;--sh-1:0 18px 40px -22px rgba(0,0,0,.6);--sh-2:0 40px 90px -20px rgba(0,0,0,.8);--sh-3:0 12px 30px rgba(0,0,0,.5);--sh-glow:0 14px 40px -12px rgba(82,227,210,.6);--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);--ease-morph:cubic-bezier(.77,0,.175,1);color-scheme:light}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;min-height:100vh}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.01em}
 a{color:inherit;text-decoration:none}
 img{display:block}
 button{font-family:inherit;cursor:pointer}
-input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 16px;width:100%}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
-label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 6px}
+label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 8px}
 label:first-child{margin-top:0}
 select option{background:var(--panel);color:var(--ink)}
 
@@ -40,10 +40,11 @@ select option{background:var(--panel);color:var(--ink)}
 
 /* Ceremonia: revelado aurora — el logo emerge con la luz y el nombre entra letra a letra */
 .loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:transform .9s cubic-bezier(.7,0,.2,1)}
-.loader::before{content:"";position:absolute;left:50%;top:50%;width:340px;height:340px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(82,227,210,.22),rgba(200,119,90,.08) 55%,transparent 70%);filter:blur(10px);pointer-events:none;animation:glowIn 1.4s ease-out both}
+.lmark{position:relative;line-height:0}
+.lmark::before{content:"";position:absolute;left:50%;top:50%;width:340px;height:340px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(82,227,210,.22),rgba(200,119,90,.08) 55%,transparent 70%);filter:blur(10px);pointer-events:none;animation:glowIn 1.4s ease-out both}
 @keyframes glowIn{from{opacity:0}to{opacity:1}}
 .loader.done{transform:translateY(-100%)}
-.loader img{width:104px;height:104px;border-radius:0;border:none;box-shadow:none;background:none;animation:logoIn 1.1s cubic-bezier(.2,.8,.2,1) .05s both}
+.loader img{position:relative;width:104px;height:104px;border-radius:0;border:none;box-shadow:none;background:none;animation:logoIn 1.1s cubic-bezier(.2,.8,.2,1) .05s both}
 @keyframes logoIn{from{opacity:0;transform:translateY(16px) scale(.96);filter:drop-shadow(0 0 0 rgba(82,227,210,0))}to{opacity:1;transform:none;filter:drop-shadow(0 0 28px rgba(82,227,210,.35))}}
 .loader .lname{font-family:Fraunces,Georgia,serif;font-size:36px;font-weight:300;letter-spacing:.01em}
 .loader .lname span{display:inline-block;opacity:0;animation:letterIn .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
@@ -54,23 +55,23 @@ select option{background:var(--panel);color:var(--ink)}
 
 /* Estructura */
 .app{max-width:720px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
-.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:var(--bar)}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:var(--bar)}
 .brand{display:flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-size:20px}
 .brand img{width:34px;height:34px;border-radius:0;border:none;box-shadow:none;background:none}
 .topacts{display:flex;gap:8px;align-items:center}
-main{flex:1;padding:18px 18px 110px}
+main{flex:1;padding:16px 16px 110px}
 .view h1{font-size:clamp(30px,6vw,44px);line-height:1.08;margin-bottom:10px}
 .view h1 em{font-style:italic;color:var(--mustard)}
-.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--tealtxt);font-weight:700;margin-bottom:10px}
-.lead{color:var(--muted);font-size:15px;max-width:52ch;margin-bottom:18px}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--tealtxt);font-weight:700;margin-bottom:10px}
+.lead{color:var(--muted);font-size:16px;line-height:1.6;max-width:52ch;margin-bottom:16px}
 .muted{color:var(--muted);font-size:14px}
 
 /* Botones */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .2s,background .2s,color .2s;text-align:center;min-height:48px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:var(--r-pill);font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .16s var(--ease-out),background-color .2s var(--ease-out),color .2s var(--ease-out);text-align:center;min-height:48px}
 .btn:active{transform:scale(.97)}
-.btn.p{background:var(--fill);color:#06201c}
+.btn.p{background:var(--fill);color:var(--on-teal)}
 .btn.g{border-color:var(--teal);color:var(--tealtxt);background:transparent}
-.btn.g:hover{background:rgba(82,227,210,.08)}
+.btn.g:hover{background:var(--teal-08)}
 .card[data-href]{cursor:pointer}
 .card[data-href]:hover{border-color:var(--teal)}
 html,body{overflow-x:hidden;overflow-x:clip}
@@ -87,25 +88,32 @@ html,body{overflow-x:hidden;overflow-x:clip}
 @media (min-width:760px){.view>form{max-width:640px;margin-left:auto;margin-right:auto}}
 /* Píldora de rol en la barra superior: la empresa se ve como empresa */
 .rolepill{display:inline-flex;align-items:center;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tealtxt);border:1px solid rgba(82,227,210,.45);background:rgba(82,227,210,.10);border-radius:999px;padding:6px 11px;white-space:nowrap}
+/* Iconos de la barra superior: mensajes y avisos (ronda 17) */
+.top-ic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:var(--r-round);border:1px solid rgba(82,227,210,.35);color:var(--tealtxt);background:rgba(82,227,210,.06);flex:none;transition:transform .16s var(--ease-out),background-color .2s var(--ease-out)}
+.top-ic:active{transform:scale(.94)}
+.top-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top-ic:hover{background:rgba(82,227,210,.16)}
+.top-ic .tdot{position:absolute;top:3px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--danger);border:2px solid var(--bg)}
+.top-left{display:flex;align-items:center;gap:10px;min-width:0}
 /* Panel de empresa: tarjetas de cifras, gráficas y actividad */
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:16px}
 @media (min-width:760px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;display:flex;gap:12px;align-items:center}
 .stat .ic{flex:none;width:40px;height:40px;border-radius:12px;background:rgba(82,227,210,.10);color:var(--tealtxt);display:flex;align-items:center;justify-content:center}
 .stat .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .stat b{display:block;font-size:26px;line-height:1.1}
 .stat span{font-size:12px;color:var(--muted)}
 .charts{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:16px}
 @media (min-width:760px){.charts{grid-template-columns:1fr 1fr}}
-.chart-card{margin-bottom:0}
+.chart-card{margin-bottom:0;overflow:hidden}
 .donut-wrap{display:flex;gap:18px;align-items:center;margin-top:12px}
-.donut{flex:none}
-.donut-legend{font-size:13px;line-height:1.9}
+.donut{flex:none;width:120px;height:120px;display:block}
+.donut-legend{font-size:13px;line-height:1.9;min-width:0}
 .donut-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
 .bar-row{display:flex;align-items:center;gap:10px;margin:12px 0}
 .bar-row .bl{flex:none;width:44%;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar-track{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.bar-fill{height:100%;background:linear-gradient(90deg,var(--teal),#8ff0e2);border-radius:99px}
+.bar-track{flex:1;height:10px;border-radius:var(--r-pill);background:var(--line);overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--teal),#8ff0e2);border-radius:var(--r-pill)}
 .bar-row b{flex:none;font-size:13px}
 .feed{margin-top:6px}
 .feed li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;list-style:none}
@@ -120,42 +128,48 @@ html,body{overflow-x:hidden;overflow-x:clip}
 @keyframes ringPulse{0%,100%{filter:drop-shadow(0 0 0 rgba(217,168,92,0))}50%{filter:drop-shadow(0 0 10px rgba(217,168,92,.45))}}
 /* Chats y comentarios como burbujas */
 .cmt.own{flex-direction:row-reverse}
-.cmt.own .cmt-body{background:rgba(82,227,210,.12);border:1px solid rgba(82,227,210,.35);border-radius:18px 18px 6px 18px;padding:12px 14px}
-.cmt:not(.own) .cmt-body{background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:12px 14px}
+.cmt.own .cmt-body{background:var(--teal-12);border:1px solid var(--teal-35);border-radius:16px 16px 6px 16px;padding:12px 14px}
+.cmt:not(.own) .cmt-body{background:var(--card);border:1px solid var(--line);border-radius:16px 16px 16px 6px;padding:12px 14px}
 .cmt .cmt-body .cmt-text{margin:4px 0 6px}
 .cmt-form{display:flex;gap:10px;align-items:flex-end}
 .cmt-form textarea{flex:1;width:auto}
 .cmt-form .actions{margin:0;flex:none}
-.cmt-reply-form{display:flex;gap:10px;align-items:flex-end}
-.cmt-reply-form textarea{flex:1;width:auto}
 /* Dos caminos: trabajador o empresa (login y registro) */
 .role-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
 @media (max-width:560px){.role-cards{grid-template-columns:1fr}}
-.role-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);display:flex;flex-direction:column;gap:8px;transition:border-color .3s,background .3s,transform .3s}
+.role-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);display:flex;flex-direction:column;gap:8px;transition:border-color .25s var(--ease-out),background-color .25s var(--ease-out),transform .16s var(--ease-out)}
+.role-card:active{transform:scale(.98)}
 .role-card .ic{width:52px;height:52px;border-radius:16px;background:rgba(82,227,210,.10);border:1px solid rgba(82,227,210,.30);display:flex;align-items:center;justify-content:center;color:var(--teal)}
 .role-card .ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .role-card h3{font-size:20px}
 .role-card p{font-size:13px;color:var(--muted)}
 .role-card.on{border-color:var(--teal);background:rgba(82,227,210,.08);box-shadow:0 0 0 1px var(--teal)}
-.role-card .tick{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#06201c;display:none;align-items:center;justify-content:center}
+.role-card .tick{position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;background:var(--teal);color:var(--on-teal);display:none;align-items:center;justify-content:center}
 .role-card .tick svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .role-card.on .tick{display:flex}
 @media (hover:hover){.role-card:hover{border-color:rgba(82,227,210,.45)}}
+.role-hint{text-align:center;font-size:13px;color:var(--muted);margin:-6px 0 4px}
+.role-cards.need-choice{animation:roleNudge .5s var(--ease-out)}
+.role-cards.need-choice .role-card{border-color:var(--terra)}
+@keyframes roleNudge{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.avatar-lg{width:96px;height:96px;border-radius:50%;flex:none;object-fit:cover;background:var(--fill);color:var(--on-teal);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:32px}
+.photo-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.field-err{color:var(--terra);font-size:13px;margin:6px 0 0}
 /* Pasos del registro */
 .steps-ind{display:flex;gap:8px;align-items:center;margin:18px 0 4px}
-.steps-ind .si{flex:1;height:4px;border-radius:99px;background:var(--line)}
+.steps-ind .si{flex:1;height:4px;border-radius:var(--r-pill);background:var(--line)}
 .steps-ind .si.on{background:var(--teal)}
 .steps-ind .sl{font-size:12px;color:var(--muted);white-space:nowrap}
 .form-sec{margin-top:20px}
 .form-sec h3{font-size:17px;margin-bottom:2px}
 .form-sec p{font-size:13px;color:var(--muted);margin-bottom:12px}
 .checkrow{display:flex;flex-wrap:wrap;gap:8px}
-.checkrow label{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer;color:var(--ink)}
+.checkrow label{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500;border:1px solid var(--line);border-radius:var(--r-pill);padding:8px 13px;cursor:pointer;color:var(--ink)}
 .checkrow input{width:auto;margin:0;accent-color:var(--teal)}
 .btn.danger{border-color:rgba(200,119,90,.6);color:var(--terra);background:transparent}
 .btn.sm{padding:9px 16px;font-size:14px;min-height:40px}
 /* Sistema único de acciones: una fila organizada, la acción principal manda */
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .actions .btn{flex:1 1 0;min-width:104px;overflow:hidden;text-overflow:ellipsis}
 .actions .btn.p{flex:2 1 0}
 /* Seguimiento de candidatura: línea de pasos, no texto con flechas */
@@ -170,47 +184,49 @@ html,body{overflow-x:hidden;overflow-x:clip}
 .steps .st.now{color:var(--tealtxt);font-weight:700}
 .steps .st.now::before{border-color:var(--teal);box-shadow:0 0 0 4px rgba(82,227,210,.25)}
 /* Progreso de perfil y estrellas de valoración */
-.progress{height:8px;border-radius:99px;background:var(--field);overflow:hidden}
+.progress{height:8px;border-radius:var(--r-pill);background:var(--field);overflow:hidden}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--mustard))}
 .stars{display:flex;gap:8px;justify-content:center;margin:14px 0}
 .stars button{font-size:30px;background:none;border:0;color:var(--line);cursor:pointer;padding:0 2px}
 .stars button.on{color:var(--mustard)}
-.checkrow{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
-.checkrow label{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:400;margin:0}
-.checkrow input{width:auto;margin:0;accent-color:var(--teal)}
+.checklist{display:flex;flex-wrap:wrap;gap:16px;margin-top:6px}
+.checklist label{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:400;margin:0}
+.checklist input{width:auto;margin:0;accent-color:var(--teal)}
 .btn.block{width:100%}
 img{max-width:100%;height:auto}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
-.pillbtn{padding:8px 14px;border-radius:999px;border:1px solid var(--teal);color:var(--tealtxt);font-size:13px;font-weight:700;background:transparent}
-.pillbtn:hover,.pillbtn.on{background:var(--fill);color:#06201c}
-.linkbtn{background:none;border:none;color:var(--tealtxt);font-size:14px;font-weight:700;padding:6px 0;text-align:left}
+.pillbtn{padding:8px 14px;border-radius:var(--r-pill);border:1px solid var(--teal);color:var(--tealtxt);font-size:13px;font-weight:700;background:transparent;transition:transform .16s var(--ease-out),background-color .2s var(--ease-out),color .2s var(--ease-out)}
+.pillbtn:active{transform:scale(.97)}
+.pillbtn:hover,.pillbtn.on{background:var(--fill);color:var(--on-teal)}
+.linkbtn{background:none;border:none;color:var(--tealtxt);font-size:14px;font-weight:700;padding:6px 0;text-align:left;transition:transform .16s var(--ease-out)}
+.linkbtn:active{transform:scale(.97)}
 
 /* Tarjetas */
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.card h3{font-size:23px;line-height:1.15;margin-bottom:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;margin-bottom:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.card h3{font-size:24px;line-height:1.15;margin-bottom:4px}
 .card .co{color:var(--muted);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.chip{font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.chip{font-size:12px;font-weight:600;letter-spacing:.08em;padding:5px 12px;border-radius:var(--r-pill);border:1px solid var(--line);color:var(--muted)}
 .sal{font-family:Fraunces,Georgia,serif;font-size:24px;color:var(--mustard)}
 .sal small{font-family:Manrope,system-ui,sans-serif;font-size:13px;color:var(--muted)}
-.badge-gold{display:inline-block;align-self:flex-start;width:auto;background:var(--mustard);color:#2b1d05;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-bottom:10px}
-.badge-teal{display:inline-block;background:rgba(82,227,210,.15);color:var(--tealtxt);border:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px}
+.badge-gold{display:inline-block;align-self:flex-start;width:auto;background:var(--mustard);color:var(--gold-ink);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-bottom:10px}
+.badge-teal{display:inline-block;background:rgba(82,227,210,.15);color:var(--tealtxt);border:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:var(--r-pill);padding:4px 10px}
 .brandrow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .brandrow img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
 .match{font-family:Fraunces,Georgia,serif;font-size:26px;color:var(--tealtxt)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row.between{justify-content:space-between}
 .mt{margin-top:14px}.mb{margin-bottom:14px}
 .divider{height:1px;background:var(--line);margin:18px 0}
 .empty{text-align:center;padding:44px 20px;color:var(--muted)}
 .empty .big{font-family:Fraunces,Georgia,serif;font-size:44px;color:var(--tealtxt);margin-bottom:8px}
-.err{background:rgba(200,119,90,.14);border:1px solid rgba(200,119,90,.5);color:var(--err-ink);border-radius:14px;padding:14px 16px;font-size:14px;margin-bottom:16px}
-.okmsg{background:rgba(82,227,210,.12);border:1px solid var(--line);color:var(--tealtxt);border-radius:14px;padding:14px 16px;font-size:14px;margin-bottom:16px}
+.err{background:var(--terra-soft);border:1px solid rgba(200,119,90,.5);color:var(--err-ink);border-radius:var(--r-sm);padding:14px 16px;font-size:14px;margin-bottom:16px}
+.okmsg{background:var(--teal-12);border:1px solid var(--line);color:var(--tealtxt);border-radius:var(--r-sm);padding:14px 16px;font-size:14px;margin-bottom:16px}
 .thumb{height:170px;border-radius:16px;overflow:hidden;margin-bottom:14px;background:var(--field)}
 .thumb img{width:100%;height:100%;object-fit:cover}
-.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
 .kv div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.kv dt{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.kv dt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .kv dd{font-weight:600;margin-top:2px}
 ul.clean{list-style:none}
 ul.clean li{padding:8px 0;border-bottom:1px solid rgba(120,220,205,.1);font-size:15px}
@@ -224,17 +240,20 @@ ul.clean li:last-child{border-bottom:none}
 /* Barra inferior */
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bar);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
 .bottomnav .in{max-width:720px;margin:0 auto;display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
-.bottomnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);padding:6px 8px;border-radius:12px;min-width:56px}
-.bottomnav a.on{color:var(--tealtxt)}
+.bottomnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--muted);padding:6px 8px;border-radius:12px;min-width:56px;transition:transform .16s var(--ease-out),color .2s var(--ease-out),background-color .2s var(--ease-out)}
+.bottomnav a.on{color:var(--tealtxt);font-weight:700}
+.bottomnav a.on .ic svg{stroke-width:1.8}
+.bottomnav a:active{transform:scale(.96)}
+@media (hover:hover){.bottomnav a:hover{background:rgba(82,227,210,.08)}}
 .bottomnav a .ic{display:flex;width:24px;height:24px}.bottomnav a .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.bottomnav a .dot{width:7px;height:7px;border-radius:50%;background:#e5484d;margin-top:-4px}
+.bottomnav a .dot{width:7px;height:7px;border-radius:50%;background:var(--danger);margin-top:-4px}
 .dotred{position:relative}
-.dotred::after{content:"";position:absolute;top:2px;right:8px;width:8px;height:8px;border-radius:50%;background:#e5484d;border:2px solid var(--bg)}
+.dotred::after{content:"";position:absolute;top:2px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--danger);border:2px solid var(--bg)}
 
 /* Hoja de contacto (espejo de la app) */
 .sheet-back{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
 .sheet-back.open{display:flex}
-.sheet{width:100%;max-width:560px;background:var(--sheet);border:1px solid var(--line);border-bottom:none;border-radius:26px 26px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));animation:up .3s cubic-bezier(.2,.8,.2,1)}
+.sheet{width:100%;max-width:560px;background:var(--sheet);border:1px solid var(--line);border-bottom:none;border-radius:26px 26px 0 0;padding:24px 24px calc(24px + env(safe-area-inset-bottom));animation:up .3s var(--ease-drawer)}
 @keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .sheet h3{font-family:Fraunces,Georgia,serif;font-weight:300;font-size:28px;margin-bottom:6px}
 .sheet .sub{color:var(--ink);font-size:16px;font-weight:700;margin-bottom:2px}
@@ -248,71 +267,174 @@ ul.clean li:last-child{border-bottom:none}
 .msg-box label{position:absolute;top:-10px;left:14px;background:var(--sheet);padding:0 8px;font-size:13px;color:var(--muted);margin:0}
 .msg-box p{font-size:15px;line-height:1.55;white-space:pre-line;margin:0}
 /* Fila WhatsApp + Llamar (espejo de la app): una al lado de la otra */
-.contact-row{display:flex;gap:10px;margin-top:18px}
+.contact-row{display:flex;gap:8px;margin-top:16px}
 .contact-row .btn{flex:1;margin-top:0;min-width:0}
 .copy-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:none;border:none;color:var(--tealtxt);font-size:15px;font-weight:700;padding:16px 0 4px;cursor:pointer;font-family:inherit}
 .copy-link svg{width:18px;height:18px;flex:none}
-.dl-err{background:rgba(200,119,90,.15);border:1px solid rgba(200,119,90,.5);color:#f0c9b8;border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0 0}
+.dl-err{background:rgba(200,119,90,.15);border:1px solid rgba(200,119,90,.5);color:var(--err-ink);border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0 0}
 .dl-ok{background:rgba(82,227,210,.12);border:1px solid rgba(82,227,210,.45);color:var(--tealtxt);border-radius:12px;padding:14px;font-size:15px;text-align:center;margin-top:16px}
 /* Reacciones y comentarios (espejo de la app) */
 .react-row{display:flex;align-items:center;gap:6px;margin-top:14px;flex-wrap:wrap}
-.react-btn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 13px;color:var(--muted);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.react-btn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);border-radius:var(--r-pill);padding:7px 13px;color:var(--muted);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .16s var(--ease-out),border-color .2s var(--ease-out),color .2s var(--ease-out),background-color .2s var(--ease-out)}
+.react-btn:active{transform:scale(.97)}
 .react-btn svg{width:17px;height:17px;flex:none}
 .react-btn:hover{border-color:var(--teal);color:var(--tealtxt)}
 .react-btn.on{border-color:var(--teal);color:var(--tealtxt);background:rgba(82,227,210,.12)}
 .react-btn:disabled{opacity:.55;cursor:default}
 .cmt{display:flex;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
 .cmt:first-child{border-top:none}
-.cmt .avatar{width:36px;height:36px;border-radius:50%;flex:none;object-fit:cover;background:var(--fill);color:#06201c;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.cmt .avatar{width:36px;height:36px;border-radius:50%;flex:none;object-fit:cover;background:var(--fill);color:var(--on-teal);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
 .cmt .cmt-body{flex:1;min-width:0}
 .cmt .cmt-head{font-size:13px;color:var(--muted)}
 .cmt .cmt-head b{color:var(--ink);font-size:14px}
 .cmt .cmt-text{margin:4px 0 6px;white-space:pre-line;overflow-wrap:break-word}
-.cmt .cmt-actions{display:flex;gap:14px}
-.cmt .cmt-actions button{background:none;border:none;color:var(--tealtxt);font-size:13px;font-weight:700;cursor:pointer;padding:0;font-family:inherit;display:inline-flex;align-items:center;gap:5px}
-.cmt .cmt-actions button svg{width:14px;height:14px}
-.cmt .cmt-actions button.danger{color:var(--danger)}
+.cmt .cmt-actions{display:flex;gap:8px}
+.cmt .cmt-actions .icon-btn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--tealtxt);cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center}
+.cmt .cmt-actions .icon-btn svg{width:16px;height:16px}
+.cmt .cmt-actions .icon-btn.danger{color:var(--danger)}
 .cmt-replies{border-left:2px solid var(--line);padding-left:14px;margin-top:10px}
-.cmt-reply-form{margin-top:10px}
-.cmt-form textarea,.cmt-reply-form textarea{width:100%;box-sizing:border-box}
-.thread{cursor:pointer}
-.thread.open{border-color:var(--teal)}
-.thread-body{margin-top:12px}
+.cmt-form textarea{width:100%;box-sizing:border-box}
+/* Chat (ronda 19): lista de hilos + conversación */
+.thread-row{display:flex;gap:12px;align-items:center;justify-content:space-between;cursor:pointer}
+.thread-main{display:flex;gap:12px;align-items:center;min-width:0}
+.thread-mid{min-width:0}
+.thread-mid h3{margin:0}
+.thread-prev{margin:2px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thread-side{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none}
+.thread-chev{color:var(--tealtxt);font-size:24px;line-height:1}
+.chat-wrap{max-width:640px;margin:0 auto}
+.chat-head{margin:2px 0 12px}
+.chat-title{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px}
+.chat-title h3{margin:0}
+.chat-conv{display:flex;flex-direction:column}
+.chat-conv>.cmt-list{order:2}
+.chat-conv>.actions{order:3}
+.chat-conv>.reply-chip{order:4}
+.chat-conv>.cmt-form{order:5;position:sticky;bottom:0;background:var(--bg);padding:12px 0;border-top:1px solid var(--line);z-index:1}
+.chat-conv .eyebrow{display:none}
+.thread-row:hover{border-color:var(--teal)}
+.thread-row:active{transform:scale(.99)}
+.card[data-href]:active{transform:scale(.99)}
 
 /* Toast */
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);z-index:80;background:var(--toastbg);color:var(--toastfg);font-weight:700;font-size:14px;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s;max-width:90vw;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);z-index:80;background:var(--toastbg);color:var(--toastfg);font-weight:700;font-size:14px;padding:12px 20px;border-radius:var(--r-pill);opacity:0;pointer-events:none;transition:opacity .25s var(--ease-out),transform .3s var(--ease-out);max-width:90vw;text-align:center;box-shadow:var(--sh-3)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 
 /* Refinado: entrada escalonada, foco visible, acento de sección */
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.view>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.view>*{animation:rise .5s var(--ease-out) both}
 .view>*:nth-child(2){animation-delay:.05s}.view>*:nth-child(3){animation-delay:.1s}.view>*:nth-child(4){animation-delay:.15s}
-#list>.card,#list>article{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
-#list>:nth-child(2){animation-delay:.06s}#list>:nth-child(3){animation-delay:.12s}#list>:nth-child(4){animation-delay:.18s}#list>:nth-child(5){animation-delay:.24s}#list>:nth-child(n+6){animation-delay:.3s}
-.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
-@media (hover:hover){.card:hover{border-color:rgba(82,227,210,.38);transform:translateY(-2px);box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}}
+#list>.card,#list>article{animation:rise .5s var(--ease-out) both}
+#list>:nth-child(2){animation-delay:.06s}#list>:nth-child(3){animation-delay:.12s}#list>:nth-child(4){animation-delay:.18s}#list>:nth-child(5){animation-delay:.24s}#list>:nth-child(n+6){animation-delay:.24s}
+.card{transition:transform .25s var(--ease-out),border-color .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+@media (hover:hover){.card:hover{border-color:rgba(82,227,210,.38);transform:translateY(-2px);box-shadow:var(--sh-1)}}
 .eyebrow::before{content:"";display:inline-block;width:22px;height:1px;background:currentColor;margin-right:10px;vertical-align:middle;opacity:.7}
 .pct{box-shadow:0 0 0 4px rgba(217,168,92,.12),0 0 22px rgba(217,168,92,.18)}
 :focus-visible{outline:2px solid var(--tealtxt);outline-offset:3px;border-radius:6px}
-@media (prefers-reduced-motion:reduce){.view>*,#list>.card,#list>article{animation:none!important}.card:hover{transform:none}}
-@media (max-width:560px){.kv{grid-template-columns:1fr}main{padding:14px 14px 110px}.brand{font-size:0}.rolepill{padding:5px 9px;font-size:10px}.topbar{padding:12px 14px}}
+@media (max-width:560px){.kv{grid-template-columns:1fr}main{padding:16px 16px 110px}.brand{font-size:0}.rolepill{padding:5px 9px;font-size:10px}.topbar{padding:12px 16px}.top-ic{width:34px;height:34px}}
 @media (max-width:420px){.btn{padding:12px 16px;font-size:14px}.actions{gap:8px}.contact-row{gap:8px}.bottomnav a{min-width:0;flex:1;padding:6px 2px;font-size:10px}.donut-wrap{flex-wrap:wrap;justify-content:center}.stat{padding:12px;gap:10px}.stat .ic{width:36px;height:36px}.stat b{font-size:22px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+@media (max-width:380px){.bottomnav a{font-size:10px;padding:6px 1px}}
+
+/* ===== Pulido de mensajes y comentarios (solo visual; misma paleta) ===== */
+.cmt-list{display:flex;flex-direction:column}
+.cmt-list>.muted{text-align:center;padding:22px 0 6px;margin:0}
+.cmt{padding:16px 0;gap:12px;align-items:flex-start}
+.cmt .avatar{width:34px;height:34px;font-size:12px;box-shadow:0 0 0 3px var(--bg)}
+.cmt .cmt-body{flex:0 1 auto;min-width:0;max-width:min(86%,560px)}
+.cmt:not(.own) .cmt-body{border-radius:18px 18px 18px 6px;padding:12px 14px}
+.cmt.own .cmt-body{background:linear-gradient(160deg,rgba(82,227,210,.17),rgba(82,227,210,.07));border-color:rgba(82,227,210,.4);border-radius:18px 18px 6px 18px;box-shadow:0 12px 26px -20px rgba(82,227,210,.55)}
+.cmt.own .cmt-head{text-align:right}
+.cmt.own .cmt-actions{justify-content:flex-end}
+.cmt .cmt-head{line-height:1.4;margin:0}
+.cmt .cmt-head b{font-weight:700}
+.cmt .cmt-text{font-size:15px;line-height:1.5;color:var(--ink);margin:4px 0 8px}
+.cmt .cmt-actions{gap:10px;margin-top:0}
+.cmt .cmt-actions .icon-btn{opacity:.92;transition:opacity .2s var(--ease-out),border-color .2s var(--ease-out),transform .16s var(--ease-out)}
+.cmt .cmt-actions .icon-btn:active{transform:scale(.94)}
+.cmt .cmt-actions .icon-btn:hover{opacity:1;border-color:var(--tealtxt)}
+.cmt-replies{border-left:none;padding-left:0;margin-top:8px}
+.cmt-replies:not(:empty){padding-left:14px;position:relative}
+.cmt-replies:not(:empty)::before{content:"";position:absolute;left:0;top:6px;bottom:8px;width:2px;border-radius:2px;background:linear-gradient(var(--line),rgba(82,227,210,.18))}
+.cmt-replies .cmt{padding:12px 0;gap:10px}
+.cmt-replies .cmt .avatar{width:28px;height:28px;font-size:11px}
+.cmt-replies .cmt-body{max-width:min(90%,520px)}
+.cmt-replies .cmt:first-child{padding-top:4px}
+.cmt-list+.actions{justify-content:center;margin-top:10px}
+/* Compositor: píldora única con el botón dentro */
+.cmt-form{display:flex;align-items:flex-end;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:6px 6px 6px 18px;margin:0 0 14px;transition:border-color .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+.cmt-form:focus-within{border-color:rgba(82,227,210,.5);box-shadow:0 0 0 4px rgba(82,227,210,.1)}
+.cmt-form textarea{flex:1;width:100%;min-width:0;background:transparent;border:none;box-shadow:none;padding:10px 0;margin:0;resize:none;min-height:48px;max-height:180px;line-height:1.45;box-sizing:border-box}
+.cmt-form textarea:focus{outline:none;border:none;box-shadow:none}
+.cmt-form .actions{margin:0 0 0 auto;gap:8px;flex:none;align-items:center}
+.cmt-form .actions .icon-btn.send{width:40px;height:40px;border-radius:50%;background:var(--teal);color:var(--on-teal);border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.cmt-form .actions .icon-btn.send svg{width:20px;height:20px}
+.cmt-form .actions .icon-btn.send:disabled{opacity:.5}
+/* Pastilla "Respondiendo a @Nombre ×" (no es un campo, solo avisa y cancela) */
+.reply-chip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--field);color:var(--muted);font-size:13px}
+.reply-chip b{color:var(--tealtxt)}
+.reply-chip .icon-btn{width:28px;height:28px;border-radius:50%;border:none;background:transparent;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.reply-chip .icon-btn svg{width:15px;height:15px}
+/* Foto de perfil grande en la cabecera del perfil público */
+.profile-head{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.profile-head img,.profile-head .avatar{width:72px;height:72px;border-radius:50%;flex:none;object-fit:cover}
+.profile-head .avatar{background:var(--fill);color:var(--on-teal);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:24px}
+/* Avatar en las tarjetas de trabajador */
+.wavatar{width:48px;height:48px;border-radius:50%;flex:none;object-fit:cover;background:var(--fill);color:var(--on-teal);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.thumb.hero{height:230px}
+/* Mensajes: lista de hilos */
+.thread-row{padding:16px 18px;border-radius:20px;transition:border-color .3s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.thread-row:hover{border-color:rgba(82,227,210,.45)}
+.thread-row:focus-visible{outline:2px solid var(--tealtxt);outline-offset:3px}
+.thread-main{min-width:0;flex:1}
+.thread-prev{font-size:14px;line-height:1.4}
+.thread-side .muted{font-size:12px}
+.thread-chev{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.thread-row:hover .thread-chev{transform:translateX(3px)}
+/* Conversación */
+.chat-title{padding:14px 16px;box-shadow:0 16px 34px -28px rgba(0,0,0,.7)}
+.chat-title .avatar{width:44px;height:44px;flex:none}
+.chat-title .thread-mid{min-width:0}
+.chat-conv>.cmt-list{padding-bottom:110px}
+.chat-conv>.cmt-form{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px) + 12px);z-index:5;box-shadow:0 14px 30px -12px rgba(0,0,0,.65);margin:0;border-top:1px solid var(--line)}
+
+/* ===== Mensajes: lista y cabecera de conversación (estructura nueva, misma paleta) ===== */
+.avatar{display:flex;align-items:center;justify-content:center;flex:none;width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--fill);color:var(--on-teal);font-weight:800;font-size:15px;letter-spacing:.02em}
+img.avatar{display:block}
+.thread-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 16px 16px 16px;border-radius:22px;cursor:pointer}
+.thread-av{flex:none;padding:3px;border-radius:50%;background:linear-gradient(140deg,rgba(82,227,210,.55),rgba(217,168,92,.45))}
+.thread-av .avatar{box-shadow:0 0 0 3px var(--card)}
+.thread-mid{min-width:0}
+.thread-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0}
+.thread-top h3{margin:0;font-size:18px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.thread-date{font-size:12px;color:var(--muted);flex:none;white-space:nowrap}
+.thread-tag{display:inline-block;margin:6px 0 0;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tealtxt);background:rgba(82,227,210,.1);border:1px solid rgba(82,227,210,.28);border-radius:var(--r-pill);padding:3px 10px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thread-prev{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thread-prev b{color:var(--ink);font-weight:700}
+.thread-count{flex:none;min-width:28px;height:28px;padding:0 9px;border-radius:999px;background:var(--fill);color:var(--on-teal);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px -8px rgba(82,227,210,.7)}
+.thread-row .thread-chev{display:none}
+.thread-row:hover{border-color:rgba(82,227,210,.45)}
+.chat-title{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;margin-bottom:16px;background:linear-gradient(160deg,rgba(82,227,210,.1),var(--card) 60%);border:1px solid var(--line)}
+.chat-title h3{font-size:20px;line-height:1.2;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-title .thread-av .avatar{width:52px;height:52px;font-size:16px}
+.chat-count{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.chat-head{margin:0 0 14px}
+.chat-head .pillbtn{padding:8px 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.card:hover{transform:none}.aurora i{animation:none}}
 </style>
 </head>
 <body>
 <div class="aurora"><i></i><i></i><i></i></div>
 
 <div class="loader" id="loader" aria-hidden="true">
-  <img src="assets/logo-hands.png" alt="">
+  <div class="lmark"><img src="assets/logo-hands.png" alt=""></div>
   <div class="lname" aria-label="CubaPincha"><span style="--d:.05s">C</span><span style="--d:.10s">u</span><span style="--d:.15s">b</span><span style="--d:.20s">a</span><span style="--d:.25s">P</span><span style="--d:.30s">i</span><span style="--d:.35s">n</span><span style="--d:.40s">c</span><span style="--d:.45s">h</span><span style="--d:.50s">a</span></div>
   <div class="lbar"><i></i></div>
 </div>
 
 <div class="app">
   <header class="topbar">
-    <a class="brand" href="#/"><img src="assets/logo-hands.png" alt="Logo de CubaPincha">CubaPincha</a>
+    <div class="top-left"><a class="brand" href="#/"><img src="assets/logo-hands.png" alt="Logo de CubaPincha">CubaPincha</a><span id="rolepill-slot"></span></div>
     <div class="topacts" id="topacts"></div>
   </header>
 
@@ -346,6 +468,8 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 const fmtMoney = n => Number(n).toLocaleString('es-ES');
 const MODE = {presencial:'Presencial', hibrido:'Híbrido', remoto:'Remoto', por_zonas:'Por zonas'};
 const CONTRACT = {indefinido:'Indefinido', temporal:'Temporal', por_proyecto:'Por proyecto', practicas:'Prácticas', medio_tiempo:'Medio tiempo', tiempo_completo:'Tiempo completo'};
+const MOBILITY = {mi_municipio:'Mi municipio', mi_provincia:'Mi provincia', cualquier_lugar:'Cualquier lugar', remoto:'Remoto'};
+const ORGTYPE = {privada:'Privada', mipyme:'Mipyme', cooperativa:'Cooperativa', tcp:'TCP', proyecto:'Proyecto', institucional:'Institucional'};
 const PERIOD = {mensual:'al mes', quincenal:'quincenal', semanal:'por semana', diario:'por día', por_hora:'por hora', por_proyecto:'por proyecto', comision:'comisión', a_convenir:'a convenir'};
 const APP_STATUS = {sent:'Enviado', reviewing:'En revisión', interview:'Entrevista', hired:'Contratado', rejected:'Cerrado', withdrawn:'Retirado'};
 const JOB_STATUS = {draft:'Borrador', published:'Publicada', paused:'Pausada', closed:'Cerrada', expired:'Vencida', archived:'Archivada'};
@@ -536,6 +660,8 @@ const ICO = {
   thumbUp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>',
   thumbDown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H6.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3z"/><path d="M17 2h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"/></svg>',
   reply: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>',
+  send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
   trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
 };
 function sheetContact(o){
@@ -610,7 +736,7 @@ function openDownloadSheet(){
       <label for="dl-email">Gmail o correo</label>
       <input id="dl-email" type="email" required autocomplete="email" placeholder="tu@correo.com">
       <label for="dl-tel">Número de teléfono</label>
-      <input id="dl-tel" type="tel" required autocomplete="tel" placeholder="Ej. 535551234">
+      <input id="dl-tel" type="tel" required autocomplete="tel" placeholder="Ej. 55555555">
       <p class="dl-err" id="dl-err" hidden></p>
       <button class="btn p block" type="submit" id="dl-submit">Descargar la app</button>
     </form>
@@ -659,6 +785,21 @@ function cmtAvatar(c){
     ? `<img class="avatar" src="${esc(c.authorPhotoThumbUrl)}" alt="">`
     : `<span class="avatar">${esc(ini)}</span>`;
 }
+/* Avatar de trabajador en tarjetas: foto si la hay, iniciales si no. */
+function workerAvatarHtml(w, cls){
+  const name = (w.workerName || w.displayName || w.headline || '?').trim();
+  const ini = name.slice(0, 2).toUpperCase();
+  const url = w.photoThumbUrl || w.photoUrl || '';
+  return url ? `<img class="${cls}" src="${esc(url)}" alt="">` : `<span class="${cls}">${esc(ini)}</span>`;
+}
+/* Cabecera de perfil público: foto grande y protagonista; si no hay foto,
+   iniciales elegantes (nunca el logo de CubaPincha como cara). */
+function profileHeadHtml(photoUrl, photoThumbUrl, name, sub){
+  const ini = (name || '?').trim().slice(0, 2).toUpperCase();
+  const url = photoThumbUrl || photoUrl || '';
+  const av = url ? `<img class="avatar" src="${esc(url)}" alt="">` : `<span class="avatar">${esc(ini)}</span>`;
+  return `<div class="profile-head">${av}<div><h1 style="margin:0">${esc(name)}</h1><p class="co">${esc(sub || '')}</p></div></div>`;
+}
 function cmtItemHtml(c, canModerate, repliesHtml){
   const mine = me && me.userId && c.authorId === me.userId;
   const role = c.authorRole === 'company' ? 'Empresa' : (c.authorRole === 'worker' ? 'Trabajador' : '');
@@ -668,8 +809,8 @@ function cmtItemHtml(c, canModerate, repliesHtml){
       <p class="cmt-head"><b>${esc(c.authorName || 'Usuario')}</b>${role ? ' · ' + role : ''} · ${esc((c.createdAt || '').slice(0, 10))}</p>
       <p class="cmt-text">${esc(c.text || '')}</p>
       <div class="cmt-actions">
-        ${session ? `<button type="button" data-cmt-reply="${esc(c.commentId)}" data-cmt-author="${esc(c.authorId || '')}" data-cmt-name="${esc(c.authorName || '')}">${ICO.reply} Responder</button>` : ''}
-        ${(mine || canModerate) ? `<button type="button" class="danger" data-cmt-del="${esc(c.commentId)}">${ICO.trash} Borrar</button>` : ''}
+        ${session ? `<button type="button" class="icon-btn" data-cmt-reply="${esc(c.commentId)}" data-cmt-author="${esc(c.authorId || '')}" data-cmt-name="${esc(c.authorName || '')}" aria-label="Responder">${ICO.reply}</button>` : ''}
+        ${(mine || canModerate) ? `<button type="button" class="icon-btn danger" data-cmt-del="${esc(c.commentId)}" aria-label="Borrar">${ICO.trash}</button>` : ''}
       </div>
       <div class="cmt-replies">${repliesHtml || ''}</div>
     </div>
@@ -708,15 +849,18 @@ function renderCmtSection(el){
     const replies = (byParent[t.commentId] || []).slice().sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
     return cmtItemHtml(t, s.canModerate, replies.map(r => cmtItemHtml(r, s.canModerate, '')).join(''));
   }).join('');
+  const reply = s.replyTo || null;
   const formHtml = session
-    ? `<form class="cmt-form" data-entity-type="${esc(s.entityType)}" data-entity-id="${esc(s.entityId)}">
-        <textarea rows="2" maxlength="1000" required placeholder="Escribe un comentario…"></textarea>
-        <div class="actions"><button class="btn p sm" type="submit">Comentar</button></div>
+    ? `<form class="cmt-form" data-entity-type="${esc(s.entityType)}" data-entity-id="${esc(s.entityId)}"${reply ? ` data-parent="${esc(reply.parentId)}" data-mention="${esc(reply.authorId)}"` : ''}>
+        <textarea rows="2" maxlength="1000" required placeholder="${reply ? `Responder a ${esc(reply.name)}…` : 'Escribe un comentario…'}">${reply ? `@${esc(reply.name)} ` : ''}</textarea>
+        <div class="actions"><button class="icon-btn send" type="submit" aria-label="Enviar">${ICO.send}</button></div>
       </form>`
     : `<p class="muted">Entra a tu cuenta para comentar.</p><div class="actions"><a class="btn p sm" href="#/login">Entrar</a></div>`;
-  el.innerHTML = `<p class="eyebrow">Comentarios (${esc(s.total)})</p>` + formHtml
+  const chipHtml = reply ? `<div class="reply-chip"><span>Respondiendo a <b>@${esc(reply.name)}</b></span><button type="button" class="icon-btn" data-cmt-unreply="1" aria-label="Cancelar respuesta">${ICO.x}</button></div>` : '';
+  el.innerHTML = `<p class="eyebrow">Comentarios (${esc(s.total)})</p>`
     + `<div class="cmt-list">${listHtml || '<p class="muted">Aún no hay comentarios. Sé el primero.</p>'}</div>`
-    + (s.cursor ? `<div class="actions"><button class="btn g sm" data-cmt-more="1" type="button">Cargar más</button></div>` : '');
+    + (s.cursor ? `<div class="actions"><button class="btn g sm" data-cmt-more="1" type="button">Cargar más</button></div>` : '')
+    + chipHtml + formHtml;
 }
 document.addEventListener('click', async e => {
   const rb = e.target.closest('[data-react]');
@@ -740,17 +884,19 @@ document.addEventListener('click', async e => {
   const replyBtn = e.target.closest('[data-cmt-reply]');
   if (replyBtn) {
     const mount = replyBtn.closest('[data-cmt-mount]'); if (!mount || !mount._cmt) return;
-    mount.querySelectorAll('.cmt-reply-form').forEach(f => f.remove());
     const s = mount._cmt;
-    const name = replyBtn.getAttribute('data-cmt-name') || '';
-    const html = `<form class="cmt-reply-form" data-parent="${esc(replyBtn.getAttribute('data-cmt-reply'))}" data-mention="${esc(replyBtn.getAttribute('data-cmt-author') || '')}" data-entity-type="${esc(s.entityType)}" data-entity-id="${esc(s.entityId)}">
-      <textarea rows="2" maxlength="1000" required placeholder="Responder a ${esc(name)}…">@${esc(name)} </textarea>
-      <div class="actions"><button class="btn p sm" type="submit">Responder</button><button class="btn g sm" type="button" data-cmt-cancel="1">Cancelar</button></div></form>`;
-    replyBtn.closest('.cmt-actions').insertAdjacentHTML('afterend', html);
-    replyBtn.closest('.cmt').querySelector('.cmt-reply-form textarea').focus();
+    s.replyTo = {parentId: replyBtn.getAttribute('data-cmt-reply'), authorId: replyBtn.getAttribute('data-cmt-author') || '', name: replyBtn.getAttribute('data-cmt-name') || ''};
+    renderCmtSection(mount);
+    const ta = mount.querySelector('.cmt-form textarea');
+    if (ta) { ta.scrollIntoView({behavior:'smooth', block:'center'}); ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
     return;
   }
-  if (e.target.closest('[data-cmt-cancel]')) { const f = e.target.closest('.cmt-reply-form'); if (f) f.remove(); return; }
+  if (e.target.closest('[data-cmt-unreply]')) {
+    const mount = e.target.closest('[data-cmt-mount]'); if (!mount || !mount._cmt) return;
+    mount._cmt.replyTo = null; renderCmtSection(mount);
+    const ta = mount.querySelector('.cmt-form textarea'); if (ta) ta.focus();
+    return;
+  }
   const delBtn = e.target.closest('[data-cmt-del]');
   if (delBtn) {
     if (!confirm('¿Borrar este comentario?')) return;
@@ -761,18 +907,6 @@ document.addEventListener('click', async e => {
   }
   const moreBtn = e.target.closest('[data-cmt-more]');
   if (moreBtn) { const mount = moreBtn.closest('[data-cmt-mount]'); if (mount) loadCmtPage(mount, true); return; }
-  const thread = e.target.closest('.thread');
-  if (thread && !e.target.closest('.thread-body')) {
-    const body = thread.querySelector('.thread-body'); if (!body) return;
-    const open = thread.classList.toggle('open');
-    body.hidden = !open;
-    if (open && !body.dataset.loaded) {
-      body.dataset.loaded = '1';
-      const m = document.createElement('div'); body.appendChild(m);
-      await mountComments(m, body.getAttribute('data-entity-type'), body.getAttribute('data-entity-id'), body.getAttribute('data-can-mod') === '1');
-    }
-    return;
-  }
 });
 // Toda tarjeta de oferta o perfil es clickeable: tocarla abre su detalle.
 // Los botones y enlaces de dentro siguen funcionando (no se interceptan).
@@ -783,7 +917,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('submit', async e => {
   const f = e.target;
-  if (!f.matches('.cmt-form') && !f.matches('.cmt-reply-form')) return;
+  if (!f.matches('.cmt-form')) return;
   e.preventDefault();
   if (!session) { location.hash = '#/login'; return; }
   const ta = f.querySelector('textarea'); const text = (ta.value || '').trim();
@@ -794,9 +928,17 @@ document.addEventListener('submit', async e => {
   const btn = f.querySelector('button[type="submit"]'); btn.disabled = true;
   try {
     await api('addComment', body, {auth:true});
-    const mount = f.closest('[data-cmt-mount]'); if (mount) await loadCmtPage(mount, false);
+    const mount = f.closest('[data-cmt-mount]'); if (mount) { mount._cmt.replyTo = null; await loadCmtPage(mount, false); }
     toast('Comentario publicado.');
   } catch(err){ toast(err.message); btn.disabled = false; }
+});
+
+/* El compositor crece al escribir: el texto no queda atrapado en una línea */
+document.addEventListener('input', e => {
+  const ta = e.target;
+  if (!ta.matches || !ta.matches('.cmt-form textarea')) return;
+  ta.style.height = 'auto';
+  ta.style.height = Math.min(ta.scrollHeight, 180) + 'px';
 });
 
 /* ============ Mensajes: hilos de comentarios en lo propio ============ */
@@ -804,6 +946,11 @@ document.addEventListener('submit', async e => {
 // Inicio (trabajador) o el Panel (empresa). Trabajador: comentarios en su
 // perfil y en las ofertas en las que participó. Empresa: comentarios en
 // sus ofertas. Tocar un hilo lo abre con sus respuestas para responder.
+function fmtShort(iso){
+  if (!iso) return '';
+  const d = new Date(iso); if (isNaN(d)) return '';
+  return d.toLocaleDateString('es', {day:'numeric', month:'short'});
+}
 async function viewMessages(){
   const v = $('#view');
   v.innerHTML = `<p class="eyebrow">Mensajes</p><h1>Tus <em>mensajes.</em></h1>
@@ -822,20 +969,46 @@ async function viewMessages(){
       (a.items || []).forEach(x => { if (x.jobId && !seen.has(x.jobId)) { seen.add(x.jobId); entities.push({type:'job', id:x.jobId, label:x.jobTitle, sub:'Oferta en la que participaste', mod:false}); } });
     }
   } catch(e){ $('#list').innerHTML = errBox(e.message); return; }
-  const threads = [];
-  for (const ent of entities.slice(0, 20)) {
+  const results = await Promise.all(entities.slice(0, 20).map(async ent => {
     try {
       const c = await api('listComments', {entityType: ent.type, entityId: ent.id, limit: 1});
-      if ((c.total || 0) > 0 && (c.comments || []).length) threads.push({...ent, total: c.total, last: c.comments[0]});
+      if ((c.total || 0) > 0 && (c.comments || []).length) return {...ent, total: c.total, last: c.comments[0]};
     } catch(e){}
-  }
+    return null;
+  }));
+  const threads = results.filter(Boolean);
   threads.sort((a, b) => String(b.last.createdAt || '').localeCompare(String(a.last.createdAt || '')));
-  if (!threads.length) { $('#list').innerHTML = emptyBox('—', 'Aún no tienes mensajes. Cuando alguien comente en tus ofertas o en tu perfil, aparecerá aquí.'); return; }
-  $('#list').innerHTML = threads.map(t => `<article class="card thread">
-    <div class="row between"><div style="display:flex;gap:10px;align-items:center">${cmtAvatar(t.last)}<div><h3>${esc(t.label)}</h3><p class="co">${esc(t.sub)} · ${esc(t.total)} comentario${t.total === 1 ? '' : 's'}</p></div></div><span class="muted">${esc((t.last.createdAt || '').slice(0,10))}</span></div>
-    <p class="muted"><b>${esc(t.last.authorName || 'Usuario')}:</b> ${esc((t.last.text || '').slice(0, 120))}</p>
-    <div class="thread-body" hidden data-entity-type="${esc(t.type)}" data-entity-id="${esc(t.id)}" data-can-mod="${t.mod ? '1' : '0'}"></div>
-  </article>`).join('');
+  const renderList = () => {
+    if (!threads.length) { $('#list').innerHTML = emptyBox('—', 'Aún no tienes mensajes. Cuando alguien comente en tus ofertas o en tu perfil, aparecerá aquí.'); return; }
+    $('#list').innerHTML = threads.map((t, i) => `<article class="card thread-row" data-idx="${i}" role="button" tabindex="0">
+      <div class="thread-av">${cmtAvatar(t.last)}</div>
+      <div class="thread-mid">
+        <div class="thread-top"><h3>${esc(t.label)}</h3><span class="thread-date">${esc(fmtShort(t.last.createdAt))}</span></div>
+        <span class="thread-tag">${esc(t.sub)}</span>
+        <p class="thread-prev"><b>${esc(t.last.authorName || 'Usuario')}</b> ${esc((t.last.text || '').slice(0, 120))}</p>
+      </div>
+      <span class="thread-count" aria-label="${esc(t.total)} comentarios">${esc(t.total)}</span>
+    </article>`).join('');
+  };
+  const openThread = async (t) => {
+    v.innerHTML = `<div class="chat-wrap"><p class="eyebrow">Mensajes</p>
+    <div class="chat-head"><button class="pillbtn" id="chat-back" type="button">← Volver</button></div>
+    <div class="chat-title"><div class="thread-av">${cmtAvatar(t.last)}</div><div class="thread-mid"><h3>${esc(t.label)}</h3><span class="thread-tag">${esc(t.sub)}</span><p class="chat-count">${esc(t.total)} comentario${t.total === 1 ? '' : 's'}</p></div></div>
+    <div id="chat-conv" class="chat-conv">${skeleton(2)}</div></div>`;
+    $('#chat-back').addEventListener('click', () => { viewMessages(); });
+    await mountComments($('#chat-conv'), t.type, t.id, t.mod);
+  };
+  renderList();
+  $('#list').addEventListener('click', e => {
+    const row = e.target.closest('.thread-row'); if (!row) return;
+    openThread(threads[+row.dataset.idx]);
+  });
+  $('#list').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const row = e.target.closest('.thread-row'); if (!row) return;
+    e.preventDefault();
+    openThread(threads[+row.dataset.idx]);
+  });
 }
 
 /* Seguimiento de candidatura como línea de pasos */
@@ -891,17 +1064,18 @@ async function viewJobDetail(id){
   let job;
   try { job = session ? await api('job', {id}, {auth:true}) : await api('publicJob', {id}); }
   catch(e){ v.innerHTML = `<p class="muted"><a href="#/" style="color:var(--tealtxt)">← Volver</a></p>` + errBox(e.message || 'No se encontró esta oferta.'); return; }
+  if (session) api('logJobView', {jobId: id}, {auth:true}).catch(() => {});
   const brand = job.isSystem ? (job.brandLabel || 'CubaPincha') : job.companyName;
   const avatar = job.isSystem ? (job.brandPhotoUrl || 'assets/logo.png') : (job.companyPhotoThumbUrl || 'assets/logo.png');
   const appStatus = job.applicationStatus;
   v.innerHTML = `
     ${job.isSystem ? `<span class="badge-gold">${esc(brand)}</span>` : ''}
     <div class="brandrow"><img src="${esc(avatar)}" alt=""><div><h1 style="margin:0">${esc(job.title)}</h1><p class="co">${esc(brand)}${job.companyVerified ? ' · ✓ Verificada' : ''}</p></div></div>
+    ${job.photoUrl ? `<div class="thumb hero"><img src="${esc(job.photoUrl)}" alt="Foto de la oferta ${esc(job.title)}"></div>` : ''}
     <div class="chips">${chipsOf(job)}</div>
     ${job.matchScore != null ? `<p class="muted">Coincidencia contigo: <span class="match">${Math.round(job.matchScore)}%</span></p>` : ''}
     ${salaryText(job) ? `<p class="sal">${salaryText(job)}</p>` : ''}
     ${reactRowHtml('job', job.jobId, job)}
-    ${job.photoUrl ? `<div class="thumb mt"><img src="${esc(job.photoUrl)}" alt="Foto de la oferta ${esc(job.title)}"></div>` : ''}
     <div class="card"><h3>Descripción</h3><p class="muted" style="white-space:pre-line">${esc(job.description || 'Sin descripción.')}</p>
       ${job.responsibilities && job.responsibilities.length ? `<div class="divider"></div><h3>Responsabilidades</h3><ul class="clean">${job.responsibilities.map(r=>`<li>· ${esc(r)}</li>`).join('')}</ul>` : ''}
       ${job.requirements && job.requirements.length ? `<div class="divider"></div><h3>Requisitos</h3><ul class="clean">${job.requirements.map(r=>`<li>· ${esc(r)}</li>`).join('')}</ul>` : ''}
@@ -914,6 +1088,14 @@ async function viewJobDetail(id){
       <div><dt>Contrato</dt><dd>${esc(CONTRACT[job.contractType] || job.contractType || '—')}</dd></div>
       <div><dt>Horario de contacto</dt><dd>${esc(job.contactHours || '—')}</dd></div>
       <div><dt>Publicada</dt><dd>${esc((job.publishedAt || '').slice(0,10))}</dd></div>
+      <div><dt>Ciudad / Localidad</dt><dd>${esc(job.city || job.locality || '—')}</dd></div>
+      <div><dt>Experiencia mínima</dt><dd>${job.experienceMin != null ? esc(job.experienceMin) + ' años' : '—'}</dd></div>
+      <div><dt>Idiomas</dt><dd>${esc((job.languages || []).join(', ') || '—')}</dd></div>
+      <div><dt>Notas de pago</dt><dd>${esc(job.paymentNotes || '—')}</dd></div>
+      <div><dt>Beneficios incluidos</dt><dd>${esc([job.includesFood ? 'Comida' : '', job.includesTransport ? 'Transporte' : '', job.includesAccommodation ? 'Alojamiento' : '', job.includesTips ? 'Propinas' : ''].filter(Boolean).join(', ') || '—')}</dd></div>
+      <div><dt>Fecha de inicio</dt><dd>${esc((job.startDate || '').slice(0,10) || '—')}</dd></div>
+      <div><dt>Fecha límite</dt><dd>${esc((job.expiresAt || '').slice(0,10) || '—')}</dd></div>
+      <div><dt>Vistas</dt><dd>${esc(job.viewCount != null ? job.viewCount : 0)}</dd></div>
     </dl></div>
     <div id="detail-actions"></div>
     ${job.similarJobs && job.similarJobs.length ? `<p class="eyebrow mt">Ofertas similares</p>${job.similarJobs.map(j=>jobCard(j,false)).join('')}` : ''}
@@ -990,15 +1172,16 @@ async function viewCompanyProfile(id){
   try { const r = await api('getRatings', {userId: p.userId, limit: 5}); ratings = r.ratings || []; } catch(e){}
   const site = p.website ? (String(p.website).indexOf('://') === -1 ? 'https://' + p.website : p.website) : '';
   v.innerHTML = `
-    <div class="brandrow"><img src="${esc(p.photoThumbUrl || p.photoUrl || 'assets/logo.png')}" alt=""><div><h1 style="margin:0">${esc(p.displayName || p.legalName || 'Empresa')}</h1><p class="co">${esc(p.industry || '')}${p.verified ? ' · ✓ Verificada' : ''}</p></div></div>
+    ${profileHeadHtml(p.photoUrl, p.photoThumbUrl, p.displayName || p.legalName || 'Empresa', (p.industry || '') + (p.verified ? ' · ✓ Verificada' : ''))}
     ${p.ratingTotal ? `<p class="muted">Valoración: <b style="color:var(--mustard)">${starsLine(p.ratingAverage)}</b> ${esc(p.ratingAverage || '')} (${esc(p.ratingTotal)} valoraciones)</p>` : '<p class="muted">Aún sin valoraciones.</p>'}
     ${p.description ? `<div class="card"><p class="muted" style="white-space:pre-line">${esc(p.description)}</p></div>` : ''}
     <div class="card"><h3>Datos</h3><dl class="kv">
-      <div><dt>Ciudad</dt><dd>${esc(p.city || p.provinceName || '—')}</dd></div>
       <div><dt>Provincia</dt><dd>${esc(p.provinceName || '—')}</dd></div>
-      <div><dt>Municipio</dt><dd>${esc(p.municipalityName || '—')}</dd></div>
+      <div><dt>Localidad / reparto</dt><dd>${esc(p.locality || '—')}</dd></div>
       <div><dt>Sitio web</dt><dd>${site ? `<a href="${esc(site)}" target="_blank" rel="noopener">${esc(p.website)}</a>` : '—'}</dd></div>
       <div><dt>Horario de contacto</dt><dd>${esc(p.contactHours || '—')}</dd></div>
+      <div><dt>Tamaño</dt><dd>${esc(p.size || '—')}</dd></div>
+      <div><dt>Tipo de organización</dt><dd>${esc(ORGTYPE[p.orgType] || p.orgType || '—')}</dd></div>
     </dl></div>
     ${ratings.length ? `<p class="eyebrow mt">Valoraciones</p>${ratings.map(r=>`<article class="card"><p><b style="color:var(--mustard)">${starsLine(r.stars)}</b> · ${esc(r.authorName || '')}</p>${r.comment ? `<p class="muted">«${esc(r.comment)}»</p>` : ''}<p class="muted">${esc((r.createdAt || '').slice(0,10))}</p></article>`).join('')}` : ''}
     ${isWorker() ? `<div class="actions"><button class="btn p" id="btn-contact-c">Contactar a la empresa</button></div>` : ''}`;
@@ -1014,16 +1197,19 @@ async function viewWorkerProfile(id){
   let ratings = [];
   try { const r = await api('getRatings', {userId: p.userId, limit: 5}); ratings = r.ratings || []; } catch(e){}
   v.innerHTML = `
-    <div class="brandrow"><img src="${esc(p.photoThumbUrl || p.photoUrl || 'assets/logo.png')}" alt=""><div><h1 style="margin:0">${esc(p.workerName || p.displayName || 'Trabajador')}</h1><p class="co">${esc(p.headline || '')}</p></div></div>
+    ${profileHeadHtml(p.photoUrl, p.photoThumbUrl, p.workerName || p.displayName || 'Trabajador', p.headline || '')}
     ${p.ratingTotal ? `<p class="muted">Valoración: <b style="color:var(--mustard)">${starsLine(p.ratingAverage)}</b> ${esc(p.ratingAverage || '')} (${esc(p.ratingTotal)} valoraciones)</p>` : '<p class="muted">Aún sin valoraciones.</p>'}
     ${reactRowHtml('worker', p.workerId || id, p)}
     <div class="card"><h3>Datos</h3><dl class="kv">
-      <div><dt>Ciudad</dt><dd>${esc(p.city || p.provinceName || '—')}</dd></div>
       <div><dt>Provincia</dt><dd>${esc(p.provinceName || '—')}</dd></div>
-      <div><dt>Municipio</dt><dd>${esc(p.municipalityName || '—')}</dd></div>
+      <div><dt>Localidad / reparto</dt><dd>${esc(p.locality || '—')}</dd></div>
       <div><dt>Experiencia</dt><dd>${p.experienceYears != null ? esc(p.experienceYears) + ' años' : '—'}</dd></div>
       <div><dt>Habilidades</dt><dd>${esc((p.skills || []).join(', ') || '—')}</dd></div>
       <div><dt>Disponibilidad</dt><dd>${esc(p.availability || '—')}</dd></div>
+      <div><dt>Modalidad preferida</dt><dd>${esc((p.workModes || []).map(m => MODE[m] || m).join(', ') || '—')}</dd></div>
+      <div><dt>Salario que busca</dt><dd>${salaryText({salaryMin: p.salaryMin, salaryMax: p.salaryMax, salaryPeriod: p.preferredSalaryPeriod}) || '—'}</dd></div>
+      <div><dt>Alcance / movilidad</dt><dd>${esc(MOBILITY[p.mobilityScope] || p.mobilityScope || '—')}</dd></div>
+      <div><dt>Horario de contacto</dt><dd>${esc(p.contactHours || '—')}</dd></div>
     </dl></div>
     ${ratings.length ? `<p class="eyebrow mt">Valoraciones</p>${ratings.map(r=>`<article class="card"><p><b style="color:var(--mustard)">${starsLine(r.stars)}</b> · ${esc(r.authorName || '')}</p>${r.comment ? `<p class="muted">«${esc(r.comment)}»</p>` : ''}<p class="muted">${esc((r.createdAt || '').slice(0,10))}</p></article>`).join('')}` : ''}
     ${isCompany() ? `<div class="actions"><button class="btn p" id="btn-invite-w">Invitar a trabajar</button></div>` : ''}
@@ -1041,6 +1227,7 @@ async function viewWorkerProfile(id){
 const ROLE_TICK = '<svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>';
 function getAuthRole(){ try { return sessionStorage.getItem('auth_role') || ''; } catch(e){ return ''; } }
 function setAuthRole(r){ try { if (r) sessionStorage.setItem('auth_role', r); else sessionStorage.removeItem('auth_role'); } catch(e){} }
+/* El camino queda recordado en este teléfono: la primera vez se elige, después ya no se pregunta */
 function roleCardsHtml(selected){
   const w = selected === 'worker', c = selected === 'company';
   return `<div class="role-cards">
@@ -1056,12 +1243,20 @@ function bindRoleCards(container, onPick){
     if (onPick) onPick(b.dataset.role);
   }));
 }
+/* Sin camino elegido no se entra ni se crea cuenta: así nadie cae en el rol equivocado */
+function requireAuthRole(errId){
+  if (getAuthRole()) return true;
+  const box = errId ? $(errId) : null;
+  if (box) box.innerHTML = errBox('Primero elige si buscas trabajo o buscas trabajadores, arriba.');
+  const cards = document.querySelector('.role-cards');
+  if (cards) { cards.classList.remove('need-choice'); void cards.offsetWidth; cards.classList.add('need-choice'); cards.scrollIntoView({behavior:'smooth', block:'center'}); }
+  return false;
+}
 function viewLogin(){
   let oauthNote = '';
   try { if (sessionStorage.getItem('oauth_started')) oauthNote = `<p class="muted mt" style="text-align:center;font-size:13px">Elegiste tu cuenta en Google y volviste aquí sin entrar: el regreso fue a la app instalada. Prueba sin la app instalada, o espera la actualización de la app que lo corrige.</p>`; } catch(e){}
   $('#view').innerHTML = `<p class="eyebrow">Entrar</p><h1>Bienvenido de <em>vuelta.</em></h1>
-    <p class="lead">Elige cómo quieres entrar.</p>
-    ${roleCardsHtml(getAuthRole())}
+    <p class="lead">Entra con tu correo o con Google.</p>
     <div id="login-err"></div>
     <form id="login-form">
       <label for="le">Correo</label><input id="le" type="email" required autocomplete="email" placeholder="tu@correo.com">
@@ -1077,10 +1272,6 @@ function viewLogin(){
   let oerr = '';
   try { oerr = sessionStorage.getItem('oauth_error') || ''; sessionStorage.removeItem('oauth_error'); } catch(e){}
   if (oerr) $('#login-err').innerHTML = errBox(oerr);
-  let rerr = '';
-  try { rerr = sessionStorage.getItem('auth_role_error') || ''; sessionStorage.removeItem('auth_role_error'); } catch(e){}
-  if (rerr) $('#login-err').innerHTML = errBox(rerr);
-  bindRoleCards($('#view'));
   $('#btn-google').addEventListener('click', googleLogin);
   $('#btn-dl-login').addEventListener('click', openDownloadSheet);
   $('#btn-forgot').addEventListener('click', recoverPassword);
@@ -1109,9 +1300,8 @@ async function recoverPassword(){
 }
 function viewRegister(){
   $('#view').innerHTML = `<p class="eyebrow">Crear cuenta</p><h1>Empieza <em>hoy.</em></h1>
-    <p class="lead">Primero elige tu camino. Luego creas tu cuenta y tu perfil, paso a paso.</p>
+    <p class="lead">Crea tu cuenta con correo o con Google. Después eliges tu camino y tu perfil.</p>
     <div class="steps-ind"><span class="si on"></span><span class="si"></span><span class="sl">Paso 1 de 2 · Tu cuenta</span></div>
-    ${roleCardsHtml(getAuthRole())}
     <div id="reg-err"></div>
     <form id="reg-form">
       <label for="re">Correo</label><input id="re" type="email" required autocomplete="email" placeholder="tu@correo.com">
@@ -1120,11 +1310,9 @@ function viewRegister(){
     </form>
     <button class="btn g block mt" id="btn-google2" type="button">Crear cuenta con Google</button>
     <p class="muted mt" style="text-align:center">¿Ya tienes cuenta? <a href="#/login" style="color:var(--tealtxt);font-weight:700">Entrar</a></p>`;
-  bindRoleCards($('#view'));
   $('#btn-google2').addEventListener('click', googleLogin);
   $('#reg-form').addEventListener('submit', async e => {
     e.preventDefault();
-    if (!getAuthRole()) { $('#reg-err').innerHTML = errBox('Primero elige si eres trabajador o empresa, arriba.'); return; }
     const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
     try { await signupEmail($('#re').value.trim(), $('#rp').value); toast('Cuenta creada'); routeAfterAuth(); }
     catch(err){ $('#reg-err').innerHTML = errBox(err.message); btn.disabled = false; }
@@ -1133,32 +1321,24 @@ function viewRegister(){
 async function routeAfterAuth(){
   try { await loadMe(); } catch(e){ location.hash = '#/login'; render(); return; }
   if (!me || !me.profile) { location.hash = '#/completar-perfil'; render(); return; }
-  const want = getAuthRole();
-  if (want && me.role !== want) {
-    const wantLabel = want === 'company' ? 'empresa' : 'trabajador';
-    const haveLabel = me.role === 'company' ? 'empresa' : 'trabajador';
-    try { sessionStorage.setItem('auth_role_error', `Esta cuenta es de ${haveLabel}. Para entrar como ${wantLabel}, usa su correo y contraseña, o crea una cuenta de ${wantLabel}.`); } catch(e){}
-    try { if (session) await gotrue('/auth/v1/logout', {}, session.access_token); } catch(e){}
-    saveSession(null); me = null;
-    location.hash = '#/login'; render(); return;
-  }
   setAuthRole('');
   location.hash = me.role === 'company' ? '#/panel' : '#/inicio';
   render();
 }
 function viewCompleteProfile(){
   const email = (session && session.email) || (me && me.emailMasked) || '';
-  const role0 = getAuthRole() || 'worker';
+  const role0 = getAuthRole();
   $('#view').innerHTML = `<p class="eyebrow">Completa tu perfil</p><h1>Tu perfil, <em>paso a paso.</em></h1>
     <p class="lead">Tu correo es <b>${esc(email)}</b>.</p>
     <div class="steps-ind"><span class="si on"></span><span class="si on"></span><span class="sl">Paso 2 de 2 · Tu perfil</span></div>
     ${roleCardsHtml(role0)}
+    <p class="role-hint">Cada cuenta es de trabajador o de empresa. Elige bien: después no se puede cambiar.</p>
     <div id="cp-err"></div>
     <form id="cp-form">
       <div id="cp-worker">
         <div class="form-sec"><h3>Tus datos</h3><p>Así te verán las empresas.</p>
           <label for="cp-name">Tu nombre (se muestra en la app)</label>
-          <input id="cp-name" maxlength="120" placeholder="Ej. Henry Tamayo">
+          <input id="cp-name" maxlength="120" placeholder="Ej. María Pérez">
           <label for="cp-headline">¿Qué haces? (titular)</label>
           <input id="cp-headline" maxlength="200" placeholder="Ej. Cocinero con 5 años de experiencia">
           <label for="cp-phone">Teléfono</label>
@@ -1183,11 +1363,11 @@ function viewCompleteProfile(){
       <div id="cp-company" style="display:none">
         <div class="form-sec"><h3>Tu empresa</h3><p>Así te verán los trabajadores.</p>
           <label for="cp-legal">Nombre legal de la empresa</label>
-          <input id="cp-legal" maxlength="200" placeholder="Ej. OnlyOne S.R.L.">
+          <input id="cp-legal" maxlength="200" placeholder="Ej. Mi Empresa S.R.L.">
           <label for="cp-display">Nombre público</label>
-          <input id="cp-display" maxlength="200" placeholder="Ej. OnlyOne">
+          <input id="cp-display" maxlength="200" placeholder="Ej. Mi Empresa">
           <label for="cp-industry">Sector</label>
-          <input id="cp-industry" maxlength="120" placeholder="Ej. Inmobiliaria">
+          <input id="cp-industry" maxlength="120" placeholder="Ej. Comercio">
           <label for="cp-size">Tamaño</label>
           <select id="cp-size"><option value="">Selecciona…</option><option>1-10 personas</option><option>11-50 personas</option><option>51-200 personas</option><option>Más de 200 personas</option></select>
           <label for="cp-org">Tipo de organización</label>
@@ -1195,18 +1375,18 @@ function viewCompleteProfile(){
         </div>
         <div class="form-sec"><h3>Contacto</h3><p>Por aquí te contactan los trabajadores.</p>
           <label for="cp-cphone">Teléfono de la empresa</label>
-          <input id="cp-cphone" type="tel" placeholder="Ej. 58964904">
+          <input id="cp-cphone" type="tel" placeholder="Ej. 55555555">
           <label for="cp-web">Sitio web</label>
-          <input id="cp-web" maxlength="300" placeholder="Ej. onlyone.cu">
+          <input id="cp-web" maxlength="300" placeholder="Ej. miempresa.cu">
           <label for="cp-hours">Horario de contacto</label>
           <input id="cp-hours" maxlength="120" placeholder="Ej. Lun-Vie 9am-5pm">
           <label for="cp-desc">Descripción</label>
-          <textarea id="cp-desc" rows="3" maxlength="2000" placeholder="Ej. Inmobiliaria en Santos Suárez, especializada en ventas y alquileres."></textarea>
+          <textarea id="cp-desc" rows="3" maxlength="2000" placeholder="Ej. Empresa en La Habana, especializada en ventas y servicios."></textarea>
         </div>
       </div>
       <div class="form-sec"><h3>¿Dónde estás?</h3><p>Para que las ofertas te lleguen cerca.</p>
-        <label for="cp-city">Ciudad</label><input id="cp-city" maxlength="120" placeholder="Ej. La Habana">
         <label for="cp-prov">Provincia</label><select id="cp-prov"><option value="">Selecciona…</option>${Object.keys(PROV).map(k=>`<option value="${k}">${esc(PROV[k])}</option>`).join('')}</select>
+        <label for="cp-locality">Localidad / reparto</label><input id="cp-locality" maxlength="120" placeholder="Ej. Vedado">
       </div>
       <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--ink);margin-top:18px"><input type="checkbox" id="cp-terms" style="width:auto;margin-top:3px"> Acepto los términos y condiciones de CubaPincha.</label>
       <button class="btn p block mt" type="submit">Guardar mi perfil</button>
@@ -1219,11 +1399,12 @@ function viewCompleteProfile(){
   bindRoleCards($('#view'), showRole);
   $('#cp-form').addEventListener('submit', async e => {
     e.preventDefault();
+    if (!requireAuthRole('#cp-err')) return;
     if (!$('#cp-terms').checked) { $('#cp-err').innerHTML = errBox('Debes aceptar los términos y condiciones.'); return; }
-    const role = getAuthRole() || 'worker';
+    const role = getAuthRole();
     const body = {role, email: (session && session.email) || undefined, termsAccepted: true,
       phone: role === 'worker' ? $('#cp-phone').value.trim() : $('#cp-cphone').value.trim(),
-      city: $('#cp-city').value.trim(), provinceCode: $('#cp-prov').value || undefined};
+      provinceCode: $('#cp-prov').value || undefined, locality: $('#cp-locality').value.trim() || undefined};
     if (role === 'worker') {
       body.displayName = $('#cp-name').value.trim(); body.headline = $('#cp-headline').value.trim();
       const exp = parseInt($('#cp-exp').value, 10); if (!isNaN(exp)) body.experienceYears = Math.max(0, Math.min(60, exp));
@@ -1246,6 +1427,198 @@ function viewCompleteProfile(){
   });
 }
 
+/* ============ Editar mi perfil (ronda 16) ============ */
+function viewEditProfile(){
+  const v = $('#view');
+  if (!me || !me.profile) { location.hash = '#/completar-perfil'; return; }
+  const p = me.profile, isW = me.role === 'worker';
+  const photo = p.photoThumbUrl || p.photoUrl || '';
+  const initials = (me.displayName || 'C').trim().slice(0, 2).toUpperCase();
+  const opt = (list, cur) => list.map(([val, lab]) => `<option value="${val}"${val === cur ? ' selected' : ''}>${lab}</option>`).join('');
+  const hasMode = m => (p.workModes || []).includes(m);
+  const availOpts = ['Inmediata', 'En 1 semana', 'En 1 mes', 'A convenir'];
+  if (p.availability && !availOpts.includes(p.availability)) availOpts.unshift(p.availability);
+  const sizeOpts = ['1-10 personas', '11-50 personas', '51-200 personas', 'Más de 200 personas'];
+  if (p.size && !sizeOpts.includes(p.size)) sizeOpts.unshift(p.size);
+  v.innerHTML = `<p class="eyebrow">Mi perfil</p><h1>Editar mi <em>perfil.</em></h1>
+    <p class="lead">Cambia lo que quieras; se guarda con tu cuenta.</p>
+    <div id="ep-err"></div>
+    <form id="ep-form">
+      <div class="form-sec"><h3>Tu foto</h3><p>Así te verán los demás. Se sube al elegirla.</p>
+        <div class="photo-row">
+          <div id="ep-avatar-wrap">${photo ? `<img class="avatar-lg" src="${esc(photo)}" alt="">` : `<span class="avatar-lg">${esc(initials)}</span>`}</div>
+          <div>
+            <label class="btn g sm" for="ep-photo">Cambiar foto</label>
+            <input id="ep-photo" type="file" accept="image/*" style="display:none">
+            <p class="muted" style="margin:8px 0 0;font-size:13px">JPG o PNG. La foto se comprime sola antes de subir.</p>
+            <p class="field-err" id="ep-photo-err"></p>
+            <p class="muted" id="ep-photo-state" style="font-size:13px"></p>
+          </div>
+        </div>
+      </div>
+      ${isW ? `
+      <div id="ep-worker">
+        <div class="form-sec"><h3>Tus datos</h3><p>Así te verán las empresas.</p>
+          <label for="ep-name">Tu nombre (se muestra en la app)</label>
+          <input id="ep-name" maxlength="120" value="${esc(me.displayName || '')}" placeholder="Ej. María Pérez">
+          <p class="field-err" id="ep-name-err"></p>
+          <label for="ep-headline">¿Qué haces? (titular)</label>
+          <input id="ep-headline" maxlength="200" value="${esc(p.headline || '')}" placeholder="Ej. Cocinero con 5 años de experiencia">
+          <label for="ep-phone">Teléfono</label>
+          <input id="ep-phone" type="tel" value="${esc(p.phone || me.phone || '')}" placeholder="Ej. 55555555">
+          <label for="ep-genero">Sexo</label>
+          <select id="ep-genero"><option value="">Selecciona…</option>${opt([['hombre', 'Hombre'], ['mujer', 'Mujer']], p.genero || '')}</select>
+          <label for="ep-nac">Fecha de nacimiento</label>
+          <input id="ep-nac" type="date" value="${esc((p.fechaNacimiento || '').slice(0, 10))}">
+        </div>
+        <div class="form-sec"><h3>Tu experiencia</h3><p>Cuéntales a las empresas qué sabes hacer.</p>
+          <label for="ep-exp">Años de experiencia</label>
+          <input id="ep-exp" type="number" min="0" max="60" inputmode="numeric" value="${p.experienceYears != null ? esc(p.experienceYears) : ''}" placeholder="Ej. 5">
+          <label for="ep-skills">Habilidades (separadas por comas)</label>
+          <input id="ep-skills" maxlength="400" value="${esc((p.skills || []).join(', '))}" placeholder="Ej. Cocina criolla, Repostería, Atención al cliente">
+          <label for="ep-avail">Disponibilidad</label>
+          <select id="ep-avail"><option value="">Selecciona…</option>${availOpts.map(a => `<option${a === p.availability ? ' selected' : ''}>${esc(a)}</option>`).join('')}</select>
+          <label>Modalidad preferida (máx. 3)</label>
+          <div class="checkrow">
+            <label><input type="checkbox" value="presencial"${hasMode('presencial') ? ' checked' : ''}> Presencial</label>
+            <label><input type="checkbox" value="hibrido"${hasMode('hibrido') ? ' checked' : ''}> Híbrido</label>
+            <label><input type="checkbox" value="remoto"${hasMode('remoto') ? ' checked' : ''}> Remoto</label>
+            <label><input type="checkbox" value="por_zonas"${hasMode('por_zonas') ? ' checked' : ''}> Por zonas</label>
+          </div>
+        </div>
+        <div class="form-sec"><h3>Salario y contacto</h3><p>Lo que esperas ganar y cómo te contactan.</p>
+          <label for="ep-salmin">Salario mínimo deseado</label>
+          <input id="ep-salmin" type="number" min="0" inputmode="numeric" value="${p.salaryMin != null ? esc(p.salaryMin) : ''}" placeholder="Ej. 15000">
+          <label for="ep-salmax">Salario máximo deseado</label>
+          <input id="ep-salmax" type="number" min="0" inputmode="numeric" value="${p.salaryMax != null ? esc(p.salaryMax) : ''}" placeholder="Ej. 30000">
+          <label for="ep-salper">Período del salario</label>
+          <select id="ep-salper"><option value="">Selecciona…</option>${opt([['mensual', 'Mensual'], ['quincenal', 'Quincenal'], ['semanal', 'Semanal'], ['diario', 'Diario'], ['por_hora', 'Por hora'], ['por_proyecto', 'Por proyecto'], ['comision', 'Comisión'], ['a_convenir', 'A convenir']], p.preferredSalaryPeriod || '')}</select>
+          <label for="ep-hours">Horario de contacto</label>
+          <input id="ep-hours" maxlength="120" value="${esc(p.contactHours || '')}" placeholder="Ej. Lun-Vie 9am-5pm">
+          <label for="ep-contactpref">Prefiero que me contacten por</label>
+          <select id="ep-contactpref"><option value="">Selecciona…</option>${opt([['whatsapp', 'WhatsApp'], ['llamada', 'Llamada'], ['correo', 'Correo']], p.contactPreference || '')}</select>
+          <div class="checklist">
+            <label><input type="checkbox" id="ep-reloc"${p.canRelocate ? ' checked' : ''}> Puedo mudarme por trabajo</label>
+            <label><input type="checkbox" id="ep-remote"${p.remoteAvailable ? ' checked' : ''}> Disponible para trabajo remoto</label>
+          </div>
+        </div>
+      </div>` : `
+      <div id="ep-company">
+        <div class="form-sec"><h3>Tu empresa</h3><p>Así te verán los trabajadores.</p>
+          <label for="ep-legal">Nombre legal de la empresa</label>
+          <input id="ep-legal" maxlength="200" value="${esc(p.legalName || '')}" placeholder="Ej. Mi Empresa S.R.L.">
+          <label for="ep-display">Nombre público</label>
+          <input id="ep-display" maxlength="200" value="${esc(p.displayName || '')}" placeholder="Ej. Mi Empresa">
+          <p class="field-err" id="ep-name-err"></p>
+          <label for="ep-industry">Sector</label>
+          <input id="ep-industry" maxlength="120" value="${esc(p.industry || '')}" placeholder="Ej. Comercio">
+          <label for="ep-size">Tamaño</label>
+          <select id="ep-size"><option value="">Selecciona…</option>${sizeOpts.map(s => `<option${s === p.size ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select>
+          <label for="ep-org">Tipo de organización</label>
+          <select id="ep-org"><option value="">Selecciona…</option>${opt([['privada', 'Privada'], ['mipyme', 'MIPYME'], ['cooperativa', 'Cooperativa'], ['tcp', 'Trabajador por cuenta propia'], ['proyecto', 'Proyecto'], ['institucional', 'Institucional']], p.orgType || '')}</select>
+        </div>
+        <div class="form-sec"><h3>Contacto</h3><p>Por aquí te contactan los trabajadores.</p>
+          <label for="ep-cphone">Teléfono de la empresa</label>
+          <input id="ep-cphone" type="tel" value="${esc(p.phone || me.phone || '')}" placeholder="Ej. 55555555">
+          <label for="ep-web">Sitio web</label>
+          <input id="ep-web" maxlength="300" value="${esc(p.website || '')}" placeholder="Ej. miempresa.cu">
+          <label for="ep-hours">Horario de contacto</label>
+          <input id="ep-hours" maxlength="120" value="${esc(p.contactHours || '')}" placeholder="Ej. Lun-Vie 9am-5pm">
+          <label for="ep-desc">Descripción</label>
+          <textarea id="ep-desc" rows="3" maxlength="2000" placeholder="Ej. Empresa en La Habana, especializada en ventas y servicios.">${esc(p.description || '')}</textarea>
+        </div>
+      </div>`}
+      <div class="form-sec"><h3>¿Dónde estás?</h3><p>Para que las ofertas te lleguen cerca.</p>
+        <label for="ep-prov">Provincia</label><select id="ep-prov"><option value="">Selecciona…</option>${Object.keys(PROV).map(k => `<option value="${k}"${k === p.provinceCode ? ' selected' : ''}>${esc(PROV[k])}</option>`).join('')}</select>
+        <label for="ep-locality">Localidad / reparto</label><input id="ep-locality" maxlength="120" value="${esc(p.locality || '')}" placeholder="Ej. Vedado">
+        ${isW ? `<label for="ep-mob">¿Hasta dónde buscas trabajo?</label>
+        <select id="ep-mob"><option value="">Selecciona…</option>${opt([['mi_municipio', 'Solo mi municipio'], ['mi_provincia', 'Mi provincia'], ['cualquier_lugar', 'Cualquier lugar'], ['remoto', 'Remoto']], p.mobilityScope || '')}</select>` : ''}
+      </div>
+      <button class="btn p block mt" type="submit">Guardar cambios</button>
+      <p class="mt" style="text-align:center"><a href="#/perfil" style="color:var(--tealtxt);font-weight:700">Volver a mi perfil</a></p>
+    </form>`;
+  /* Foto: se sube al elegirla, sin esperar al Guardar */
+  $('#ep-photo').addEventListener('change', async e => {
+    const file = e.target.files && e.target.files[0]; if (!file) return;
+    $('#ep-photo-err').textContent = '';
+    if (!file.type.startsWith('image/')) { $('#ep-photo-err').textContent = 'Elige una foto (JPG o PNG).'; return; }
+    $('#ep-photo-state').textContent = 'Subiendo foto…';
+    try {
+      const {imageBase64, thumbBase64} = await photoToJpegs(file);
+      await api('uploadPhoto', {kind: 'profile', imageBase64, thumbBase64}, {auth: true});
+      await loadMe();
+      const url = (me.profile && (me.profile.photoThumbUrl || me.profile.photoUrl)) || '';
+      if (url) $('#ep-avatar-wrap').innerHTML = `<img class="avatar-lg" src="${esc(url)}?t=${Date.now()}" alt="">`;
+      toast('Foto actualizada');
+    } catch(err){ $('#ep-photo-err').textContent = err.message || 'No se pudo subir la foto.'; }
+    $('#ep-photo-state').textContent = '';
+  });
+  /* Nombre: comprobar que está libre antes de guardar */
+  const checkName = async () => {
+    const el = isW ? $('#ep-name') : $('#ep-display');
+    const val = el.value.trim();
+    const errEl = $('#ep-name-err');
+    if (!val) { errEl.textContent = ''; return true; }
+    try {
+      const d = await api('checkDisplayName', {displayName: val}, {auth: true});
+      if (d && d.available === false) { errEl.textContent = 'Ese nombre ya está en uso. Elige otro.'; return false; }
+    } catch(e){ /* si la comprobación falla, el servidor decide al guardar */ }
+    errEl.textContent = '';
+    return true;
+  };
+  (isW ? $('#ep-name') : $('#ep-display')).addEventListener('blur', checkName);
+  $('#ep-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!(await checkName())) return;
+    const body = {};
+    if (isW) {
+      const nameVal = $('#ep-name').value.trim();
+      if (nameVal) body.displayName = nameVal;
+      body.headline = $('#ep-headline').value.trim();
+      body.phone = $('#ep-phone').value.trim();
+      body.city = '';
+      body.municipalityCode = '';
+      body.locality = $('#ep-locality').value.trim();
+      body.contactHours = $('#ep-hours').value.trim();
+      const gen = $('#ep-genero').value; if (gen) body.genero = gen;
+      const fn = $('#ep-nac').value; if (fn) body.fechaNacimiento = fn;
+      const exp = parseInt($('#ep-exp').value, 10); if (!isNaN(exp)) body.experienceYears = Math.max(0, Math.min(60, exp));
+      const skills = $('#ep-skills').value.split(',').map(s => s.trim()).filter(Boolean).slice(0, 50);
+      if (skills.length) body.skills = skills;
+      const av = $('#ep-avail').value; if (av) body.availability = av;
+      const modes = [...document.querySelectorAll('#ep-worker .checkrow input:checked')].map(i => i.value).slice(0, 3);
+      if (modes.length) body.workModes = modes;
+      const smin = parseFloat($('#ep-salmin').value); if (!isNaN(smin)) body.salaryMin = Math.max(0, smin);
+      const smax = parseFloat($('#ep-salmax').value); if (!isNaN(smax)) body.salaryMax = Math.max(0, smax);
+      const spp = $('#ep-salper').value; if (spp) body.preferredSalaryPeriod = spp;
+      const cpref = $('#ep-contactpref').value; if (cpref) body.contactPreference = cpref;
+      const prov = $('#ep-prov').value; if (prov) body.provinceCode = prov;
+      const mob = $('#ep-mob').value; if (mob) body.mobilityScope = mob;
+      body.canRelocate = $('#ep-reloc').checked;
+      body.remoteAvailable = $('#ep-remote').checked;
+    } else {
+      const legalVal = $('#ep-legal').value.trim();
+      if (legalVal) body.legalName = legalVal;
+      const dispVal = $('#ep-display').value.trim();
+      if (dispVal) body.displayName = dispVal; else if (legalVal) body.displayName = legalVal;
+      body.industry = $('#ep-industry').value.trim();
+      body.phone = $('#ep-cphone').value.trim();
+      body.city = '';
+      body.municipalityCode = '';
+      body.locality = $('#ep-locality').value.trim();
+      body.contactHours = $('#ep-hours').value.trim();
+      body.description = $('#ep-desc').value.trim();
+      body.website = $('#ep-web').value.trim();
+      const size = $('#ep-size').value; if (size) body.size = size;
+      const org = $('#ep-org').value; if (org) body.orgType = org;
+      const prov = $('#ep-prov').value; if (prov) body.provinceCode = prov;
+    }
+    const btn = e.target.querySelector('button[type=submit]'); btn.disabled = true;
+    try { await api('updateProfile', body, {auth: true}); await loadMe(); toast('Perfil actualizado'); location.hash = '#/perfil'; }
+    catch(err){ $('#ep-err').innerHTML = errBox(err.message); btn.disabled = false; }
+  });
+}
+
 /* ============ Vistas del trabajador ============ */
 async function viewWorkerHome(){
   const v = $('#view');
@@ -1253,8 +1626,8 @@ async function viewWorkerHome(){
   const pct = me && me.profile ? (me.profile.profilePercent || 0) : 0;
   v.innerHTML = `<p class="eyebrow">Inicio</p><h1>Hola, <em>${esc(name)}.</em></h1>
     <p class="lead">Ofertas publicadas ahora mismo, con tu porcentaje de coincidencia.</p>
-    ${pct < 100 ? `<div class="card"><div class="row" style="align-items:center;gap:14px">${ringSvg(pct, 56)}<p class="muted">Tu perfil está al <b>${esc(pct)}%</b>. Complétalo en la app para recibir mejores coincidencias.</p></div></div>` : ''}
-    <p class="mb"><a class="pillbtn" href="#/guardados">Guardados</a> <a class="pillbtn" href="#/intereses">Mis intereses</a> <a class="pillbtn" href="#/mensajes">Mensajes</a></p>
+    ${pct < 100 ? `<div class="card"><div class="row" style="align-items:center;gap:14px">${ringSvg(pct, 56)}<p class="muted">Tu perfil está al <b>${esc(pct)}%</b>. Complétalo <a href="#/editar-perfil" style="color:var(--tealtxt);font-weight:700">aquí</a> para recibir mejores coincidencias.</p></div></div>` : ''}
+    <p class="mb"><a class="pillbtn" href="#/guardados">Guardados</a> <a class="pillbtn" href="#/intereses">Mis intereses</a></p>
     <form id="f-filters" class="card" style="padding:16px">
       <input id="f-q" type="search" placeholder="Buscar por título, empresa o palabra…">
       <div class="row mt">
@@ -1311,7 +1684,7 @@ async function viewSearch(){
         <div style="flex:1;min-width:120px"><label for="s-min">Salario mín. (CUP)</label><input id="s-min" type="number" min="0" placeholder="Ej. 8000"></div>
         <div style="flex:1;min-width:120px"><label for="s-max">Salario máx. (CUP)</label><input id="s-max" type="number" min="0" placeholder="Ej. 20000"></div>
       </div>
-      <div class="checkrow"><label><input type="checkbox" id="s-salary"> Solo con salario</label><label><input type="checkbox" id="s-ver"> Solo empresas verificadas</label></div>
+      <div class="checklist"><label><input type="checkbox" id="s-salary"> Solo con salario</label><label><input type="checkbox" id="s-ver"> Solo empresas verificadas</label></div>
       <div class="actions"><button class="btn p" type="submit">Buscar</button><button class="btn g" type="button" id="btn-save-filter">Guardar búsqueda</button></div>
     </form>
     <div id="list" class="mt">${skeleton(3)}</div>
@@ -1551,26 +1924,34 @@ function viewProfile(){
       ${isW ? `
       <div><dt>Titular</dt><dd>${esc(p.headline || '—')}</dd></div>
       <div><dt>Experiencia</dt><dd>${p.experienceYears != null ? esc(p.experienceYears) + ' años' : '—'}</dd></div>
-      <div><dt>Ciudad</dt><dd>${esc(p.city || p.provinceName || '—')}</dd></div>
+      <div><dt>Provincia</dt><dd>${esc(p.provinceName || '—')}</dd></div><div><dt>Localidad / reparto</dt><dd>${esc(p.locality || '—')}</dd></div>
       <div><dt>Teléfono</dt><dd>${esc(p.phone || me.phone || '—')}</dd></div>
       <div><dt>Habilidades</dt><dd>${esc((p.skills || []).join(', ') || '—')}</dd></div>
+      <div><dt>Modalidad preferida</dt><dd>${esc((p.workModes || []).map(m => MODE[m] || m).join(', ') || '—')}</dd></div>
+      <div><dt>Salario que busca</dt><dd>${salaryText({salaryMin: p.salaryMin, salaryMax: p.salaryMax, salaryPeriod: p.preferredSalaryPeriod}) || '—'}</dd></div>
+      <div><dt>Alcance / movilidad</dt><dd>${esc(MOBILITY[p.mobilityScope] || p.mobilityScope || '—')}</dd></div>
+      <div><dt>Horario de contacto</dt><dd>${esc(p.contactHours || '—')}</dd></div>
       <div><dt>Perfil completo</dt><dd>${esc(p.profilePercent || 0)}%</dd></div>` : `
       <div><dt>Nombre legal</dt><dd>${esc(p.legalName || '—')}</dd></div>
       <div><dt>Sector</dt><dd>${esc(p.industry || '—')}</dd></div>
-      <div><dt>Ciudad</dt><dd>${esc(p.city || p.provinceName || '—')}</dd></div>
+      <div><dt>Provincia</dt><dd>${esc(p.provinceName || '—')}</dd></div><div><dt>Localidad / reparto</dt><dd>${esc(p.locality || '—')}</dd></div>
       <div><dt>Teléfono</dt><dd>${esc(p.phone || me.phone || '—')}</dd></div>
       <div><dt>Sitio web</dt><dd>${esc(p.website || '—')}</dd></div>
+      <div><dt>Tamaño</dt><dd>${esc(p.size || '—')}</dd></div>
+      <div><dt>Tipo de organización</dt><dd>${esc(ORGTYPE[p.orgType] || p.orgType || '—')}</dd></div>
       <div><dt>Estado</dt><dd>${esc(p.status || me.status || '—')}</dd></div>`}
     </dl>
-    <p class="muted mt">Para editar tu foto y el resto de los datos, usa la app para Android.</p></div>
+    <p class="mt"><a class="btn p sm" href="#/editar-perfil">Editar perfil</a></p></div>
     <div class="card"><h3>Tu cuenta</h3>
       <p class="muted">Avisos sin leer: <b>${esc(me.unreadNotifications || 0)}</b></p>
       <div class="row mt">
       ${isW ? `<a class="btn g sm" href="#/guardados">Ofertas guardadas</a>` : ''}
       ${p.id ? `<a class="btn g sm" href="#/${isW ? 'trabajador' : 'empresa'}/${esc(p.id)}">Ver mi perfil público</a>` : ''}
       <button class="btn g sm" id="btn-dl">Descargar la app</button>
+      <button class="btn g sm" id="btn-install-profile" style="display:none">Instalar la app</button>
       <button class="btn danger sm" id="btn-logout">Cerrar sesión</button></div></div>`;
   $('#btn-logout').addEventListener('click', logout);
+  bindInstallBtn();
   const bdl = $('#btn-dl'); if (bdl) bdl.addEventListener('click', openDownloadSheet);
 }
 
@@ -1579,9 +1960,8 @@ async function viewCompanyPanel(){
   const v = $('#view');
   const name = (me && me.displayName) || 'Empresa';
   v.innerHTML = `<p class="eyebrow">Panel de empresa</p><h1>Panel de <em>empresa.</em></h1>
-    <p class="lead">Hola, ${esc(name)}. Tus cifras, tus candidaturas y tu actividad, en un vistazo.</p>
+    <p class="lead">Hola, ${esc(name)}. Tus cifras y los perfiles que mejor te encajan, en un vistazo.</p>
     <a class="btn p block mb" href="#/publicar">+ Publicar una oferta</a>
-    <p class="mb"><a class="pillbtn" href="#/recomendados">Trabajadores recomendados</a> <a class="pillbtn" href="#/ofertas">Todas mis ofertas</a> <a class="pillbtn" href="#/mensajes">Mensajes</a></p>
     <div id="dash"></div>
     <div id="list">${skeleton(3)}</div>`;
   const load = async () => {
@@ -1589,8 +1969,6 @@ async function viewCompanyPanel(){
       const d = await api('jobs', {limit: 50}, {auth:true});
       let apps = [];
       try { const a = await api('applications', {limit: 50}, {auth:true}); apps = a.items || []; } catch(e){}
-      let notes = [];
-      try { const n = await api('notifications', {limit: 5}, {auth:true}); notes = n.items || []; } catch(e){}
       const act = (d.items || []).filter(o => o.status === 'published').length;
       const rev = apps.filter(a => a.status === 'reviewing').length;
       const ent = apps.filter(a => a.status === 'interview').length;
@@ -1607,12 +1985,6 @@ async function viewCompanyPanel(){
         return seg;
       }).join('') : '';
       const legend = total ? Object.keys(stColor).filter(k => stCount[k]).map(k => `<div><i style="background:${stColor[k]}"></i>${esc(APP_STATUS[k] || k)} · <b>${stCount[k]}</b></div>`).join('') : '';
-      const topOffers = (d.items || []).slice().sort((a, b) => (b.applicationCount || 0) - (a.applicationCount || 0)).slice(0, 5);
-      const maxC = Math.max(1, ...(topOffers.map(o => o.applicationCount || 0)));
-      const bars = topOffers.filter(o => (o.applicationCount || 0) > 0).map(o => `<div class="bar-row"><span class="bl">${esc(o.title)}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round((o.applicationCount || 0) / maxC * 100)}%"></div></div><b>${esc(o.applicationCount || 0)}</b></div>`).join('');
-      const recent = apps.slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))).slice(0, 5);
-      const feed = recent.map(a => `<li><span class="fdot"></span><span><b>${esc(a.workerName || 'Trabajador')}</b> · ${esc(a.jobTitle || '')} — ${esc(APP_STATUS[a.status] || a.status)}</span><span class="fdate">${esc((a.createdAt || '').slice(0,10))}</span></li>`).join('')
-        + notes.slice(0, 3).map(n => `<li><span class="fdot" style="background:var(--mustard)"></span><span>${esc(n.title || '')}</span><span class="fdate">${esc((n.createdAt || '').slice(0,10))}</span></li>`).join('');
       $('#dash').innerHTML = `<div class="stats">
         <div class="stat"><span class="ic">${svgIc('case')}</span><div><b>${act}</b><span>Ofertas activas</span></div></div>
         <div class="stat"><span class="ic">${svgIc('people')}</span><div><b>${apps.length}</b><span>Candidaturas</span></div></div>
@@ -1620,32 +1992,23 @@ async function viewCompanyPanel(){
         <div class="stat"><span class="ic">${ICO.chat}</span><div><b>${ent}</b><span>Entrevistas</span></div></div>
       </div>
       <div class="charts">
-        <div class="card chart-card"><h3>Candidaturas por estado</h3>${total ? `<div class="donut-wrap"><svg class="donut" width="120" height="120" viewBox="0 0 120 120" transform="rotate(-90 60 60)"><circle cx="60" cy="60" r="44" fill="none" stroke="var(--line)" stroke-width="16"/>${donut}</svg><div class="donut-legend">${legend}<div>Total · <b>${total}</b></div></div></div>` : '<p class="muted mt">Aún no hay candidaturas. Cuando alguien se interese por tus ofertas, verás aquí el reparto por estado.</p>'}</div>
-        <div class="card chart-card"><h3>Candidaturas por oferta</h3>${bars || '<p class="muted mt">Aún no hay candidaturas en tus ofertas.</p>'}</div>
-      </div>
-      ${feed ? `<div class="card"><h3>Actividad reciente</h3><ul class="feed">${feed}</ul></div>` : ''}`;
-      if (!d.items || !d.items.length) { $('#list').innerHTML = emptyBox('—', 'Aún no tienes ofertas. Publica la primera.'); return; }
-      $('#list').innerHTML = d.items.map(o => `<article class="card" data-href="#/oferta/${esc(o.jobId)}">
-        <div class="row between"><h3>${esc(o.title)}</h3><span class="badge-teal">${esc(JOB_STATUS[o.status] || o.status)}</span></div>
-        <div class="chips">${chipsOf(o)}</div>
-        ${salaryText(o) ? `<p class="sal">${salaryText(o)}</p>` : ''}
-        <p class="muted">${esc(o.applicationCount || 0)} candidatura${(o.applicationCount || 0) === 1 ? '' : 's'} · ${esc((o.publishedAt || o.createdAt || '').slice(0,10))}</p>
-        <div class="row mt" data-job="${esc(o.jobId)}">
-          <a class="btn g sm" href="#/candidatos/${esc(o.jobId)}">Ver candidatos</a>
-          ${o.status === 'draft' || o.status === 'paused' ? `<button class="btn p sm" data-act="publish">Publicar</button>` : ''}
-          ${o.status === 'published' ? `<button class="btn g sm" data-act="pause">Pausar</button>` : ''}
-          ${o.status !== 'closed' ? `<button class="btn danger sm" data-act="close">Cerrar</button>` : ''}
-        </div></article>`).join('');
-      v.querySelectorAll('[data-job]').forEach(row => row.addEventListener('click', async e => {
-        const btn = e.target.closest('[data-act]'); if (!btn) return;
-        const jobId = row.dataset.job, act = btn.dataset.act;
-        btn.disabled = true;
-        try {
-          if (act === 'publish') { await api('publishJob', {jobId}, {auth:true}); toast('Oferta publicada. Se avisó a los trabajadores.'); }
-          else if (act === 'pause') { await api('changeJobStatus', {jobId, status:'paused'}, {auth:true}); toast('Oferta pausada.'); }
-          else if (act === 'close') { if (!confirm('¿Cerrar esta oferta? Ya no recibirá más intereses.')) { btn.disabled = false; return; } await api('changeJobStatus', {jobId, status:'closed'}, {auth:true}); toast('Oferta cerrada.'); }
-          load();
-        } catch(err){ toast(err.message); btn.disabled = false; }
+        <div class="card chart-card"><h3>Candidaturas por estado</h3>${total ? `<div class="donut-wrap"><svg class="donut" width="120" height="120" viewBox="0 0 120 120"><g transform="rotate(-90 60 60)"><circle cx="60" cy="60" r="44" fill="none" stroke="var(--line)" stroke-width="16"/>${donut}</g></svg><div class="donut-legend">${legend}<div>Total · <b>${total}</b></div></div></div>` : '<p class="muted mt">Aún no hay candidaturas. Cuando alguien se interese por tus ofertas, verás aquí el reparto por estado.</p>'}</div>
+      </div>`;
+      let recs = [];
+      try { const r = await api('matchWorkers', {limit: 3, minMatch: 0}, {auth:true}); recs = r.workers || []; } catch(e){}
+      if (!recs.length) { $('#list').innerHTML = emptyBox('—', 'No hay perfiles recomendados por ahora. Publica una oferta para que aparezcan coincidencias.'); return; }
+      $('#list').innerHTML = `<p class="eyebrow">Perfiles para ti</p>` + recs.map(w => `<article class="card" data-href="#/trabajador/${esc(w.workerId)}">
+      <div class="row between"><div style="display:flex;gap:12px;align-items:center;min-width:0;flex:1">${workerAvatarHtml(w, 'wavatar')}<div style="min-width:0"><h3>${esc(w.headline || 'Trabajador')}</h3><p class="co">${esc(w.city || w.provinceName || '')} · ${w.experienceYears != null ? esc(w.experienceYears) + ' años de experiencia' : 'Sin experiencia registrada'}</p></div></div>
+      ${ringSvg(w.matchPercent || 0)}</div>
+      <div class="chips">${(w.skills || []).slice(0,5).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>
+      ${(w.matchReasons || []).length ? `<p class="muted">${esc(w.matchReasons.join(' · '))}</p>` : ''}
+      <div class="row mt">${w.invited ? `<span class="badge-teal">✓ Ya invitado</span>` : `<button class="btn p sm" data-invite="${esc(w.workerId)}">Invitar</button>`}</div></article>`).join('') + `<p class="mt" style="text-align:center"><a class="btn g" href="#/recomendados">Ver todos los recomendados</a></p>`;
+      v.querySelectorAll('[data-invite]').forEach(b => b.addEventListener('click', async () => {
+        const msg = prompt('Mensaje para el trabajador (opcional):', 'Hola, nos interesa tu perfil. ¿Te gustaría trabajar con nosotros?');
+        if (msg === null) return;
+        b.disabled = true;
+        try { await api('inviteWorker', {workerId: b.dataset.invite, message: msg || undefined}, {auth:true}); toast('Invitación enviada.'); load(); }
+        catch(e){ toast(e.message); b.disabled = false; }
       }));
     } catch(e){ $('#list').innerHTML = errBox(e.message); }
   };
@@ -1721,11 +2084,11 @@ function viewPublish(jobId){
       <label for="pj-prov">Provincia *</label><select id="pj-prov" required><option value="">Selecciona…</option>${Object.keys(PROV).map(k=>`<option value="${k}">${esc(PROV[k])}</option>`).join('')}</select>
       <label for="pj-muni">Municipio</label><select id="pj-muni"><option value="">Selecciona…</option></select>
       <div class="row"><div style="flex:1;min-width:150px"><label for="pj-city">Ciudad / localidad</label><input id="pj-city" maxlength="120" placeholder="Ej. La Habana"></div>
-      <div style="flex:1;min-width:150px"><label for="pj-loc">Localidad / reparto</label><input id="pj-loc" maxlength="120" placeholder="Ej. Santos Suárez"></div></div>
+      <div style="flex:1;min-width:150px"><label for="pj-loc">Localidad / reparto</label><input id="pj-loc" maxlength="120" placeholder="Ej. Vedado"></div></div>
       <div class="row"><div style="flex:1;min-width:130px"><label for="pj-smin">Salario mínimo (CUP)</label><input id="pj-smin" type="number" min="0" placeholder="Ej. 8000"></div>
       <div style="flex:1;min-width:130px"><label for="pj-smax">Salario máximo (CUP)</label><input id="pj-smax" type="number" min="0" placeholder="Ej. 12000"></div>
       <div style="flex:1;min-width:130px"><label for="pj-sper">Periodo</label><select id="pj-sper"><option value="mensual">al mes</option><option value="quincenal">quincenal</option><option value="semanal">por semana</option><option value="diario">por día</option><option value="por_hora">por hora</option><option value="por_proyecto">por proyecto</option><option value="comision">comisión</option><option value="a_convenir">a convenir</option></select></div></div>
-      <div class="checkrow"><label><input type="checkbox" id="pj-food"> Comida incluida</label><label><input type="checkbox" id="pj-trans"> Transporte</label><label><input type="checkbox" id="pj-acc"> Alojamiento</label><label><input type="checkbox" id="pj-tips"> Propinas</label></div>
+      <div class="checklist"><label><input type="checkbox" id="pj-food"> Comida incluida</label><label><input type="checkbox" id="pj-trans"> Transporte</label><label><input type="checkbox" id="pj-acc"> Alojamiento</label><label><input type="checkbox" id="pj-tips"> Propinas</label></div>
       <label for="pj-paynotes">Notas de pago</label><input id="pj-paynotes" maxlength="200" placeholder="Ej. Se paga el día 5 de cada mes">
       <div class="row"><div style="flex:1;min-width:150px"><label for="pj-exp">Experiencia mínima (años)</label><input id="pj-exp" type="number" min="0" placeholder="Ej. 2"></div>
       <div style="flex:1;min-width:150px"><label for="pj-start">Fecha de inicio</label><input id="pj-start" type="date"></div>
@@ -1822,7 +2185,8 @@ function viewPublish(jobId){
 async function viewCandidates(jobId){
   const v = $('#view');
   v.innerHTML = `<p class="eyebrow">Candidatos</p><h1>Quienes se <em>interesaron.</em></h1>
-    <p class="lead">${jobId ? 'Candidaturas de esta oferta.' : 'Intereses recibidos en tus ofertas. Cambia el estado para avisar al trabajador.'}</p><div id="list">${skeleton(3)}</div>`;
+    <p class="lead">${jobId ? 'Candidaturas de esta oferta.' : 'Intereses recibidos en tus ofertas. Cambia el estado para avisar al trabajador.'}</p>
+    <p class="mb"><a class="pillbtn" href="#/buscar-trabajadores">Buscar trabajadores</a></p><div id="list">${skeleton(3)}</div>`;
   try {
     const d = await api('applications', {limit: 50}, {auth:true});
     let list = d.items || [];
@@ -1876,11 +2240,11 @@ async function viewRecommended(){
   v.innerHTML = `<p class="eyebrow">Recomendados</p><h1>Trabajadores <em>para ti.</em></h1>
     <p class="lead">Perfiles ordenados por coincidencia con tus ofertas publicadas. Invítalos con un mensaje.</p><div id="list">${skeleton(3)}</div>`;
   try {
-    const d = await api('matchWorkers', {limit: 20, minMatch: 30}, {auth:true});
+    const d = await api('matchWorkers', {limit: 100, minMatch: 50}, {auth:true});
     const list = d.workers || [];
-    if (!list.length) { $('#list').innerHTML = emptyBox('—', 'No hay trabajadores recomendados por ahora. Publica una oferta para que aparezcan coincidencias.'); return; }
+    if (!list.length) { $('#list').innerHTML = emptyBox('—', 'No hay trabajadores con 50% o más por ahora. En Buscar puedes bajar el mínimo para ver más.'); return; }
     $('#list').innerHTML = list.map(w => `<article class="card" data-href="#/trabajador/${esc(w.workerId)}">
-      <div class="row between"><div><h3>${esc(w.headline || 'Trabajador')}</h3><p class="co">${esc(w.city || w.provinceName || '')} · ${w.experienceYears != null ? esc(w.experienceYears) + ' años de experiencia' : 'Sin experiencia registrada'}</p></div>
+      <div class="row between"><div style="display:flex;gap:12px;align-items:center;min-width:0;flex:1">${workerAvatarHtml(w, 'wavatar')}<div style="min-width:0"><h3>${esc(w.headline || 'Trabajador')}</h3><p class="co">${esc(w.city || w.provinceName || '')} · ${w.experienceYears != null ? esc(w.experienceYears) + ' años de experiencia' : 'Sin experiencia registrada'}</p></div></div>
       ${ringSvg(w.matchPercent || 0)}</div>
       <div class="chips">${(w.skills || []).slice(0,5).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>
       ${(w.matchReasons || []).length ? `<p class="muted">${esc(w.matchReasons.join(' · '))}</p>` : ''}
@@ -1893,6 +2257,64 @@ async function viewRecommended(){
       catch(e){ toast(e.message); b.disabled = false; }
     }));
   } catch(e){ $('#list').innerHTML = errBox(e.message); }
+}
+
+
+/* ============ Buscar trabajadores (empresa, ronda 17) ============ */
+async function viewSearchWorkers(){
+  const v = $('#view');
+  if (!isCompany()) { location.hash = '#/inicio'; return; }
+  v.innerHTML = `<p class="eyebrow">Buscar trabajadores</p><h1>Encuentra <em>a tu persona.</em></h1>
+    <p class="lead">Busca por nombre o habilidad y filtra como en tus ofertas: provincia, modalidad, disponibilidad y coincidencia mínima.</p>
+    <form id="sw-form" class="card" style="padding:16px">
+      <input id="sw-q" type="search" placeholder="Buscar por nombre o habilidad…">
+      <div class="row mt">
+        <select id="sw-cat" style="flex:1;min-width:140px"><option value="">Todas las categorías</option>${CATEGORIES.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
+        <select id="sw-mode" style="flex:1;min-width:130px"><option value="">Cualquier modalidad</option><option value="presencial">Presencial</option><option value="hibrido">Híbrido</option><option value="remoto">Remoto</option><option value="por_zonas">Por zonas</option></select>
+        <select id="sw-avail" style="flex:1;min-width:130px"><option value="">Cualquier disponibilidad</option><option>Inmediata</option><option>En 1 semana</option><option>En 1 mes</option><option>A convenir</option></select>
+      </div>
+      <div class="row mt">
+        <select id="sw-prov" style="flex:1;min-width:130px"><option value="">Cualquier provincia</option>${Object.keys(PROV).map(k=>`<option value="${k}">${esc(PROV[k])}</option>`).join('')}</select>
+        <select id="sw-muni" style="flex:1;min-width:130px"><option value="">Cualquier municipio</option></select>
+        <select id="sw-min" style="flex:1;min-width:130px"><option value="100">100%</option><option value="90">90% o más</option><option value="80">80% o más</option><option value="70">70% o más</option><option value="60">60% o más</option><option value="50">50% o más</option><option value="40">40% o más</option><option value="30">30% o más</option><option value="20">20% o más</option><option value="10">10% o más</option><option value="0" selected>Cualquier coincidencia</option></select>
+      </div>
+      <div class="actions"><button class="btn p" type="submit">Buscar</button></div>
+    </form>
+    <div id="list" class="mt">${skeleton(3)}</div>`;
+  const provSel = $('#sw-prov'), muniSel = $('#sw-muni');
+  provSel.addEventListener('change', () => fillMunicipalities(provSel, muniSel, ''));
+  const load = async () => {
+    $('#list').innerHTML = skeleton(3);
+    try {
+      const body = {limit: 100, minMatch: parseInt($('#sw-min').value, 10) || 0};
+      const q = $('#sw-q').value.trim(); if (q) body.q = q;
+      const cat = $('#sw-cat').value; if (cat) body.category = cat;
+      const prov = provSel.value; if (prov) body.provinceCode = prov;
+      const muni = muniSel.value; if (muni) body.municipalityCode = muni;
+      const d = await api('matchWorkers', body, {auth:true});
+      let list = d.workers || [];
+      const mode = $('#sw-mode').value;
+      if (mode) list = list.filter(w => (w.workModes || []).includes(mode));
+      const av = $('#sw-avail').value;
+      if (av) list = list.filter(w => w.availability === av);
+      if (!list.length) { $('#list').innerHTML = emptyBox('—', 'No hay trabajadores con esos filtros. Prueba con otra búsqueda.'); return; }
+      $('#list').innerHTML = `<p class="muted mb">${list.length} trabajador${list.length === 1 ? '' : 'es'}</p>` + list.map(w => `<article class="card" data-href="#/trabajador/${esc(w.workerId)}">
+      <div class="row between"><div style="display:flex;gap:12px;align-items:center;min-width:0;flex:1">${workerAvatarHtml(w, 'wavatar')}<div style="min-width:0"><h3>${esc(w.headline || 'Trabajador')}</h3><p class="co">${esc(w.city || w.provinceName || '')} · ${w.experienceYears != null ? esc(w.experienceYears) + ' años de experiencia' : 'Sin experiencia registrada'}</p></div></div>
+      ${ringSvg(w.matchPercent || 0)}</div>
+      <div class="chips">${(w.skills || []).slice(0,5).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>
+      ${(w.matchReasons || []).length ? `<p class="muted">${esc(w.matchReasons.join(' · '))}</p>` : ''}
+      <div class="row mt">${w.invited ? `<span class="badge-teal">✓ Ya invitado</span>` : `<button class="btn p sm" data-invite="${esc(w.workerId)}">Invitar</button>`}</div></article>`).join('');
+      v.querySelectorAll('[data-invite]').forEach(b => b.addEventListener('click', async () => {
+        const msg = prompt('Mensaje para el trabajador (opcional):', 'Hola, nos interesa tu perfil. ¿Te gustaría trabajar con nosotros?');
+        if (msg === null) return;
+        b.disabled = true;
+        try { await api('inviteWorker', {workerId: b.dataset.invite, message: msg || undefined}, {auth:true}); toast('Invitación enviada.'); load(); }
+        catch(e){ toast(e.message); b.disabled = false; }
+      }));
+    } catch(e){ $('#list').innerHTML = errBox(e.message); }
+  };
+  $('#sw-form').addEventListener('submit', e => { e.preventDefault(); load(); });
+  load();
 }
 
 /* ============ Navegación y router ============ */
@@ -1909,23 +2331,29 @@ const ICONS = {
 };
 const svgIc = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ''}</svg>`;
 const NAV_WORKER = [['#/inicio','home','Inicio'],['#/buscar','search','Buscar'],['#/intereses','heart','Intereses'],['#/avisos','bell','Avisos'],['#/perfil','user','Perfil']];
-const NAV_COMPANY = [['#/panel','board','Panel'],['#/ofertas','case','Ofertas'],['#/publicar','plus','Publicar'],['#/candidatos','people','Candidatos'],['#/perfil','user','Perfil']];
+const NAV_COMPANY = [['#/panel','board','Panel'],['#/buscar-trabajadores','search','Buscar'],['#/ofertas','case','Ofertas'],['#/candidatos','people','Candidatos'],['#/perfil','user','Perfil']];
 function renderNav(){
   const top = $('#topacts');
   const nav = $('#bottomnav'), inner = $('#bottomnav-in');
   const hash = location.hash || '#/';
   if (isLogged()) {
-    top.innerHTML = `<span class="rolepill">${isCompany() ? 'Empresa' : 'Trabajador'}</span><button class="pillbtn" id="btn-install-top" style="display:none">Instalar</button><button class="pillbtn" id="btn-logout-top">Salir</button>`;
-    $('#btn-logout-top').addEventListener('click', logout);
-    const items = isCompany() ? NAV_COMPANY : NAV_WORKER;
+    const noProfile = !!(me && !me.profile);
     const unread = me && me.unreadNotifications > 0;
+    const topIcons = noProfile ? '' : `<a class="top-ic" href="#/mensajes" title="Mensajes" aria-label="Mensajes">${ICO.chat}</a>` + `<a class="top-ic" href="#/avisos" title="Avisos" aria-label="Avisos">${svgIc('bell')}${unread ? '<span class="tdot"></span>' : ''}</a>`;
+    const slot = $('#rolepill-slot'); if (slot) slot.innerHTML = noProfile ? '' : `<span class="rolepill">${isCompany() ? 'Empresa' : 'Trabajador'}</span>`;
+    top.innerHTML = topIcons;
+    if (noProfile) { nav.style.display = 'none'; }
+    else {
+    const items = isCompany() ? NAV_COMPANY : NAV_WORKER;
     inner.innerHTML = items.map(([h, ic, label]) => {
       const on = hash === h || hash.startsWith(h + '/') || (h === '#/inicio' && hash === '#/') || (h === '#/panel' && hash === '#/');
       const dot = (h === '#/avisos' && unread) ? ' dotred' : '';
       return `<a href="${h}" class="${on ? 'on' : ''}${dot}"><span class="ic">${svgIc(ic)}</span>${label}</a>`;
     }).join('');
     nav.style.display = '';
+    }
   } else {
+    const slot = $('#rolepill-slot'); if (slot) slot.innerHTML = '';
     top.innerHTML = `<button class="pillbtn" id="btn-install-top" style="display:none">Instalar</button><a class="pillbtn" href="#/login">Entrar</a>`;
     nav.style.display = 'none';
   }
@@ -1934,9 +2362,10 @@ function renderNav(){
 let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; bindInstallBtn(); });
 function bindInstallBtn(){
-  const b = $('#btn-install-top'); if (!b) return;
-  b.style.display = deferredPrompt ? '' : 'none';
-  b.onclick = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; bindInstallBtn(); };
+  ['#btn-install-top', '#btn-install-profile'].map(s => $(s)).filter(Boolean).forEach(b => {
+    b.style.display = deferredPrompt ? '' : 'none';
+    b.onclick = async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; bindInstallBtn(); };
+  });
 }
 const ROUTES = {
   '': viewGuestOffers, '/': viewGuestOffers,
@@ -1945,9 +2374,11 @@ const ROUTES = {
   'invitaciones': () => { location.hash = '#/intereses/inv'; },
   'guardados': viewSaved, 'avisos': viewNotifications, 'perfil': viewProfile,
   'panel': viewCompanyPanel, 'ofertas': viewMyJobs, 'publicar': viewPublish, 'editar': viewPublish,
-  'candidatos': viewCandidates, 'recomendados': viewRecommended, 'mensajes': viewMessages
+  'candidatos': viewCandidates, 'recomendados': viewRecommended, 'mensajes': viewMessages,
+  'buscar-trabajadores': viewSearchWorkers,
+  'editar-perfil': viewEditProfile
 };
-const NEEDS_AUTH = new Set(['inicio','buscar','intereses','invitaciones','guardados','avisos','perfil','panel','ofertas','publicar','editar','candidatos','recomendados','completar-perfil','mensajes']);
+const NEEDS_AUTH = new Set(['inicio','buscar','intereses','invitaciones','guardados','avisos','perfil','panel','ofertas','publicar','editar','candidatos','recomendados','completar-perfil','mensajes','editar-perfil','buscar-trabajadores']);
 async function render(){
   const raw = (location.hash || '#/').replace(/^#\/?/, '');
   const parts = raw.split('/');
@@ -1959,7 +2390,18 @@ async function render(){
   if (name === 'trabajador' && arg) { renderNav(); await viewWorkerProfile(arg); return; }
   if (name === 'editar' && arg) { if (!session) { location.hash = '#/login'; return; } renderNav(); await viewPublish(arg); return; }
   if (NEEDS_AUTH.has(name) && !session) { location.hash = '#/login'; return; }
+  /* Con sesión pero sin perfil (p. ej. primer Google): a completar el perfil, sin pasar por Inicio ni ver ningún rol */
+  if (session && me && !me.profile && name !== 'completar-perfil') { location.hash = '#/completar-perfil'; return; }
   if ((name === 'login' || name === 'registro') && session && me && me.profile) { routeAfterAuth(); return; }
+  /* La portada (#/) es por rol: la empresa va a su Panel y el trabajador a
+     su Inicio; las ofertas destacadas son solo para invitados. Lo mismo
+     para rutas desconocidas con sesión. */
+  if (name === '') {
+    if (session && me && me.profile) { location.hash = me.role === 'company' ? '#/panel' : '#/inicio'; return; }
+  }
+  if (!ROUTES[name]) {
+    if (session && me && me.profile) { location.hash = me.role === 'company' ? '#/panel' : '#/inicio'; return; }
+  }
   const fn = ROUTES[name] || viewGuestOffers;
   renderNav();
   try { await fn(arg); }

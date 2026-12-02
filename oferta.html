@@ -4,127 +4,200 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CubaPincha — Oferta de trabajo</title>
-<link rel="icon" type="image/png" href="logo.png">
+<meta name="description" content="Oferta de trabajo publicada en CubaPincha. Ábrela en la app o en la web.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CubaPincha">
+<meta property="og:title" content="CubaPincha — Oferta de trabajo">
+<meta property="og:description" content="Oferta de trabajo publicada en CubaPincha. Ábrela en la app o en la web.">
+<meta property="og:image" content="https://henrytmr.github.io/cubapincha/assets/logo-hands.png">
+<meta name="theme-color" content="#0a1311">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ogimwehtnhegfoamiwzm.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
+<link rel="icon" type="image/png" href="assets/logo-hands.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --tinta:#17263C; --noche:#1C2C3E; --indigo:#203F5A; --violeta:#2F5872;
-  --cobre:#C8754D; --cobre-oscuro:#A85F3C; --cobre-suave:#F7EBE3;
-  --menta:#63A38B; --sol:#D7A85E; --crema:#F7F5F0; --borde:#DDE3E5;
-  --secundario:#56636D; --verificado:#17624C; --verificado-suave:#E3F0EB;
-  --card:#ffffff;
+  --bg:#0a1311; --panel:#122622; --card:#10201d; --line:rgba(120,220,205,.2);
+  --teal:#52e3d2; --tealtxt:#52e3d2; --terra:#c8775a; --mustard:#d9a85c;
+  --ink:#eef5f2; --muted:#a6bbb6; --danger:#e5484d; --on-teal:#06201c;
+  --bar:rgba(10,19,17,.9);
+  --teal-08:rgba(82,227,210,.08); --teal-12:rgba(82,227,210,.12); --teal-35:rgba(82,227,210,.35);
+  --terra-soft:rgba(200,119,90,.14);
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px;
+  --s-8:32px; --s-10:40px; --s-14:56px; --s-20:80px; --s-30:120px;
+  --r-sm:12px; --r-md:16px; --r-lg:22px; --r-xl:26px; --r-pill:999px; --r-round:50%;
+  --sh-1:0 18px 40px -22px rgba(0,0,0,.6); --sh-2:0 40px 90px -20px rgba(0,0,0,.8);
+  --sh-3:0 12px 30px rgba(0,0,0,.5); --sh-glow:0 14px 40px -12px rgba(82,227,210,.6);
+  --ease-out:cubic-bezier(.23,1,.32,1); --ease-drawer:cubic-bezier(.32,.72,0,1);
+  --ease-morph:cubic-bezier(.77,0,.175,1);
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  background:var(--crema);color:var(--tinta);line-height:1.6}
-a{color:var(--cobre-oscuro)}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden;overflow-x:clip}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;
+  background:var(--bg);color:var(--ink);line-height:1.55}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--tealtxt);outline-offset:3px;border-radius:6px}
+a{color:var(--teal)}
+img{max-width:100%}
+/* Aurora de fondo, como en la web */
+.aurora{position:fixed;inset:-10%;z-index:-1;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.38;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:55vw;height:55vw;left:-10vw;top:-15vw;background:#1f7a70}
+.aurora i:nth-child(2){width:50vw;height:50vw;right:-12vw;top:30vh;background:#8a4a33;animation-duration:28s}
+.aurora i:nth-child(3){width:45vw;height:45vw;left:25vw;bottom:-18vw;background:#8c6a2e;animation-duration:19s}
+@keyframes drift{to{transform:translate(6vw,-5vh) scale(1.12)}}
 /* Cabecera */
-header.site{background:var(--tinta)}
-header.site .wrap{max-width:720px;margin:0 auto;padding:.75em 1em;
+header.site{background:var(--bar);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.site .wrap{max-width:720px;margin:0 auto;padding:12px 16px;
   display:flex;align-items:center;justify-content:space-between;gap:1em}
-.brand{display:inline-flex;align-items:center;gap:.55em;font-size:1.3em;font-weight:800;
-  text-decoration:none;letter-spacing:-.01em;color:#fff}
-.brand b{color:var(--sol);font-weight:800}
-/* Placa del apretón, como en la app: marfil con borde fino */
-.placa{display:inline-flex;align-items:center;justify-content:center;flex:none;
-  width:38px;height:38px;border-radius:10px;background:var(--crema);
-  border:1px solid var(--borde);padding:3px}
-.placa img{width:100%;height:100%;display:block}
-header.site nav a{color:#C9D4D9;text-decoration:none;font-size:.95em}
-header.site nav a:hover{color:var(--sol)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:400;
+  text-decoration:none;color:var(--ink)}
+.brand em{font-style:normal;color:var(--mustard)}
+.brand img{width:34px;height:34px;display:block}
+header.site nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:600}
+header.site nav a:hover{color:var(--teal)}
 /* Contenido */
-main{max-width:720px;margin:0 auto;padding:1em 1em 7em}
-.card{background:var(--card);border:1px solid var(--borde);border-radius:14px;
-  padding:1.25em 1.25em;box-shadow:0 1px 3px rgba(23,38,60,.08)}
-.hero h1{font-size:1.7em;line-height:1.25;margin:.35em 0 .3em;letter-spacing:-.01em}
-.chips{display:flex;flex-wrap:wrap;gap:.5em;align-items:center}
-.chip{display:inline-block;background:var(--cobre-suave);color:var(--cobre-oscuro);
-  border-radius:999px;padding:.2em .75em;font-size:.85em;font-weight:600}
-.fecha{color:var(--secundario);font-size:.9em}
-.company{font-size:1.08em;font-weight:700;margin:.1em 0}
-.badge{display:inline-block;background:var(--verificado-suave);color:var(--verificado);
-  border-radius:999px;padding:.1em .6em;font-size:.8em;font-weight:700;
-  margin-left:.45em;vertical-align:.1em}
-.lugar{color:var(--secundario);margin:.2em 0 0;display:flex;align-items:center;gap:.35em}
-.lugar svg{flex:none}
+main{max-width:720px;margin:0 auto;padding:16px 16px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:24px;box-shadow:var(--sh-1)}
+.hero h1{font-size:30px;line-height:1.15;margin:10px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:inline-block;background:rgba(200,119,90,.16);color:var(--terra);
+  border:1px solid rgba(200,119,90,.35);border-radius:var(--r-pill);padding:5px 12px;font-size:13px;font-weight:700}
+.fecha{color:var(--muted);font-size:13px}
+.company{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;margin:8px 0 0}
+.company img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none}
+.badge{display:inline-block;background:rgba(82,227,210,.14);color:var(--teal);
+  border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:.1em}
+.lugar{color:var(--muted);margin:8px 0 0;display:flex;align-items:center;gap:6px}
+.lugar svg{flex:none;width:15px;height:15px}
+.react{display:flex;gap:18px;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;font-weight:600}
+.react span{display:inline-flex;align-items:center;gap:6px}
+.react svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* Salario */
-.salario{background:#FBF3EC;border:1px solid #EBD3BE;border-radius:12px;
-  padding:1em 1.25em;margin-top:1.1em}
-.salario .etiqueta{font-size:.8em;font-weight:700;letter-spacing:.05em;
-  text-transform:uppercase;color:var(--cobre-oscuro);margin:0}
-.salario .cantidad{font-size:1.55em;font-weight:800;color:var(--tinta);
-  line-height:1.2;margin:.15em 0 0}
-.salario .cantidad span{font-size:.6em;font-weight:600;color:var(--cobre-oscuro)}
-.salario .notas{margin:.45em 0 0;color:var(--secundario);font-size:.95em}
+.salario{background:rgba(200,119,90,.12);border:1px solid rgba(200,119,90,.35);border-radius:var(--r-sm);
+  padding:16px 20px;margin-top:16px}
+.salario .etiqueta{font-size:12px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--terra);margin:0}
+.salario .cantidad{font-size:26px;font-weight:700;color:var(--ink);
+  line-height:1.2;margin:4px 0 0;font-family:Fraunces,Georgia,serif}
+.salario .cantidad span{font-size:15px;font-weight:600;color:var(--terra);font-family:Manrope,sans-serif;white-space:nowrap}
+.salario .notas{margin:8px 0 0;color:var(--muted);font-size:15px}
 /* Secciones */
-h2.sec{font-size:.85em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-  color:var(--secundario);margin:1.9em 0 .55em;padding-bottom:.35em;
-  border-bottom:1px solid var(--borde)}
-.desc p{margin:.4em 0}
-ul.lista{margin:.4em 0;padding-left:1.25em}
-ul.lista li{margin:.35em 0}
-ul.lista li::marker{color:var(--cobre)}
+h2.sec{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--muted);margin:30px 0 10px;padding-bottom:6px;
+  border-bottom:1px solid var(--line);font-family:Manrope,sans-serif}
+.desc p{margin:6px 0}
+ul.lista{margin:6px 0;padding-left:20px}
+ul.lista li{margin:6px 0}
+ul.lista li::marker{color:var(--terra)}
 /* Detalles */
-.detalles{display:grid;grid-template-columns:1fr 1fr;gap:.6em}
-.detalles div{background:var(--card);border:1px solid var(--borde);
-  border-radius:10px;padding:.65em .9em}
-.detalles dt{font-size:.78em;font-weight:700;letter-spacing:.04em;
-  text-transform:uppercase;color:var(--secundario)}
-.detalles dd{margin:.15em 0 0;font-weight:600}
-@media (max-width:420px){.detalles{grid-template-columns:1fr}}
+.detalles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.detalles div{background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:10px 14px}
+.detalles dt{font-size:12px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted)}
+.detalles dd{margin:3px 0 0;font-weight:600}
+@media (max-width:560px){.detalles{grid-template-columns:1fr}}
 /* Botones */
-.btn{display:inline-block;background:var(--cobre);color:#fff;text-decoration:none;
-  padding:.8em 1.3em;border-radius:9px;font-weight:700;text-align:center}
-.btn:hover{background:var(--cobre-oscuro)}
-.btn.sec{background:#fff;color:var(--tinta);border:1px solid var(--borde)}
-.btn.sec:hover{background:var(--crema)}
-.cta{margin-top:1.6em;text-align:center}
-.cta .nota{color:var(--secundario);font-size:.9em;margin:.7em 0 0}
+.btn{display:inline-block;background:var(--teal);color:var(--on-teal);text-decoration:none;
+  padding:12px 20px;border-radius:var(--r-pill);font-weight:700;font-size:15px;text-align:center;border:1px solid var(--teal);min-height:48px;
+  transition:transform .16s var(--ease-out),background-color .2s var(--ease-out),color .2s var(--ease-out),box-shadow .25s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn:hover{transform:translateY(-2px)}
+.btn.sec{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.btn.sec:hover{background:var(--teal-08);transform:translateY(-2px)}
+.cta{margin-top:26px;text-align:center}
+.cta .nota{color:var(--muted);font-size:14px;margin:12px 0 0}
+/* Caminos por rol */
+.roles{margin-top:34px}
+.roles h2{font-size:24px;line-height:1.2;margin:0 0 4px}
+.roles .lead{color:var(--muted);margin:0 0 16px}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.role-grid{grid-template-columns:1fr}}
+.role-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:20px;text-align:left;cursor:pointer;color:var(--ink);font-family:inherit;width:100%;
+  transition:border-color .25s var(--ease-out),transform .16s var(--ease-out)}
+.role-card:active{transform:scale(.98)}
+@media (hover:hover){.role-card:hover{border-color:rgba(82,227,210,.45)}}
+.role-card .ic{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(82,227,210,.12);border:1px solid var(--line);margin-bottom:10px}
+.role-card .ic svg{width:21px;height:21px;fill:none;stroke:var(--teal);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.role-card h3{font-size:19px;line-height:1.25;margin:0 0 4px}
+.role-card p{color:var(--muted);font-size:14px;margin:0 0 12px}
+.role-card b{color:var(--teal);font-size:14px}
+.roles .cuenta{text-align:center;color:var(--muted);font-size:14px;margin:16px 0 0}
+.roles .cuenta a{font-weight:700}
 /* Barra inferior */
-.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);
-  border-top:1px solid var(--borde);padding:.7em 1em;display:flex;gap:.7em;
-  justify-content:center;box-shadow:0 -2px 12px rgba(23,38,60,.08)}
+.cta-bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(16,32,29,.96);
+  border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;
+  justify-content:center;box-shadow:0 -2px 12px rgba(0,0,0,.4)}
 .cta-bar .btn{flex:1;max-width:360px}
 .cta-bar .btn.sec{flex:0 1 auto;white-space:nowrap}
 @media (min-width:768px){
-  .cta-bar{position:static;box-shadow:none;border:1px solid var(--borde);
-    border-radius:12px;margin:1.6em auto 0;max-width:720px}
-  main{padding-bottom:1.5em}
+  .cta-bar{position:static;box-shadow:none;border:1px solid var(--line);
+    border-radius:14px;margin:26px auto 0;max-width:720px}
+  main{padding-bottom:24px}
 }
 /* Estados: cargando / error */
-.estado{background:var(--card);border:1px solid var(--borde);border-radius:14px;
-  padding:2.2em 1.5em;text-align:center;box-shadow:0 1px 3px rgba(23,38,60,.08)}
-.estado p{margin:.4em 0}
-.estado .titulo{font-size:1.15em;font-weight:700}
-.estado .detalle{color:var(--secundario)}
-.estado .acciones{margin-top:1.2em;display:flex;gap:.7em;justify-content:center;flex-wrap:wrap}
-.spinner{width:34px;height:34px;margin:0 auto .8em;border-radius:50%;
-  border:3px solid var(--cobre-suave);border-top-color:var(--cobre);
+.estado{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:36px 24px;text-align:center}
+.estado p{margin:6px 0}
+.estado .titulo{font-size:18px;font-weight:700}
+.estado .detalle{color:var(--muted)}
+.estado .acciones{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.spinner{width:34px;height:34px;margin:0 auto 14px;border-radius:50%;
+  border:3px solid rgba(82,227,210,.2);border-top-color:var(--teal);
   animation:girar 1s linear infinite}
 @keyframes girar{to{transform:rotate(360deg)}}
 /* Pie */
-footer.site{max-width:720px;margin:0 auto;padding:0 1em 7em;text-align:center;
-  color:var(--secundario);font-size:.9em}
-@media (min-width:768px){footer.site{padding-bottom:2em}}
-footer.site a{color:var(--secundario)}
+footer.site{max-width:720px;margin:0 auto;padding:0 16px 120px;text-align:center;
+  color:var(--muted);font-size:14px}
+@media (min-width:768px){footer.site{padding-bottom:32px}}
+footer.site a{color:var(--muted)}
+@media (max-width:420px){.cta-bar{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.cta-bar .btn{padding:12px 16px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.aurora i{animation:none}.spinner{animation:none}}
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html"><span class="placa"><img src="logo.png" alt="CubaPincha"></span>Cuba<b>Pincha</b></a>
+    <a class="brand" href="index.html"><img src="assets/logo-hands.png" alt="Logo de CubaPincha">Cuba<em>Pincha</em></a>
     <nav><a href="index.html">Todas las ofertas</a></nav>
   </div>
 </header>
 <main>
   <div id="estado"></div>
   <div id="oferta" hidden></div>
+  <section class="roles" aria-label="Entrar a CubaPincha">
+    <h2>Entra a CubaPincha</h2>
+    <p class="lead">Elige tu camino: buscar trabajo o buscar trabajadores.</p>
+    <div class="role-grid">
+      <button class="role-card" type="button" data-role="worker">
+        <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+        <h3>Busco trabajo</h3>
+        <p>Crea tu perfil de trabajador, recibe ofertas con tu porcentaje de coincidencia y postúlate.</p>
+        <b>Crear mi cuenta →</b>
+      </button>
+      <button class="role-card" type="button" data-role="company">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/><path d="M3 12h18"/></svg></span>
+        <h3>Busco trabajadores</h3>
+        <p>Publica tus ofertas, recibe candidaturas con su porcentaje y contacta directo.</p>
+        <b>Crear mi cuenta →</b>
+      </button>
+    </div>
+    <p class="cuenta">¿Ya tienes cuenta? <a href="webapp/app.html#/login" data-login>Entra aquí</a></p>
+  </section>
 </main>
 <div class="cta-bar" id="barra" hidden>
   <a class="btn" id="btnAppBar" href="#">Abrir en la app</a>
-  <a class="btn sec" href="https://henrytmr.github.io/cubapincha/">Ver todas las ofertas</a>
+  <a class="btn sec" id="btnWebBar" href="#">Ver en la web</a>
 </div>
 <footer class="site"><a href="index.html">Ver todas las ofertas en CubaPincha</a> · Contacto:
-<a href="mailto:henryruztamayo@gmail.com">henryruztamayo@gmail.com</a></footer>
+<a href="mailto:cubapincha@gmail.com">cubapincha@gmail.com</a></footer>
 <script>
 (function () {
   var API = "https://ogimwehtnhegfoamiwzm.supabase.co/functions/v1/api";
@@ -132,8 +205,25 @@ footer.site a{color:var(--secundario)}
   var caja = document.getElementById("oferta");
   var barra = document.getElementById("barra");
   var btnAppBar = document.getElementById("btnAppBar");
+  var btnWebBar = document.getElementById("btnWebBar");
   var params = new URLSearchParams(window.location.search);
   var id = params.get("id") || "";
+
+  // Los dos caminos guardan el rol elegido para que la web lo recuerde
+  // al crear la cuenta (el mismo mecanismo que usa la app web).
+  document.querySelectorAll('.role-card').forEach(function (b) {
+    b.addEventListener('click', function () {
+      try { localStorage.setItem('cb_last_role', b.getAttribute('data-role')); } catch (e) {}
+      location.href = 'webapp/app.html#/registro';
+    });
+  });
+  var loginLink = document.querySelector('[data-login]');
+  if (loginLink) loginLink.addEventListener('click', function () {
+    try {
+      var r = localStorage.getItem('cb_last_role');
+      if (!r) localStorage.setItem('cb_last_role', 'worker');
+    } catch (e) {}
+  });
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -198,10 +288,10 @@ footer.site a{color:var(--secundario)}
     var o = res.data;
     document.title = o.title + " — CubaPincha";
     var lugar = [o.municipalityName, o.provinceName].filter(Boolean).join(", ");
-    var pin = "<svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" " +
-      "stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" " +
-      "stroke-linejoin=\"round\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/>" +
-      "<circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>";
+    var pin = "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>";
+    var thumbUp = "<svg viewBox=\"0 0 24 24\"><path d=\"M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z\"/><path d=\"M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3\"/></svg>";
+    var thumbDown = "<svg viewBox=\"0 0 24 24\"><path d=\"M10 15v4a3 3 0 0 0 3 3l4-9V2H6.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3z\"/><path d=\"M17 2h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3\"/></svg>";
+    var chatIc = "<svg viewBox=\"0 0 24 24\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z\"/></svg>";
     var salario = "";
     if (o.salaryMin != null || o.salaryMax != null) {
       var min = dinero(o.salaryMin), max = dinero(o.salaryMax);
@@ -234,8 +324,13 @@ footer.site a{color:var(--secundario)}
     if (detalles) {
       detalles = "<h2 class=\"sec\">Detalles de la oferta</h2><dl class=\"detalles\">" + detalles + "</dl>";
     }
-
+    var avatar = o.isSystem ? (o.brandPhotoUrl || "assets/logo-hands.png")
+      : (o.companyPhotoThumbUrl || "assets/logo-hands.png");
+    var reacciones = "<div class=\"react\"><span>" + thumbUp + (o.likeCount || 0) + "</span>" +
+      "<span>" + thumbDown + (o.dislikeCount || 0) + "</span>" +
+      "<span>" + chatIc + (o.commentCount || 0) + "</span></div>";
     var appUrl = "cubapincha://oferta/" + encodeURIComponent(o.jobId);
+    var webUrl = "webapp/app.html#/oferta/" + encodeURIComponent(o.jobId);
     caja.innerHTML =
       "<article class=\"card hero\">" +
       "<div class=\"chips\">" +
@@ -243,9 +338,10 @@ footer.site a{color:var(--secundario)}
       (o.publishedAt ? "<span class=\"fecha\">Publicada: " + esc(fecha(o.publishedAt)) + "</span>" : "") +
       "</div>" +
       "<h1>" + esc(o.title) + "</h1>" +
-      "<p class=\"company\">" + esc(o.companyName) +
+      "<p class=\"company\"><img src=\"" + esc(avatar) + "\" alt=\"\">" + esc(o.companyName) +
       (o.companyVerified ? "<span class=\"badge\">✓ Verificada</span>" : "") + "</p>" +
       (lugar ? "<p class=\"lugar\">" + pin + esc(lugar) + "</p>" : "") +
+      reacciones +
       "</article>" +
       salario +
       (o.description ? "<h2 class=\"sec\">Descripción</h2><div class=\"desc\"><p>" +
@@ -261,6 +357,7 @@ footer.site a{color:var(--secundario)}
     estado.hidden = true;
     caja.hidden = false;
     btnAppBar.href = appUrl;
+    btnWebBar.href = webUrl;
     barra.hidden = false;
   })
   .catch(function () {

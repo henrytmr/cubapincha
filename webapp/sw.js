@@ -1,7 +1,7 @@
 /* CubaPincha — service worker mínimo.
    Solo guarda en caché los archivos estáticos de la web app (mismo origen).
    La API (functions/v1) y Auth (auth/v1) SIEMPRE van por red: nunca se cachean. */
-const CACHE = 'cubapincha-webapp-v15';
+const CACHE = 'cubapincha-webapp-v35';
 const CORE = ['app.html', 'config.js', 'manifest.json', 'assets/logo.png', 'assets/icon-192.png', 'assets/icon-512.png'];
 
 self.addEventListener('install', event => {
