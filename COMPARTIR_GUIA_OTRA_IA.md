@@ -27,8 +27,8 @@ En la actividad que muestra el detalle de la oferta, añadir dentro de
     <action android:name="android.intent.action.VIEW" />
     <category android:name="android.intent.category.DEFAULT" />
     <category android:name="android.intent.category.BROWSABLE" />
-    <data android:scheme="https" android:host="cubapincha.com"
-        android:pathPrefix="/" />
+<data android:scheme="https" android:host="cubapincha.com" android:path="/oferta.html" />
+    <data android:scheme="https" android:host="cubapincha.com" android:path="/trabajador.html" />
 </intent-filter>
 <intent-filter>
     <action android:name="android.intent.action.VIEW" />
