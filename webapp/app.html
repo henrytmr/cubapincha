@@ -545,7 +545,7 @@ async function googleLogin(){
   // archivo local y el login se queda cargando. Solo funciona en la web
   // publicada (la URL ya está permitida en el servidor).
   if (location.protocol === 'file:') {
-    const msg = 'El inicio con Google no funciona en modo local. Abre la app web desde henrytmr.github.io/cubapincha/webapp/app.html para entrar con Google.';
+    const msg = 'El inicio con Google no funciona en modo local. Abre la app web desde cubapincha.com/webapp/app.html para entrar con Google.';
     try { sessionStorage.setItem('oauth_error', msg); } catch(e){}
     const box = $('#login-err'); if (box) box.innerHTML = errBox(msg);
     toast('El inicio con Google solo funciona en la web publicada');
@@ -1268,7 +1268,7 @@ function viewLogin(){
     <p class="mt" style="text-align:center"><button class="linkbtn" id="btn-forgot" type="button">Olvidé mi contraseña</button></p>
     <p class="muted mt" style="text-align:center">¿No tienes cuenta? <a href="#/registro" style="color:var(--tealtxt);font-weight:700">Crear cuenta</a></p>
     <p class="muted mt" style="text-align:center"><button class="linkbtn" id="btn-dl-login" type="button" style="color:var(--tealtxt)">O descarga la app para Android</button></p>
-    ${location.protocol === 'file:' ? '<p class="muted mt" style="text-align:center;font-size:13px">El inicio con Google no funciona en modo local: abre la app web desde henrytmr.github.io/cubapincha/webapp/app.html.</p>' : ''}`;
+    ${location.protocol === 'file:' ? '<p class="muted mt" style="text-align:center;font-size:13px">El inicio con Google no funciona en modo local: abre la app web desde cubapincha.com/webapp/app.html.</p>' : ''}`;
   let oerr = '';
   try { oerr = sessionStorage.getItem('oauth_error') || ''; sessionStorage.removeItem('oauth_error'); } catch(e){}
   if (oerr) $('#login-err').innerHTML = errBox(oerr);
