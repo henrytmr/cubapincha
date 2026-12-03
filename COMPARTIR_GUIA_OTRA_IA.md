@@ -9,7 +9,7 @@ Formato único que construye la app al pulsar Compartir en el detalle de
 una oferta:
 
 ```
-https://henrytmr.github.io/cubapincha/oferta.html?id=<jobId>
+https://cubapincha.com/oferta.html?id=<jobId>
 ```
 
 `<jobId>` es el UUID de la oferta (campo `jobId` de la respuesta de
@@ -27,8 +27,8 @@ En la actividad que muestra el detalle de la oferta, añadir dentro de
     <action android:name="android.intent.action.VIEW" />
     <category android:name="android.intent.category.DEFAULT" />
     <category android:name="android.intent.category.BROWSABLE" />
-    <data android:scheme="https" android:host="henrytmr.github.io"
-        android:pathPrefix="/cubapincha/oferta.html" />
+    <data android:scheme="https" android:host="cubapincha.com"
+        android:pathPrefix="/" />
 </intent-filter>
 <intent-filter>
     <action android:name="android.intent.action.VIEW" />
@@ -47,7 +47,7 @@ En la actividad que muestra el detalle de la oferta, añadir dentro de
 En la actividad, en `onCreate` y en `onNewIntent`, leer el enlace:
 
 - Enlace web: `getIntent().getData()` →
-  `https://henrytmr.github.io/cubapincha/oferta.html?id=<jobId>`.
+  `https://cubapincha.com/oferta.html?id=<jobId>`.
   El id sale de `Uri.getQueryParameter("id")`.
 - Enlace de la app: `cubapincha://oferta/<jobId>`.
   El id es el último segmento de la ruta (`Uri.getLastPathSegment()`).
@@ -61,7 +61,7 @@ y no cerrar la app de golpe.
 En el detalle de la oferta, el botón Compartir construye el enlace:
 
 ```
-https://henrytmr.github.io/cubapincha/oferta.html?id=<jobId>
+https://cubapincha.com/oferta.html?id=<jobId>
 ```
 
 y lo comparte con un `Intent.ACTION_SEND` de texto. Texto sugerido:
