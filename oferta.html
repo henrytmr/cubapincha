@@ -210,7 +210,7 @@ footer.site a{color:var(--muted)}
 </main>
 <div class="cta-bar" id="barra" hidden>
   <a class="btn" id="btnAppBar" href="#">Abrir en la app</a>
-  <a class="btn sec" id="btnWebBar" href="#">Ver en la web</a>
+  <a class="btn sec" id="btnWebBar" href="https://cubapincha.com/apk/CubaPincha-latest.apk">Descargar la app</a>
 </div>
 <footer class="site"><a href="index.html">Ver todas las ofertas en CubaPincha</a> · Contacto:
 <a href="mailto:cubapincha@gmail.com">cubapincha@gmail.com</a></footer>
@@ -346,7 +346,6 @@ footer.site a{color:var(--muted)}
       "<span>" + thumbDown + (o.dislikeCount || 0) + "</span>" +
       "<span>" + chatIc + (o.commentCount || 0) + "</span></div>";
     var appUrl = "cubapincha://oferta/" + encodeURIComponent(o.jobId);
-    var webUrl = "webapp/app.html#/oferta/" + encodeURIComponent(o.jobId);
     caja.innerHTML =
       "<article class=\"card hero\">" +
       "<div class=\"chips\">" +
@@ -373,7 +372,7 @@ footer.site a{color:var(--muted)}
     estado.hidden = true;
     caja.hidden = false;
     btnAppBar.href = appUrl;
-    btnWebBar.href = webUrl;
+    btnWebBar.href = "https://cubapincha.com/apk/CubaPincha-latest.apk";
     barra.hidden = false;
   })
   .catch(function () {
