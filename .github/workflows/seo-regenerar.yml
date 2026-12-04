@@ -1,0 +1,60 @@
+name: SEO — regenerar fichas y sitemap
+
+# Regenera las fichas estáticas /oferta/{id}.html, las páginas por
+# provincia/municipio y el sitemap.xml desde las ofertas PUBLICADAS
+# del servidor (acción pública publicJobs, sin secretos).
+#
+# Disparadores:
+#   - cada 6 horas (respaldo; GitHub puede retrasar los cron unos minutos)
+#   - repository_dispatch con event_type "seo-regenerar" (al publicar ofertas)
+#   - workflow_dispatch (botón manual en Actions)
+#
+# Requisito previo: tools/generar-seo.py debe existir en main
+# (hoy NO está en el repo; hay que subirlo desde la copia de trabajo).
+# El generador no necesita secretos: usa la Edge Function pública.
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  repository_dispatch:
+    types: [seo-regenerar]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  regenerar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerar SEO
+        run: python3 tools/generar-seo.py
+
+      # Seguridad: si el servidor devolviera 0 ofertas por un fallo,
+      # el generador borraría todas las fichas. Hoy hay 113 publicadas;
+      # con menos de 100 algo va mal y NO se publica nada.
+      - name: Comprobar que hay fichas
+        run: |
+          N=$(ls oferta/*.html | wc -l)
+          echo "fichas: $N"
+          test "$N" -ge 100
+
+      - name: Commit solo si hay cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "Sin cambios: nada que publicar."
+          else
+            git add empleos oferta sitemap.xml robots.txt
+            git commit -m "SEO: regenerar fichas y sitemap [skip ci]"
+            git push
+          fi
