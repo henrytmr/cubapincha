@@ -280,7 +280,11 @@ def jobposting_ld(o):
                                       **({"minValue": o["salaryMin"]} if o.get("salaryMin") is not None else {}),
                                       **({"maxValue": o["salaryMax"]} if o.get("salaryMax") is not None else {}),
                                       "unitText": "MONTH" if o.get("salaryPeriod") == "mensual" else "MONTH"}}
-    return '<script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False) + "\n</script>"
+    # Seguridad: json.dumps no escapa < > &; un </script> en el título o la
+    # descripción cerraría el bloque y permitiría inyectar JS en la ficha.
+    # \u003c etc. es JSON válido y se lee igual.
+    safe = json.dumps(ld, ensure_ascii=False).replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+    return '<script type="application/ld+json">\n' + safe + "\n</script>"
 
 
 def main():
