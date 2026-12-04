@@ -16,19 +16,23 @@
 <meta property="og:title" content="CubaPincha · Trabajo en Cuba — Ofertas de empleo cerca de ti">
 <meta property="og:description" content="Encuentra oportunidades. Encuentra talento. Descarga la app para Android.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://cubapincha.com/assets/logo-hands.png">
+<meta property="og:image" content="https://cubapincha.com/og-home.jpg">
  <meta property="og:url" content="https://cubapincha.com/">
  <meta property="og:site_name" content="CubaPincha">
- <meta property="og:image:width" content="512">
- <meta property="og:image:height" content="512">
- <meta property="og:image:type" content="image/png">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta property="og:image:type" content="image/jpeg">
  <meta name="twitter:card" content="summary">
  <meta name="twitter:title" content="CubaPincha · Trabajo en Cuba — Ofertas de empleo cerca de ti">
  <meta name="twitter:description" content="Encuentra oportunidades. Encuentra talento. Descarga la app para Android.">
- <meta name="twitter:image" content="https://cubapincha.com/assets/logo-hands.png">
+ <meta name="twitter:image" content="https://cubapincha.com/og-home.jpg">
 <meta name="theme-color" content="#0a1311">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://ogimwehtnhegfoamiwzm.supabase.co https://www.google-analytics.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
-<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -212,8 +216,40 @@ footer a:hover{text-decoration:underline}
  .pill{padding:8px 14px;font-size:13px;white-space:nowrap}
 }
 @media (max-width:420px){.ctas .btn{flex:1 1 100%;padding:12px 16px;font-size:14px}.btn{padding:12px 16px;font-size:14px}.offers{grid-template-columns:1fr;gap:14px;margin-top:36px}.dl-card{padding:24px 20px}.dl-card h3{font-size:26px}}
+
+/* Ronda -38 (CasaCiudad con criterio CubaPincha): marquee, provincias, FAQ, shimmer */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:14px 0;margin-top:8px}
+.marquee .track{display:flex;gap:28px;width:max-content;animation:slide 48s linear infinite}
+.marquee .track span{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:22px;white-space:nowrap;color:var(--muted)}
+.marquee .track span::after{content:"·";margin-left:28px;color:var(--teal);font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+.prov-grid{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.prov-grid li{background:linear-gradient(160deg,rgba(18,40,36,.7),rgba(10,22,20,.55));border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:2px}
+.prov-grid b{font-weight:700}
+.prov-grid em{font-style:normal;color:var(--muted);font-size:13px}
+.prov-grid a{color:var(--teal);font-weight:700;text-decoration:none}
+.prov-grid a:hover{text-decoration:underline}
+.faq{display:grid;gap:10px;max-width:760px;margin-top:36px}
+.faq details{background:linear-gradient(160deg,rgba(18,40,36,.7),rgba(10,22,20,.55));border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px}
+.faq details p{margin-top:10px;color:var(--muted)}
+.offer .thumb{background:linear-gradient(100deg,rgba(255,255,255,.04) 30%,rgba(82,227,210,.12) 50%,rgba(255,255,255,.04) 70%);background-size:250% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{from{background-position:130% 0}to{background-position:-130% 0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}.aurora i{animation:none}}
 </style>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://cubapincha.com/#org","name":"CubaPincha","url":"https://cubapincha.com/","logo":"https://cubapincha.com/og-home.jpg"},
+{"@type":"WebSite","@id":"https://cubapincha.com/#web","name":"CubaPincha","url":"https://cubapincha.com/","inLanguage":"es","publisher":{"@id":"https://cubapincha.com/#org"}},
+{"@type":"MobileApplication","name":"CubaPincha","operatingSystem":"Android","applicationCategory":"BusinessApplication","description":"App gratis para buscar trabajo en Cuba y publicar ofertas de empleo.","inLanguage":"es","downloadUrl":"https://cubapincha.com/apk/CubaPincha-latest.apk","image":"https://cubapincha.com/og-home.jpg","publisher":{"@id":"https://cubapincha.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿CubaPincha es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí. Descargar la app, buscar ofertas, crear tu perfil, expresar interés y publicar ofertas es gratis, y lo será siempre."}},
+{"@type":"Question","name":"¿Puedo buscar trabajo en Cuba desde el extranjero?","acceptedAnswer":{"@type":"Answer","text":"Sí. Desde cualquier país puedes ver las ofertas publicadas en CubaPincha y contactar con las empresas por la app."}},
+{"@type":"Question","name":"¿En qué provincias hay ofertas de empleo?","acceptedAnswer":{"@type":"Answer","text":"Hay ofertas publicadas en 13 provincias de Cuba, la mayoría en La Habana. Puedes verlas por provincia en cubapincha.com/empleos/."}},
+{"@type":"Question","name":"¿Cómo publico una oferta de trabajo?","acceptedAnswer":{"@type":"Answer","text":"Descarga la app, crea el perfil de tu empresa y publica la vacante con descripción, requisitos, beneficios y salario. Los interesados te escriben directo."}},
+{"@type":"Question","name":"¿Cómo instalo la APK si no uso Google Play?","acceptedAnswer":{"@type":"Answer","text":"Toca Descargar la app, abre el archivo APK y, si Android lo pide, permite instalar apps de esta fuente para tu navegador. Después toca Instalar y abre CubaPincha."}}]}]}
+</script>
 </head>
 <body>
 <div class="aurora"><i></i><i></i><i></i></div>
@@ -227,7 +263,7 @@ footer a:hover{text-decoration:underline}
 
 <nav>
   <a class="brand" href="#inicio"><img src="assets/logo-hands-clear.png" alt="Logo de CubaPincha">CubaPincha</a>
-  <div class="links"><a href="#ofertas">Ofertas</a><a href="#historia">Nuestra historia</a><a href="#funciones">Funciones</a><a href="#como">Cómo funciona</a><!-- TEMPORAL 2026-12-03: enlace a la app web oculto hasta que funcione el inicio con Google; para restaurar, quitar este comentario y dejar el enlace: <a href="webapp/app.html">App web</a> --><a href="#empresas">Para empresas</a></div>
+  <div class="links"><a href="#ofertas">Ofertas</a><a href="empleos/">Empleos</a><a href="#historia">Nuestra historia</a><a href="#funciones">Funciones</a><a href="#como">Cómo funciona</a><!-- TEMPORAL 2026-12-03: enlace a la app web oculto hasta que funcione el inicio con Google; para restaurar, quitar este comentario y dejar el enlace: <a href="webapp/app.html">App web</a> --><a href="#empresas">Para empresas</a></div>
   <button class="pill" data-dl type="button">Descargar app</button>
 </nav>
 
@@ -246,6 +282,7 @@ footer a:hover{text-decoration:underline}
     <div class="phone float"><div class="screen"><img src="assets/splash.jpg" alt="Pantalla de inicio de CubaPincha"></div></div>
   </div>
 </header>
+<div class="marquee" aria-hidden="true"><div class="track"><span>Trabajo en Cuba</span><span>Ofertas de empleo en La Habana</span><span>Empleo en Cuba</span><span>Trabajo cerca de ti</span><span>Gratis, siempre</span><span>Empresas y mipymes</span><span>Trabajo en Cuba</span><span>Ofertas de empleo en La Habana</span><span>Empleo en Cuba</span><span>Trabajo cerca de ti</span><span>Gratis, siempre</span><span>Empresas y mipymes</span></div></div>
 
 <section id="ofertas">
   <div class="wrap">
@@ -254,6 +291,17 @@ footer a:hover{text-decoration:underline}
     <p class="lead rv">Estas ofertas están publicadas en CubaPincha en este momento. Toca una para verla completa.</p>
     <div class="offers" id="offerList"></div>
     <p class="note rv">Y muchas más dentro de la app. Descarga CubaPincha para verlas todas y crear tu perfil.</p>
+  </div>
+</section>
+
+
+<section id="provincias">
+  <div class="wrap">
+    <p class="eyebrow rv">Por provincia</p>
+    <h2 class="h2 rv">Ofertas de empleo <em>en toda Cuba</em></h2>
+    <p class="lead rv">104 ofertas publicadas ahora mismo. Elige tu provincia y mira qué hay cerca de ti.</p>
+    <ul class="prov-grid"><li><b>La Habana</b><em>Ofertas de empleo en La Habana</em><span><a href="empleos/la-habana/">Ver ofertas (45)</a></span></li><li><b>Guantánamo</b><em>Ofertas de empleo en Guantánamo</em><span><a href="empleos/guantanamo/">Ver ofertas (7)</a></span></li><li><b>Sancti Spíritus</b><em>Ofertas de empleo en Sancti Spíritus</em><span><a href="empleos/sancti-spiritus/">Ver ofertas (5)</a></span></li><li><b>Ciego de Ávila</b><em>Ofertas de empleo en Ciego de Ávila</em><span><a href="empleos/ciego-de-avila/">Ver ofertas (5)</a></span></li><li><b>Camagüey</b><em>Ofertas de empleo en Camagüey</em><span><a href="empleos/camaguey/">Ver ofertas (5)</a></span></li><li><b>Las Tunas</b><em>Ofertas de empleo en Las Tunas</em><span><a href="empleos/las-tunas/">Ver ofertas (5)</a></span></li><li><b>Holguín</b><em>Ofertas de empleo en Holguín</em><span><a href="empleos/holguin/">Ver ofertas (3)</a></span></li><li><b>Pinar del Río</b><em>Ofertas de empleo en Pinar del Río</em><span><a href="empleos/pinar-del-rio/">Ver ofertas (2)</a></span></li><li><b>Matanzas</b><em>Ofertas de empleo en Matanzas</em><span><a href="empleos/matanzas/">Ver ofertas (2)</a></span></li><li><b>Santiago de Cuba</b><em>Ofertas de empleo en Santiago de Cuba</em><span><a href="empleos/santiago-de-cuba/">Ver ofertas (2)</a></span></li><li><b>Mayabeque</b><em>Ofertas de empleo en Mayabeque</em><span><a href="empleos/mayabeque/">Ver ofertas (2)</a></span></li><li><b>Cienfuegos</b><em>Ofertas de empleo en Cienfuegos</em><span><a href="empleos/cienfuegos/">Ver ofertas (1)</a></span></li><li><b>Granma</b><em>Ofertas de empleo en Granma</em><span><a href="empleos/granma/">Ver ofertas (1)</a></span></li><li><b>Artemisa</b><em>Ofertas de empleo en Artemisa</em><span>Próximamente</span></li><li><b>Villa Clara</b><em>Ofertas de empleo en Villa Clara</em><span>Próximamente</span></li><li><b>Isla de la Juventud</b><em>Ofertas de empleo en Isla de la Juventud</em><span>Próximamente</span></li></ul>
+    <p class="note rv" style="margin-top:18px"><a href="empleos/" style="color:var(--teal);font-weight:700">Ver las 104 ofertas →</a></p>
   </div>
 </section>
 
@@ -348,6 +396,21 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
+
+<section id="preguntas">
+  <div class="wrap">
+    <p class="eyebrow rv">Preguntas frecuentes</p>
+    <h2 class="h2 rv">Lo que más nos <em>preguntan</em></h2>
+    <div class="faq">
+      <details class="rv"><summary>¿CubaPincha es gratis?</summary><p>Sí. Descargar la app, buscar ofertas, crear tu perfil, expresar interés y publicar ofertas es gratis, y lo será siempre.</p></details>
+      <details class="rv"><summary>¿Puedo buscar trabajo en Cuba desde el extranjero?</summary><p>Sí. Desde cualquier país puedes ver las ofertas publicadas en CubaPincha y contactar con las empresas por la app.</p></details>
+      <details class="rv"><summary>¿En qué provincias hay ofertas de empleo?</summary><p>Hay ofertas publicadas en 13 provincias de Cuba, la mayoría en La Habana. Puedes verlas por provincia en la sección de empleos.</p></details>
+      <details class="rv"><summary>¿Cómo publico una oferta de trabajo?</summary><p>Descarga la app, crea el perfil de tu empresa y publica la vacante con descripción, requisitos, beneficios y salario. Los interesados te escriben directo.</p></details>
+      <details class="rv"><summary>¿Cómo instalo la APK si no uso Google Play?</summary><p>Toca Descargar la app, abre el archivo APK y, si Android lo pide, permite instalar apps de esta fuente para tu navegador. Después toca Instalar y abre CubaPincha.</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="cta" id="cta">
   <div class="rv">
     <p class="eyebrow">Empieza hoy</p>
@@ -358,7 +421,7 @@ footer a:hover{text-decoration:underline}
   </div>
 </section>
 
-<footer>© CubaPincha · El trabajo que buscas, cerca de ti.<br><a href="privacidad.html">Política de privacidad</a> · Contacto: <a href="mailto:cubapincha@gmail.com">cubapincha@gmail.com</a> · <span data-version>App para Android</span></footer>
+<footer>© CubaPincha · El trabajo que buscas, cerca de ti.<br><a href="empleos/">Empleos por provincia</a> · <a href="privacidad.html">Política de privacidad</a> · Contacto: <a href="mailto:cubapincha@gmail.com">cubapincha@gmail.com</a> · <span data-version>App para Android</span></footer>
 
 <div class="dl-back" id="dl-back" aria-hidden="true">
   <div class="dl-card" role="dialog" aria-modal="true" aria-labelledby="dl-title">
@@ -380,16 +443,16 @@ footer a:hover{text-decoration:underline}
 </div>
 
 <script>
-// Ceremonia de carga (corta: la web no debe hacer esperar)
+// Ceremonia de carga (ronda 29 / -37): se muestra completa y se disfruta antes de pasar al héroe
 const name = document.getElementById('lname');
-name.innerHTML = [...'CubaPincha'].map((c,i)=>`<span style="animation-delay:${.15+i*.05}s">${c}</span>`).join('');
+name.innerHTML = [...'CubaPincha'].map((c,i)=>`<span style="animation-delay:${.2+i*.06}s">${c}</span>`).join('');
 const finish = () => {
   document.getElementById('loader').classList.add('done');
   document.body.classList.add('ready');
   document.querySelectorAll('.rv').forEach((el,i)=> setTimeout(()=>el.classList.add('in'), i*40));
 };
-setTimeout(finish, 1800);
-setTimeout(()=>{ document.getElementById('loader').style.display='none'; }, 2900);
+setTimeout(finish, 3200);
+setTimeout(()=>{ document.getElementById('loader').style.display='none'; }, 4400);
 
 // Reveal al hacer scroll
 const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.15});
