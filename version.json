@@ -1,1 +1,6 @@
-{"versionCode": 73, "versionName": "2.11.48", "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest.apk", "notes": "2.11.48: El selector de rol solo sale cuando no tienes perfil; una vez creado no vuelve a salir ni desinstalando la app. Arriba del selector ahora hay una guía breve para elegir el rol con el que se creará tu cuenta."}
+{
+  "versionCode": 74,
+  "versionName": "2.11.49",
+  "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest.apk",
+  "notes": "2.11.49: El selector de rol ya no vuelve a salir tras completar el perfil; si lo completaste, al reentrar entras directo a la principal."
+}
