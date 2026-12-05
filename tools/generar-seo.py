@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generador SEO de CubaPincha — ronda web -38.
+"""Generador SEO de CubaPincha — ronda web -39.
 
 Lee las ofertas PUBLICADAS del servidor y genera, sin pasos manuales:
   - empleos/index.html                  todas las ofertas + pills por provincia
@@ -7,6 +7,11 @@ Lee las ofertas PUBLICADAS del servidor y genera, sin pasos manuales:
   - empleos/{provincia}/{municipio}/    1 página por municipio con ofertas
   - oferta/{jobId}.html                 1 ficha estática por oferta, con JSON-LD JobPosting
   - sitemap.xml + robots.txt            regenerados con todas las URLs
+
+Migas de pan (ronda -39): cada página generada lleva su BreadcrumbList
+JSON-LD y la navegación visible con los mismos niveles (Inicio › Empleos ›
+Provincia › Municipio › Título). La FAQ de la landing ya tiene su FAQPage
+en index.html (ronda -38); el generador no toca la landing.
 
 Fuente de datos: la Edge Function pública que ya usan index.html y
 oferta.html (POST https://ogimwehtnhegfoamiwzm.supabase.co/functions/v1/api
@@ -65,6 +70,36 @@ def slugify(text):
 
 def esc(s):
     return html.escape(str(s or ""), quote=True)
+
+
+def ld_safe(ld):
+    """JSON-LD seguro para incrustar en <script>: json.dumps no escapa
+    < > &; un </script> en un título o descripción cerraría el bloque
+    y permitiría inyectar JS en la página. \\u003c etc. es JSON válido
+    y se lee igual. Úsalo en TODOS los bloques JSON-LD del generador."""
+    return json.dumps(ld, ensure_ascii=False).replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
+
+
+def breadcrumb_ld(items):
+    """items: [(nombre, ruta)] con la URL canónica de cada nivel; la última
+    es la página actual. Devuelve el bloque BreadcrumbList."""
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+          "itemListElement": [{"@type": "ListItem", "position": i + 1,
+                               "name": name, "item": SITE + url}
+                              for i, (name, url) in enumerate(items)]}
+    return '<script type="application/ld+json">\n' + ld_safe(ld) + "\n</script>"
+
+
+def crumbs_html(items):
+    """Migas de pan visibles, con los MISMOS niveles que el BreadcrumbList:
+    enlaces a los niveles padre, texto plano en la página actual."""
+    parts = []
+    for i, (name, url) in enumerate(items):
+        if i == len(items) - 1:
+            parts.append(esc(name))
+        else:
+            parts.append(f'<a href="{esc(url)}">{esc(name)}</a>')
+    return f'<nav class="crumbs" aria-label="Migas de pan">{" › ".join(parts)}</nav>'
 
 
 def fmt_num(n):
@@ -280,15 +315,12 @@ def jobposting_ld(o):
                                       **({"minValue": o["salaryMin"]} if o.get("salaryMin") is not None else {}),
                                       **({"maxValue": o["salaryMax"]} if o.get("salaryMax") is not None else {}),
                                       "unitText": "MONTH" if o.get("salaryPeriod") == "mensual" else "MONTH"}}
-    # Seguridad: json.dumps no escapa < > &; un </script> en el título o la
-    # descripción cerraría el bloque y permitiría inyectar JS en la ficha.
-    # \u003c etc. es JSON válido y se lee igual.
-    safe = json.dumps(ld, ensure_ascii=False).replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
-    return '<script type="application/ld+json">\n' + safe + "\n</script>"
+    # Seguridad: ver ld_safe() — el mismo escape que BreadcrumbList.
+    return '<script type="application/ld+json">\n' + ld_safe(ld) + "\n</script>"
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Generador SEO de CubaPincha (ronda -38)")
+    ap = argparse.ArgumentParser(description="Generador SEO de CubaPincha (ronda -39)")
     ap.add_argument("--data", help="JSON con la lista de ofertas (foto de publicJobs); si no, se descarga del servidor")
     ap.add_argument("--out", default=None, help="raíz del paquete (por defecto: la carpeta que contiene tools/)")
     args = ap.parse_args()
@@ -331,7 +363,8 @@ def main():
     pills = "".join(
         f'<a href="/empleos/{s}/" aria-current="false">{esc(n)} ({len(by_prov[s])})</a>'
         for s, n in sorted(prov_names.items(), key=lambda kv: -len(by_prov[kv[0]])))
-    body = f"""<nav class="crumbs"><a href="/">Inicio</a> › Empleos</nav>
+    bc = [("Inicio", "/"), ("Empleos", "/empleos/")]
+    body = f"""{crumbs_html(bc)}
 <p class="eyebrow">Ofertas de empleo en Cuba</p>
 <h1>Trabajo en Cuba: <em>{len(offers)} ofertas de empleo</em></h1>
 <p class="lead">Ofertas de empleo publicadas en CubaPincha, en toda Cuba. Elige tu provincia o abre una oferta para verla completa y descargar la app.</p>
@@ -340,7 +373,7 @@ def main():
 {cta_block()}"""
     write("empleos/index.html", page(f"Ofertas de empleo en Cuba · {len(offers)} trabajos | CubaPincha",
           f"{len(offers)} ofertas de empleo en Cuba: La Habana, Guantánamo, Camagüey y más. Busca trabajo cerca de ti en CubaPincha, gratis.",
-          "/empleos/", body))
+          "/empleos/", body, extra_head=breadcrumb_ld(bc)))
     urls.append(("/empleos/", TODAY, "0.9"))
 
     # ---- provincias y municipios
@@ -348,7 +381,8 @@ def main():
         lst = by_prov[slug]
         muns = sorted({(ms, mn) for (ps, ms), mn in mun_names.items() if ps == slug})
         mpills = "".join(f'<a href="/empleos/{slug}/{ms}/">{esc(mn)} ({len(by_mun[(slug, ms)])})</a>' for ms, mn in muns)
-        body = f"""<nav class="crumbs"><a href="/">Inicio</a> › <a href="/empleos/">Empleos</a> › {esc(name)}</nav>
+        bc = [("Inicio", "/"), ("Empleos", "/empleos/"), (name, f"/empleos/{slug}/")]
+        body = f"""{crumbs_html(bc)}
 <p class="eyebrow">Ofertas de empleo en {esc(name)}</p>
 <h1>Trabajo en {esc(name)}: <em>{len(lst)} ofertas de empleo</em></h1>
 <p class="lead">Ofertas de empleo en {esc(name)}, Cuba, publicadas en CubaPincha. Filtra por municipio o abre una oferta para verla completa.</p>
@@ -358,11 +392,13 @@ def main():
         write(f"empleos/{slug}/index.html", page(
             f"Ofertas de empleo en {name}, Cuba · {len(lst)} trabajos | CubaPincha",
             f"{len(lst)} ofertas de empleo en {name}, Cuba. Trabajo en {name}: busca, compara y contacta por la app de CubaPincha, gratis.",
-            f"/empleos/{slug}/", body))
+            f"/empleos/{slug}/", body, extra_head=breadcrumb_ld(bc)))
         urls.append((f"/empleos/{slug}/", TODAY, "0.8"))
         for ms, mn in muns:
             lst2 = by_mun[(slug, ms)]
-            body = f"""<nav class="crumbs"><a href="/">Inicio</a> › <a href="/empleos/">Empleos</a> › <a href="/empleos/{slug}/">{esc(name)}</a> › {esc(mn)}</nav>
+            bc = [("Inicio", "/"), ("Empleos", "/empleos/"), (name, f"/empleos/{slug}/"),
+                  (mn, f"/empleos/{slug}/{ms}/")]
+            body = f"""{crumbs_html(bc)}
 <p class="eyebrow">Ofertas de empleo en {esc(mn)}</p>
 <h1>Trabajo en {esc(mn)}, {esc(name)}: <em>{len(lst2)} ofertas</em></h1>
 <p class="lead">Ofertas de empleo en {esc(mn)}, {esc(name)}, Cuba, publicadas en CubaPincha.</p>
@@ -371,7 +407,7 @@ def main():
             write(f"empleos/{slug}/{ms}/index.html", page(
                 f"Ofertas de empleo en {esc(mn)}, {esc(name)} · {len(lst2)} trabajos | CubaPincha",
                 f"{len(lst2)} ofertas de empleo en {esc(mn)}, {esc(name)}, Cuba. Trabajo cerca de ti en CubaPincha, gratis.",
-                f"/empleos/{slug}/{ms}/", body))
+                f"/empleos/{slug}/{ms}/", body, extra_head=breadcrumb_ld(bc)))
             urls.append((f"/empleos/{slug}/{ms}/", TODAY, "0.7"))
 
     # ---- fichas por oferta
@@ -384,7 +420,17 @@ def main():
         rel_html = (f'<h2 style="margin-top:34px">También te puede interesar</h2><div class="offers" style="margin-top:18px">'
                     + "".join(card(x) for x in rel) + "</div>") if rel else ""
         photo = o.get("photoUrl") or o.get("photoThumbUrl") or "/assets/logo-hands.png"
-        body = f"""<nav class="crumbs"><a href="/">Inicio</a> › <a href="/empleos/">Empleos</a> › {esc(o['title'])}</nav>
+        # Migas de pan de la ficha: Inicio › Empleos › Provincia › Municipio › Título.
+        # Sin provincia, la ficha cuelga directo de Empleos; sin municipio,
+        # de la provincia. La misma lista alimenta lo visible y el BreadcrumbList.
+        bc = [("Inicio", "/"), ("Empleos", "/empleos/")]
+        if o.get("provinceName"):
+            bc.append((o["provinceName"], f"/empleos/{slugify(o['provinceName'])}/"))
+            if o.get("municipalityName"):
+                bc.append((o["municipalityName"],
+                           f"/empleos/{slugify(o['provinceName'])}/{mun_slug(o)}/"))
+        bc.append((o["title"], f"/oferta/{o['jobId']}.html"))
+        body = f"""{crumbs_html(bc)}
 <div class="prop">
 <img src="{esc(photo)}" alt="{esc(o['title'])}">
 <p class="eyebrow">Oferta de empleo · {esc(place(o))}</p>
@@ -394,7 +440,7 @@ def main():
 <div class="desc">{desc_html}</div>
 </div>
 {cta_block()}{rel_html}"""
-        extra = jobposting_ld(o)
+        extra = breadcrumb_ld(bc) + "\n" + jobposting_ld(o)
         write(f"oferta/{o['jobId']}.html", page(
             f"{o['title']} en {place(o)} · Oferta de empleo en Cuba | CubaPincha",
             f"Oferta de empleo en {place(o)}: {o['title']}. {salary_text(o)}. Verla completa y contactar por la app de CubaPincha.",
