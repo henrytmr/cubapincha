@@ -1,6 +1,6 @@
 {
-  "versionCode": 74,
-  "versionName": "2.11.49",
+  "versionCode": 75,
+  "versionName": "2.11.50",
   "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest.apk",
-  "notes": "2.11.49: El selector de rol ya no vuelve a salir tras completar el perfil; si lo completaste, al reentrar entras directo a la principal."
+  "notes": "2.11.50: El botón de WhatsApp ya abre el chat con el número completo; el contacto de la oferta se abre bien."
 }
