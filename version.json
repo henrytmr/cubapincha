@@ -1,6 +1,6 @@
 {
-  "versionCode": 75,
-  "versionName": "2.11.50",
+  "versionCode": 76,
+  "versionName": "2.11.51",
   "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest.apk",
-  "notes": "2.11.50: El botón de WhatsApp ya abre el chat con el número completo; el contacto de la oferta se abre bien."
+  "notes": "2.11.51: El inicio muestra solo las ofertas de tu provincia."
 }
