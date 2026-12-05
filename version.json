@@ -1,6 +1,10 @@
 {
-  "versionCode": 76,
-  "versionName": "2.11.51",
+  "versionCode": 77,
+  "versionName": "2.11.52",
   "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest.apk",
-  "notes": "2.11.51: El inicio muestra solo las ofertas de tu provincia."
+  "notes": "2.11.52: El registro de empresa ya no dice en revisión."
 }
+
+
+
+
