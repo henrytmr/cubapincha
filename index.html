@@ -547,43 +547,37 @@ fetch(API_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body
   document.getElementById('offerList').innerHTML = '<p class="note">No se pudieron cargar las ofertas ahora mismo. Descarga la app para verlas todas.</p>';
 });
 
-// Ronda -40: conteos de provincias en vivo desde el servidor (acción pública publicJobs).
-// Los números escritos en el HTML quedan como respaldo: solo se sobreescriben
-// cuando el servidor responde bien. Solo se pide el total (limit=1), nunca las ofertas.
+// Ronda -41: conteos de provincias en vivo con UNA sola llamada
+// (acción pública provinceCounts, servidor v49). Antes eran 17 llamadas
+// a publicJobs (total + una por provincia) en cada visita. Los números
+// escritos en el HTML quedan como respaldo: solo se sobreescriben
+// cuando el servidor responde bien.
 (function(){
   var sec = document.getElementById('provincias');
   if (!sec) return;
-  function totalOnly(body){
-    return fetch(API_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)})
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        var t = d && d.data && d.data.total;
-        return (typeof t === 'number' && t >= 0) ? t : null;
+  fetch(API_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:'provinceCounts'})})
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var data = d && d.data;
+      if (!data || typeof data.total !== 'number') return;
+      var counts = data.counts || {};
+      var lead = sec.querySelector('.lead');
+      if (lead) lead.textContent = lead.textContent.replace(/^\d+/, String(data.total));
+      var all = sec.querySelector('.note a');
+      if (all) all.textContent = all.textContent.replace(/\d+/, String(data.total));
+      sec.querySelectorAll('li[data-province]').forEach(function(li){
+        var code = li.getAttribute('data-province');
+        var slug = li.getAttribute('data-slug') || '';
+        var span = li.querySelector('span');
+        if (!code || !span || !slug) return;
+        var total = counts[code] || 0;
+        if (total > 0) {
+          span.innerHTML = '<a href="empleos/' + slug + '/">Ver ofertas (' + total + ')</a>';
+        } else {
+          span.textContent = 'Próximamente';
+        }
       });
-  }
-  // Total general: titular y enlace "Ver las N ofertas"
-  totalOnly({action:'publicJobs', limit:1}).then(function(total){
-    if (total == null) return;
-    var lead = sec.querySelector('.lead');
-    if (lead) lead.textContent = lead.textContent.replace(/^\d+/, String(total));
-    var all = sec.querySelector('.note a');
-    if (all) all.textContent = all.textContent.replace(/\d+/, String(total));
-  }).catch(function(){});
-  // Una petición por provincia: solo su total
-  sec.querySelectorAll('li[data-province]').forEach(function(li){
-    var code = li.getAttribute('data-province');
-    var slug = li.getAttribute('data-slug') || '';
-    var span = li.querySelector('span');
-    if (!code || !span || !slug) return;
-    totalOnly({action:'publicJobs', limit:1, provinceCode: code}).then(function(total){
-      if (total == null) return;
-      if (total > 0) {
-        span.innerHTML = '<a href="empleos/' + slug + '/">Ver ofertas (' + total + ')</a>';
-      } else {
-        span.textContent = 'Próximamente';
-      }
     }).catch(function(){});
-  });
 })();
 </script>
 </body>
