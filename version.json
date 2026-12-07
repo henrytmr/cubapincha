@@ -1,6 +1,10 @@
 {
-  "versionCode": 77,
-  "versionName": "2.11.52",
+  "versionCode": 78,
+  "versionName": "2.11.53",
   "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest.apk",
-  "notes": "2.11.52: El registro de empresa ya no dice en revisión."
+  "notes": "2.11.53: Corrección del cierre al abrir desplegables y del congelamiento sin conexión al abrir una oferta."
 }
+
+
+
+
