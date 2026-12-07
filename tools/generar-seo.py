@@ -333,8 +333,18 @@ def main():
         offers = fetch_offers()
     offers = [o for o in offers if o.get("status") == "published"]
     offers.sort(key=lambda o: o.get("createdAt") or "", reverse=True)
+    # Paginación por offset: si una oferta se publica mientras se descarga
+    # la lista, la página siguiente se desplaza y esa oferta vuelve
+    # duplicada. No es un error de datos: se conserva la primera y se avisa.
     ids = [o["jobId"] for o in offers]
-    assert len(ids) == len(set(ids)), "jobId duplicados"
+    if len(ids) != len(set(ids)):
+        vistos, unicas = set(), []
+        for o in offers:
+            if o["jobId"] not in vistos:
+                vistos.add(o["jobId"])
+                unicas.append(o)
+        print(f"AVISO: {len(offers) - len(unicas)} duplicados de paginación descartados.")
+        offers = unicas
     print(f"Ofertas publicadas: {len(offers)}")
 
     for d in (root / "empleos", root / "oferta"):
