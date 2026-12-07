@@ -552,7 +552,7 @@ def main():
                   f"<changefreq>weekly</changefreq><priority>{prio}</priority></url>")
     sm.append("</urlset>")
     write("sitemap.xml", "\n".join(sm) + "\n")
-        write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://cubapincha.com/sitemap.xml\n")
+write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://cubapincha.com/sitemap.xml\n")
     # ---- ronda -42: portada estática (ofertas + conteos fijos)
     patch_landing(root, offers)
 
