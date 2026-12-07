@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generador SEO de CubaPincha — ronda web -39.
+"""Generador SEO de CubaPincha — ronda web -39
 
 Lee las ofertas PUBLICADAS del servidor y genera, sin pasos manuales:
   - empleos/index.html                  todas las ofertas + pills por provincia
@@ -12,6 +12,10 @@ Migas de pan (ronda -39): cada página generada lleva su BreadcrumbList
 JSON-LD y la navegación visible con los mismos niveles (Inicio › Empleos ›
 Provincia › Municipio › Título). La FAQ de la landing ya tiene su FAQPage
 en index.html (ronda -38); el generador no toca la landing.
+Ronda -42: además, la portada (index.html) queda estática: el
+  generador escribe las 6 ofertas destacadas y los conteos por
+  provincia, y la portada ya no pide publicJobs ni provinceCounts
+  en cada visita. Solo quedan vivas la descarga y los leads.
 
 Fuente de datos: la Edge Function pública que ya usan index.html y
 oferta.html (POST https://ogimwehtnhegfoamiwzm.supabase.co/functions/v1/api
@@ -319,6 +323,89 @@ def jobposting_ld(o):
     return '<script type="application/ld+json">\n' + ld_safe(ld) + "\n</script>"
 
 
+def landing_card(o):
+    """Tarjeta de oferta para la portada, con el MISMO marcado que
+    generaba el JS de index.html (ronda -42: la portada ya no pide
+    las ofertas al servidor; el generador las escribe fijas en
+    index.html). Los enlaces van a la ficha estática /oferta/{id}.html,
+    no a oferta.html?id=."""
+    brand = (o.get("brandLabel") or "CubaPincha") if o.get("isSystem") else (o.get("companyName") or "")
+    avatar = (o.get("brandPhotoUrl") or "assets/logo.png") if o.get("isSystem") else (o.get("companyPhotoThumbUrl") or "assets/logo.png")
+    photo = o.get("photoThumbUrl") or o.get("photoUrl")
+    place_txt = (o.get("city") or o.get("provinceName") or "")
+    chips = "".join(
+        f'<span class="chip">{esc(c)}</span>' for c in
+        [o.get("category"), MODE.get(o.get("workMode") or ""), CONTRACT.get(o.get("contractType") or ""), place_txt]
+        if c)
+    sal = ""
+    if o.get("salaryMin") is not None or o.get("salaryMax") is not None:
+        a = f"${fmt_num(o['salaryMin'])}" if o.get("salaryMin") is not None else ""
+        b = f"${fmt_num(o['salaryMax'])}" if o.get("salaryMax") is not None else ""
+        per = PERIOD.get(o.get("salaryPeriod") or "", o.get("salaryPeriod") or "")
+        sal = (f'<p class="sal">{a}{" – " if a and b else ""}{b}'
+               f"{f' <small>{esc(per)}</small>' if per else ''}</p>")
+    thumb = (f'<div class="thumb"><img src="{esc(photo)}" alt="Foto de la oferta {esc(o["title"])}" loading="lazy"></div>'
+             if photo else "")
+    badge = f'<span class="badge-gold">{esc(brand)}</span>' if o.get("isSystem") else ""
+    url = f"/oferta/{o['jobId']}.html"
+    return (f'<article class="offer rv" data-href="{url}">{badge}'
+            f'<div class="brandrow"><img src="{esc(avatar)}" alt=""><div><h3>{esc(o["title"])}</h3>'
+            f'<p class="co">{esc(brand)}</p></div></div>{thumb}'
+            f'<div class="chips">{chips}</div>{sal}'
+            f'<div class="go"><a class="btn g" href="{url}">Ver oferta</a></div></article>')
+
+
+def patch_landing(root, offers):
+    """Ronda -42: la portada (index.html) deja de pedir ofertas y
+    conteos al servidor en cada visita. El generador escribe fijas:
+    las 6 ofertas más recientes en #offerList y los conteos por
+    provincia en #provincias. Solo quedan vivas la descarga (APK
+    estática + version.json) y el formulario de leads. Si falta
+    algún ancla, avisa y salta esa parte sin romper la corrida."""
+    p = root / "index.html"
+    if not p.exists():
+        print("AVISO: no existe index.html; portada sin actualizar.")
+        return
+    html = p.read_text(encoding="utf-8")
+    orig = html
+    # ---- 6 ofertas destacadas (las más recientes)
+    m = re.search(r"(<!-- OFERTAS-ESTATICAS-INICIO -->)(.*?)(<!-- OFERTAS-ESTATICAS-FIN -->)",
+                  html, re.DOTALL)
+    if not m:
+        print("AVISO: sin marcadores OFERTAS-ESTATICAS en index.html; ofertas sin actualizar.")
+    else:
+        cards = "".join(landing_card(o) for o in offers[:6])
+        html = html[:m.start(2)] + "\n    " + cards + "\n    " + html[m.end(2):]
+    # ---- conteos por provincia, dentro de #provincias
+    sec = re.search(r'(<section id="provincias">)(.*?)(</section>)', html, re.DOTALL)
+    if not sec:
+        print("AVISO: no se encontró #provincias en index.html; conteos sin actualizar.")
+    else:
+        body = sec.group(2)
+        total = len(offers)
+        counts = Counter(slugify(o.get("provinceName")) for o in offers if o.get("provinceName"))
+        body2 = re.sub(r"\d+ ofertas publicadas ahora mismo",
+                       f"{total} ofertas publicadas ahora mismo", body, count=1)
+        body2 = re.sub(r"Ver las \d+ ofertas", f"Ver las {total} ofertas", body2, count=1)
+
+        def _li_repl(mm):
+            slug = mm.group(1)
+            n = counts.get(slug, 0)
+            span = (f'<a href="empleos/{slug}/">Ver ofertas ({n})</a>' if n > 0
+                    else "Próximamente")
+            return re.sub(r"<span>.*?</span>", f"<span>{span}</span>", mm.group(0), count=1)
+
+        body2, n_prov = re.subn(r'<li data-province="[^"]*" data-slug="([^"]+)">.*?</li>',
+                                _li_repl, body2)
+        html = html[:sec.start(2)] + body2 + html[sec.end(2):]
+        print(f"Portada: {n_prov} provincias actualizadas.")
+    if html != orig:
+        p.write_text(html, encoding="utf-8")
+        print(f"Portada estática: {min(6, len(offers))} ofertas, total {len(offers)}.")
+    else:
+        print("Portada estática: sin cambios.")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Generador SEO de CubaPincha (ronda -39)")
     ap.add_argument("--data", help="JSON con la lista de ofertas (foto de publicJobs); si no, se descarga del servidor")
@@ -465,7 +552,9 @@ def main():
                   f"<changefreq>weekly</changefreq><priority>{prio}</priority></url>")
     sm.append("</urlset>")
     write("sitemap.xml", "\n".join(sm) + "\n")
-    write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://cubapincha.com/sitemap.xml\n")
+        write("robots.txt", "User-agent: *\nAllow: /\n\nSitemap: https://cubapincha.com/sitemap.xml\n")
+    # ---- ronda -42: portada estática (ofertas + conteos fijos)
+    patch_landing(root, offers)
 
     # ---- verificación interna: cada URL generada existe como archivo.
     # Las 4 estáticas (/, /oferta.html, /privacidad.html, /webapp/app.html)
