@@ -290,7 +290,7 @@ footer a:hover{text-decoration:underline}
     <p class="eyebrow rv">Ofertas destacadas</p>
     <h2 class="h2 rv">Trabajo publicado, ahora mismo</h2>
     <p class="lead rv">Estas ofertas están publicadas en CubaPincha en este momento. Toca una para verla completa.</p>
-    <div class="offers" id="offerList"></div>
+    <div class="offers" id="offerList"><!-- OFERTAS-ESTATICAS-INICIO --><!-- OFERTAS-ESTATICAS-FIN --></div>
     <p class="note rv">Y muchas más dentro de la app. Descarga CubaPincha para verlas todas y crear tu perfil.</p>
   </div>
 </section>
@@ -511,78 +511,6 @@ dlForm.addEventListener('submit', async e => {
   }
 });
 
-// Ofertas en vivo desde el servidor (acción pública publicJobs)
-const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const MODE = {presencial:'Presencial', hibrido:'Híbrido', remoto:'Remoto', por_zonas:'Por zonas'};
-const CONTRACT = {indefinido:'Indefinido', temporal:'Temporal', por_proyecto:'Por proyecto', practicas:'Prácticas', medio_tiempo:'Medio tiempo', tiempo_completo:'Tiempo completo'};
-const PERIOD = {mensual:'al mes', quincenal:'quincenal', semanal:'por semana', diario:'por día', por_hora:'por hora', por_proyecto:'por proyecto', comision:'comisión', a_convenir:'a convenir'};
-const fmt = n => Number(n).toLocaleString('es-ES');
-const salary = o => {
-  if (o.salaryMin == null && o.salaryMax == null) return '';
-  const a = o.salaryMin != null ? '$' + fmt(o.salaryMin) : '';
-  const b = o.salaryMax != null ? '$' + fmt(o.salaryMax) : '';
-  const per = PERIOD[o.salaryPeriod] || esc(o.salaryPeriod || '');
-  return `<p class="sal">${a}${a && b ? ' – ' : ''}${b}${per ? ` <small>${per}</small>` : ''}</p>`;
-};
-fetch(API_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:'publicJobs', limit: 6})}).then(r => r.json()).then(d => {
-  const box = document.getElementById('offerList');
-  const list = (d && d.data && d.data.items) || [];
-  if (!Array.isArray(list) || !list.length) {
-    box.innerHTML = '<p class="note">Aún no hay ofertas destacadas aquí. Descarga la app para verlas todas.</p>';
-    return;
-  }
-  box.innerHTML = list.map(o => {
-    const brand = o.isSystem ? (o.brandLabel || 'CubaPincha') : (o.companyName || '');
-    const avatar = o.isSystem ? (o.brandPhotoUrl || 'assets/logo.png') : (o.companyPhotoThumbUrl || 'assets/logo.png');
-    const place = esc(o.city || o.provinceName || '');
-    const chips = [o.category, MODE[o.workMode], CONTRACT[o.contractType], place].filter(Boolean)
-      .map(c => `<span class="chip">${esc(c)}</span>`).join('');
-    const thumb = (o.photoThumbUrl || o.photoUrl) ? `<div class="thumb"><img src="${esc(o.photoThumbUrl || o.photoUrl)}" alt="Foto de la oferta ${esc(o.title)}" loading="lazy"></div>` : '';
-    return `<article class="offer rv in" data-href="oferta.html?id=${esc(o.jobId)}">
-      ${o.isSystem ? `<span class="badge-gold">${esc(brand)}</span>` : ''}
-      <div class="brandrow"><img src="${esc(avatar)}" alt=""><div><h3>${esc(o.title)}</h3><p class="co">${esc(brand)}</p></div></div>
-      ${thumb}
-      <div class="chips">${chips}</div>
-      ${salary(o)}
-      <div class="go"><a class="btn g" href="oferta.html?id=${esc(o.jobId)}">Ver oferta</a></div>
-    </article>`;
-  }).join('');
-}).catch(()=>{
-  document.getElementById('offerList').innerHTML = '<p class="note">No se pudieron cargar las ofertas ahora mismo. Descarga la app para verlas todas.</p>';
-});
-
-// Ronda -41: conteos de provincias en vivo con UNA sola llamada
-// (acción pública provinceCounts, servidor v49). Antes eran 17 llamadas
-// a publicJobs (total + una por provincia) en cada visita. Los números
-// escritos en el HTML quedan como respaldo: solo se sobreescriben
-// cuando el servidor responde bien.
-(function(){
-  var sec = document.getElementById('provincias');
-  if (!sec) return;
-  fetch(API_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({action:'provinceCounts'})})
-    .then(function(r){ return r.json(); })
-    .then(function(d){
-      var data = d && d.data;
-      if (!data || typeof data.total !== 'number') return;
-      var counts = data.counts || {};
-      var lead = sec.querySelector('.lead');
-      if (lead) lead.textContent = lead.textContent.replace(/^\d+/, String(data.total));
-      var all = sec.querySelector('.note a');
-      if (all) all.textContent = all.textContent.replace(/\d+/, String(data.total));
-      sec.querySelectorAll('li[data-province]').forEach(function(li){
-        var code = li.getAttribute('data-province');
-        var slug = li.getAttribute('data-slug') || '';
-        var span = li.querySelector('span');
-        if (!code || !span || !slug) return;
-        var total = counts[code] || 0;
-        if (total > 0) {
-          span.innerHTML = '<a href="empleos/' + slug + '/">Ver ofertas (' + total + ')</a>';
-        } else {
-          span.textContent = 'Próximamente';
-        }
-      });
-    }).catch(function(){});
-})();
 </script>
 </body>
 </html>
