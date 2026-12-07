@@ -2,6 +2,7 @@ name: SEO — regenerar fichas y sitemap
 
 # Regenera las fichas estáticas /oferta/{id}.html, las páginas por
 # provincia/municipio y el sitemap.xml desde las ofertas PUBLICADAS
+# y la portada (index.html: 6 ofertas destacadas + conteos por provincia).
 # del servidor (acción pública publicJobs, sin secretos).
 #
 # Disparadores:
@@ -54,7 +55,7 @@ jobs:
           if git diff --quiet; then
             echo "Sin cambios: nada que publicar."
           else
-            git add empleos oferta sitemap.xml robots.txt
-            git commit -m "SEO: regenerar fichas y sitemap [skip ci]"
+            git add empleos oferta sitemap.xml robots.txt index.html
+            git commit -m "SEO: regenerar fichas, sitemap y portada [skip ci]"
             git push
           fi
