@@ -391,7 +391,7 @@ def patch_landing(root, offers):
         def _li_repl(mm):
             slug = mm.group(1)
             n = counts.get(slug, 0)
-            span = (f'<a href="empleos/{slug}/">Ver ofertas ({n})</a>' if n > 0
+            span = (f'<a href="empleos/{slug}/"><b class="num">{n}</b> ofertas →</a>' if n > 0
                     else "Próximamente")
             return re.sub(r"<span>.*?</span>", f"<span>{span}</span>", mm.group(0), count=1)
 
