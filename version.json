@@ -1,6 +1,6 @@
 {
-  "versionCode": 78,
-  "versionName": "2.11.53",
+  "versionCode": 81,
+  "versionName": "2.11.56",
   "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest.apk",
-  "notes": "2.11.53: Corrección del cierre al abrir desplegables y del congelamiento sin conexión al abrir una oferta. Actualiza la app para recibir estas correcciones."
+  "notes": "2.11.56: Notificaciones instantáneas desde el teléfono, fotos que se pueden ocultar o mostrar, detalle sin conexión mejorado y menor consumo de datos. Actualiza la app para recibir estas mejoras."
 }
