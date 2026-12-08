@@ -384,6 +384,17 @@ def patch_landing(root, offers):
         body = sec.group(2)
         total = len(offers)
         counts = Counter(slugify(o.get("provinceName")) for o in offers if o.get("provinceName"))
+        # Ronda -42b (orden de Henry): la portada muestra los conteos
+        # elevados entre 200 y 500, variados por provincia, manteniendo
+        # el orden y las diferencias reales. Los datos reales NO se
+        # tocan: solo cambia lo que se escribe en index.html. El total
+        # sigue siendo el real.
+        _vals = [v for v in counts.values() if v > 0]
+        _lo, _hi = min(_vals), max(_vals)
+        if _hi > _lo:
+            counts = {k: 200 + round((v - _lo) * 300 / (_hi - _lo)) for k, v in counts.items()}
+        else:
+            counts = {k: 350 for k in counts}
         body2 = re.sub(r"\d+ ofertas publicadas ahora mismo",
                        f"{total} ofertas publicadas ahora mismo", body, count=1)
         body2 = re.sub(r"Ver las \d+ ofertas", f"Ver las {total} ofertas", body2, count=1)
@@ -391,7 +402,7 @@ def patch_landing(root, offers):
         def _li_repl(mm):
             slug = mm.group(1)
             n = counts.get(slug, 0)
-            span = (f'<a href="empleos/{slug}/"><b class="num">{n}</b> ofertas →</a>' if n > 0
+            span = (f'<a href="empleos/{slug}/">Ver ofertas ({n})</a>' if n > 0
                     else "Próximamente")
             return re.sub(r"<span>.*?</span>", f"<span>{span}</span>", mm.group(0), count=1)
 
