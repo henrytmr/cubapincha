@@ -1,6 +1,6 @@
 {
-  "versionCode": 82,
-  "versionName": "2.11.57",
+  "versionCode": 83,
+  "versionName": "2.11.58",
   "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest.apk",
-  "notes": "2.11.57: Caché de fotos más grande: las fotos ya vistas no se vuelven a descargar y la app gasta menos datos. Actualiza la app para recibir estas mejoras."
+  "notes": "2.11.58: Las ofertas borradas ya no vuelven a aparecer al entrar a la app. Actualiza la app para recibir estas mejoras."
 }
