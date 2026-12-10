@@ -1,6 +1,6 @@
 {
-  "versionCode": 81,
-  "versionName": "2.11.56",
+  "versionCode": 82,
+  "versionName": "2.11.57",
   "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest.apk",
-  "notes": "2.11.56: Notificaciones instantáneas desde el teléfono, fotos que se pueden ocultar o mostrar, detalle sin conexión mejorado y menor consumo de datos. Actualiza la app para recibir estas mejoras."
+  "notes": "2.11.57: Caché de fotos más grande: las fotos ya vistas no se vuelven a descargar y la app gasta menos datos. Actualiza la app para recibir estas mejoras."
 }
