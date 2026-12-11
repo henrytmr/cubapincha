@@ -1,6 +1,6 @@
 {
-  "versionCode": 84,
-  "versionName": "2.11.59",
+  "versionCode": 88,
+  "versionName": "2.11.63",
   "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest.apk",
-  "notes": "2.11.59: La búsqueda de trabajadores ahora muestra todos los trabajadores, cargando más al bajar. Actualiza la app para recibir estas mejoras."
+  "notes": "2.11.63: La búsqueda ahora muestra la cantidad real de ofertas y trabajadores, guarda todo en el teléfono y no vuelve a descargar lo mismo. Actualiza la app para recibir estas mejoras."
 }
