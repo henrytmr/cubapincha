@@ -1,6 +1,6 @@
 {
-  "versionCode": 83,
-  "versionName": "2.11.58",
+  "versionCode": 84,
+  "versionName": "2.11.59",
   "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest.apk",
-  "notes": "2.11.58: Las ofertas borradas ya no vuelven a aparecer al entrar a la app. Actualiza la app para recibir estas mejoras."
+  "notes": "2.11.59: La búsqueda de trabajadores ahora muestra todos los trabajadores, cargando más al bajar. Actualiza la app para recibir estas mejoras."
 }
