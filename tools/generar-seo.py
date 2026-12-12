@@ -314,10 +314,11 @@ def jobposting_ld(o):
         ld["employmentType"] = {"presencial": "FULL_TIME", "remoto": "FULL_TIME",
                                 "hibrido": "FULL_TIME", "por_zonas": "FULL_TIME"}.get(o["workMode"], "FULL_TIME")
     if o.get("salaryMin") is not None or o.get("salaryMax") is not None:
+        smin = o["salaryMin"] if o.get("salaryMin") is not None else o["salaryMax"]
+        smax = o["salaryMax"] if o.get("salaryMax") is not None else o["salaryMin"]
         ld["baseSalary"] = {"@type": "MonetaryAmount", "currency": "USD",
                             "value": {"@type": "QuantitativeValue",
-                                      **({"minValue": o["salaryMin"]} if o.get("salaryMin") is not None else {}),
-                                      **({"maxValue": o["salaryMax"]} if o.get("salaryMax") is not None else {}),
+                                      "minValue": smin, "maxValue": smax,
                                       "unitText": "MONTH" if o.get("salaryPeriod") == "mensual" else "MONTH"}}
     # Seguridad: ver ld_safe() — el mismo escape que BreadcrumbList.
     return '<script type="application/ld+json">\n' + ld_safe(ld) + "\n</script>"
