@@ -1,6 +1,6 @@
 {
-  "versionCode": 90,
-  "versionName": "2.11.65",
+  "versionCode": 92,
+  "versionName": "2.11.67",
   "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest-mapa.apk",
-  "notes": "2.11.65: CubaPincha maps ahora pesa la mitad (29 MB), el mapa gira con dos dedos como Google Maps y el icono es nuevo. Actualiza la app para recibir estas mejoras."
+  "notes": "2.11.67: Buscar y Notificaciones ahora muestran que están cargando en vez de pantalla vacía, y la foto de perfil del registro se sube con reintentos. Actualiza la app para recibir estas mejoras."
 }
