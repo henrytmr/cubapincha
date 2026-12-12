@@ -1,6 +1,6 @@
 {
-  "versionCode": 88,
-  "versionName": "2.11.63",
+  "versionCode": 91,
+  "versionName": "2.11.66",
   "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest.apk",
-  "notes": "2.11.63: La búsqueda ahora muestra la cantidad real de ofertas y trabajadores, guarda todo en el teléfono y no vuelve a descargar lo mismo. Actualiza la app para recibir estas mejoras."
+  "notes": "2.11.66: Buscar y Notificaciones ahora muestran que están cargando en vez de pantalla vacía, y la foto de perfil del registro se sube con reintentos. Actualiza la app para recibir estas mejoras."
 }
