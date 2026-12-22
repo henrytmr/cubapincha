@@ -1,6 +1,6 @@
 {
-  "versionCode": 91,
-  "versionName": "2.11.66",
+  "versionCode": 93,
+  "versionName": "2.11.68",
   "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest.apk",
-  "notes": "2.11.66: Buscar y Notificaciones ahora muestran que están cargando en vez de pantalla vacía, y la foto de perfil del registro se sube con reintentos. Actualiza la app para recibir estas mejoras."
+  "notes": "2.11.68: el inicio ahora se organiza en secciones que se deslizan: coincidencias para ti, más vistas, categorías y últimas ofertas, en ambos roles. Actualiza la app para recibir estas mejoras."
 }
