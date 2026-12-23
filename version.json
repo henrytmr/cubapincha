@@ -1,6 +1,6 @@
 {
-  "versionCode": 95,
-  "versionName": "2.11.70",
+  "versionCode": 97,
+  "versionName": "2.11.72",
   "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest.apk",
-  "notes": "2.11.70: nueva sección Superación en el inicio, con cursos, clases, talleres y mentorías para crecer en tu oficio. Actualiza la app para recibir estas mejoras."
+  "notes": "2.11.72: Superación ahora muestra los cursos de tu provincia y los en línea para toda Cuba, con cursos reales. También se corrigió una caída al abrir ofertas. Actualiza la app para recibir estas mejoras."
 }
