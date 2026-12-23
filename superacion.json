@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "courses": [
     {
       "id": "barberia-profesional",
@@ -68,7 +68,7 @@
       "price": "Gratis",
       "teacher": "CubaPincha",
       "description": "Cómo atender, convencer sin presionar y fidelizar clientes en un negocio cubano, con ejemplos reales y espacio para tus preguntas.",
-      "photoUrl": "",
+      "photoUrl": "https://ogimwehtnhegfoamiwzm.supabase.co/storage/v1/object/public/anuncios/investigacion/Vendedor%20ambulante.jpg",
       "contact": "58964904"
     },
     {
@@ -82,7 +82,7 @@
       "price": "4 000 CUP",
       "teacher": "Academia Shae's",
       "description": "Preparación de la uña, acrílico, diseños en tendencia y precios para empezar a cobrar desde casa con clientela propia.",
-      "photoUrl": "",
+      "photoUrl": "https://ogimwehtnhegfoamiwzm.supabase.co/storage/v1/object/public/anuncios/investigacion/Manicurista.jpg",
       "contact": "58964904"
     }
   ]
