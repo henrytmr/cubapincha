@@ -1,6 +1,6 @@
 {
-  "versionCode": 93,
-  "versionName": "2.11.68",
+  "versionCode": 95,
+  "versionName": "2.11.70",
   "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest.apk",
-  "notes": "2.11.68: el inicio ahora se organiza en secciones que se deslizan: coincidencias para ti, más vistas, categorías y últimas ofertas, en ambos roles. Actualiza la app para recibir estas mejoras."
+  "notes": "2.11.70: nueva sección Superación en el inicio, con cursos, clases, talleres y mentorías para crecer en tu oficio. Actualiza la app para recibir estas mejoras."
 }
