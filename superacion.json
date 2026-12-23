@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "courses": [
+    {
+      "id": "barberia-profesional",
+      "title": "Barbería profesional desde cero",
+      "kind": "Curso",
+      "modality": "Presencial",
+      "place": "Diez de Octubre",
+      "schedule": "Sábado 9:00 a.m.",
+      "duration": "4 semanas",
+      "price": "5 000 CUP",
+      "teacher": "Academia Shae's",
+      "description": "Corte clásico y moderno, degradados, barba y trato al cliente, con práctica en modelos reales desde la primera semana. Al terminar recibes certificado y sales listo para trabajar en una barbería o por tu cuenta.",
+      "photoUrl": "",
+      "contact": "58964904"
+    },
+    {
+      "id": "programacion-web",
+      "title": "Programación web para principiantes",
+      "kind": "Curso",
+      "modality": "En línea",
+      "place": "Toda Cuba",
+      "schedule": "Lunes y miércoles 7:00 p.m.",
+      "duration": "6 semanas",
+      "price": "Gratis",
+      "teacher": "CubaPincha",
+      "description": "HTML, CSS y JavaScript desde cero, con proyectos pequeños cada semana y acompañamiento en grupo. Solo necesitas un teléfono o una computadora y conexión para las clases.",
+      "photoUrl": "",
+      "contact": "58964904"
+    },
+    {
+      "id": "ingles-conversacional",
+      "title": "Inglés conversacional",
+      "kind": "Clases",
+      "modality": "Presencial",
+      "place": "Plaza",
+      "schedule": "Martes y jueves 5:00 p.m.",
+      "duration": "Continuo",
+      "price": "3 000 CUP / mes",
+      "teacher": "Prof. Marta León",
+      "description": "Conversación práctica para trabajo y turismo: saludos, atención al cliente, entrevistas y vocabulario de tu oficio. Grupos pequeños, máximo ocho estudiantes.",
+      "photoUrl": "",
+      "contact": "58964904"
+    },
+    {
+      "id": "cocina-cubana",
+      "title": "Cocina cubana y repostería",
+      "kind": "Taller",
+      "modality": "Presencial",
+      "place": "Centro Habana",
+      "schedule": "Domingo 10:00 a.m.",
+      "duration": "1 día",
+      "price": "2 500 CUP",
+      "teacher": "Chef Raúl Mesa",
+      "description": "Un día completo de práctica: platos criollos, dulces tradicionales y cómo costear lo que cocinas para vender con ganancia.",
+      "photoUrl": "",
+      "contact": "58964904"
+    },
+    {
+      "id": "ventas-atencion-cliente",
+      "title": "Ventas y atención al cliente",
+      "kind": "Mentoría",
+      "modality": "En línea",
+      "place": "Toda Cuba",
+      "schedule": "Viernes 6:00 p.m.",
+      "duration": "2 sesiones",
+      "price": "Gratis",
+      "teacher": "CubaPincha",
+      "description": "Cómo atender, convencer sin presionar y fidelizar clientes en un negocio cubano, con ejemplos reales y espacio para tus preguntas.",
+      "photoUrl": "",
+      "contact": "58964904"
+    },
+    {
+      "id": "manicura-acrilicas",
+      "title": "Manicura y uñas acrílicas",
+      "kind": "Curso",
+      "modality": "Presencial",
+      "place": "Boyeros",
+      "schedule": "Sábado 1:00 p.m.",
+      "duration": "3 semanas",
+      "price": "4 000 CUP",
+      "teacher": "Academia Shae's",
+      "description": "Preparación de la uña, acrílico, diseños en tendencia y precios para empezar a cobrar desde casa con clientela propia.",
+      "photoUrl": "",
+      "contact": "58964904"
+    }
+  ]
+}
