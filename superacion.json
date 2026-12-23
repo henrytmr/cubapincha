@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "courses": [
     {
       "id": "barberia-profesional",
@@ -12,7 +12,7 @@
       "price": "5 000 CUP",
       "teacher": "Academia Shae's",
       "description": "Corte clásico y moderno, degradados, barba y trato al cliente, con práctica en modelos reales desde la primera semana. Al terminar recibes certificado y sales listo para trabajar en una barbería o por tu cuenta.",
-      "photoUrl": "",
+      "photoUrl": "https://ogimwehtnhegfoamiwzm.supabase.co/storage/v1/object/public/anuncios/emplus/emplus-040-r7.jpg",
       "contact": "58964904"
     },
     {
@@ -26,7 +26,7 @@
       "price": "Gratis",
       "teacher": "CubaPincha",
       "description": "HTML, CSS y JavaScript desde cero, con proyectos pequeños cada semana y acompañamiento en grupo. Solo necesitas un teléfono o una computadora y conexión para las clases.",
-      "photoUrl": "",
+      "photoUrl": "https://ogimwehtnhegfoamiwzm.supabase.co/storage/v1/object/public/anuncios/emplus/emplus-069.jpg",
       "contact": "58964904"
     },
     {
@@ -40,7 +40,7 @@
       "price": "3 000 CUP / mes",
       "teacher": "Prof. Marta León",
       "description": "Conversación práctica para trabajo y turismo: saludos, atención al cliente, entrevistas y vocabulario de tu oficio. Grupos pequeños, máximo ocho estudiantes.",
-      "photoUrl": "",
+      "photoUrl": "https://ogimwehtnhegfoamiwzm.supabase.co/storage/v1/object/public/anuncios/emplus/emplus-039-r7.jpg",
       "contact": "58964904"
     },
     {
@@ -54,7 +54,7 @@
       "price": "2 500 CUP",
       "teacher": "Chef Raúl Mesa",
       "description": "Un día completo de práctica: platos criollos, dulces tradicionales y cómo costear lo que cocinas para vender con ganancia.",
-      "photoUrl": "",
+      "photoUrl": "https://ogimwehtnhegfoamiwzm.supabase.co/storage/v1/object/public/anuncios/emplus/emplus-030-r10.jpg",
       "contact": "58964904"
     },
     {
