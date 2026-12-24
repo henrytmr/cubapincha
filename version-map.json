@@ -1,6 +1,6 @@
 {
-  "versionCode": 98,
-  "versionName": "2.11.73",
+  "versionCode": 100,
+  "versionName": "2.11.75",
   "apkUrl": "https://cubapincha.com/apk/CubaPincha-latest-mapa.apk",
-  "notes": "2.11.73: Superación ahora muestra los cursos de tu provincia y los en línea para toda Cuba, con cursos reales. También se corrigió una caída al abrir ofertas. El mapa de Cuba sigue igual. Actualiza la app para recibir estas mejoras."
+  "notes": "2.11.75: diseño más elegante y profesional, fotos de tarjetas y perfiles sin cortes, campanita con punto rojo. El mapa de Cuba sigue igual. Actualiza la app para recibir estas mejoras."
 }
